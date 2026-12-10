@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#09090e" />
+  <title>谷本家 2026 GRAND FINALE｜1年の振り返り＆アワード</title>
+  <style>
+    :root {
+      --bg: #08080d;
+      --bg-soft: #111119;
+      --card: #151520;
+      --card-2: #1b1b29;
+      --ink: #f8fafc;
+      --sub: #cbd5e1;
+      --muted: #94a3b8;
+      --gold-1: #fbe28a;
+      --gold-2: #d4af37;
+      --gold-3: #997316;
+      --red-1: #ff4d6d;
+      --red-2: #e11d48;
+      --red-3: #9f1239;
+      --blue-1: #60a5fa;
+      --line: rgba(255, 255, 255, 0.1);
+      --gold-line: rgba(212, 175, 55, 0.38);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background:
+        radial-gradient(ellipse 90% 380px at 50% -60px, rgba(225, 29, 72, 0.24), transparent 70%),
+        radial-gradient(ellipse 80% 300px at 85% 180px, rgba(212, 175, 55, 0.14), transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.large-mode { font-size: 17.2px; }
+
+    /* Sparkle & Confetti Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      padding-bottom: 104px;
+      position: relative;
+      z-index: 2;
+      overflow-x: clip;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(8, 8, 13, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red-2);
+      box-shadow: 0 0 10px var(--red-1);
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      font-size: 0.92em;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: linear-gradient(90deg, #fff 0%, var(--gold-1) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .size-btn {
+      appearance: none;
+      border: 1px solid var(--gold-line);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-1);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .size-btn.on {
+      background: var(--gold-2);
+      color: #09090d;
+    }
+
+    /* Gold text utility */
+    .gold-txt {
+      background: linear-gradient(135deg, #fff6cf 0%, #f5d061 45%, #c9971c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* OPENING HERO */
+    .hero {
+      padding: 18px 16px 26px;
+      text-align: center;
+    }
+    .hero-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--gold-line);
+      background: linear-gradient(180deg, #191522 0%, #0d0d14 100%);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .hero-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2.18 / 1;
+      overflow: hidden;
+      background: #111;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.04) saturate(1.06);
+    }
+    .hero-photo-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8,8,13,0.12) 0%, rgba(8,8,13,0.4) 55%, #110f18 100%);
+    }
+    .hero-ribbon {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: linear-gradient(135deg, var(--red-2), var(--red-3));
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.5);
+    }
+    .hero-content {
+      padding: 4px 18px 22px;
+      position: relative;
+    }
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--gold-1);
+      margin-bottom: 4px;
+    }
+    .hero-h1 {
+      margin: 0;
+      font-size: 1.95em;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      margin: 8px 0 16px;
+      font-size: 0.88em;
+      color: var(--sub);
+      line-height: 1.6;
+    }
+    .hero-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 12px;
+      padding: 8px 4px;
+    }
+    .hero-pill-v {
+      font-size: 1.05em;
+      font-weight: 900;
+      color: var(--gold-1);
+    }
+    .hero-pill-l {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .cta-start {
+      appearance: none;
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 1em;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #140e00;
+      background: linear-gradient(135deg, #ffe999 0%, #eab308 55%, #ca8a04 100%);
+      box-shadow: 0 8px 24px rgba(234, 179, 8, 0.38);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .cta-start:active { transform: scale(0.97); }
+
+    /* Section Headers */
+    .sec {
+      padding: 24px 16px 8px;
+      scroll-margin-top: 56px;
+    }
+    .sec-head {
+      margin-bottom: 16px;
+    }
+    .sec-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: var(--gold-1);
+      background: rgba(212, 175, 55, 0.13);
+      border: 1px solid var(--gold-line);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      margin: 0 0 4px;
+      font-size: 1.4em;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+    .sec-lead {
+      margin: 0;
+      font-size: 0.86em;
+      color: var(--muted);
+    }
+
+    /* Analytics Grid */
+    .num-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .num-card {
+      background: linear-gradient(160deg, #191926 0%, #11111a 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 13px;
+      position: relative;
+      overflow: hidden;
+    }
+    .num-card.highlight {
+      border-color: var(--gold-line);
+      background: linear-gradient(160deg, #221c14 0%, #121118 100%);
+    }
+    .num-label {
+      font-size: 0.76em;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .num-val {
+      font-size: 1.65em;
+      font-weight: 900;
+      line-height: 1.2;
+      margin: 4px 0 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .num-val small {
+      font-size: 0.52em;
+      font-weight: 800;
+      margin-left: 2px;
+      color: var(--sub);
+    }
+    .num-sub {
+      font-size: 0.74em;
+      color: var(--sub);
+    }
+
+    /* Interactive Monthly Bar Chart */
+    .chart-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 14px;
+      margin-bottom: 16px;
+    }
+    .chart-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .chart-title {
+      font-size: 0.92em;
+      font-weight: 800;
+    }
+    .chart-hint {
+      font-size: 11px;
+      color: var(--gold-1);
+      font-weight: 700;
+    }
+    .bars-wrap {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 5px;
+      align-items: end;
+      height: 116px;
+      padding: 10px 2px 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 18px;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+      transition: all 0.22s ease;
+      min-height: 8px;
+    }
+    .bar-col.active .bar-fill {
+      background: linear-gradient(180deg, #ffe27a 0%, #e11d48 100%);
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.55);
+    }
+    .bar-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-col.active .bar-lbl {
+      color: var(--gold-1);
+      font-weight: 900;
+    }
+    .month-spot {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      gap: 11px;
+      align-items: center;
+    }
+    .month-spot-thumb {
+      width: 104px;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+    }
+    .month-spot-info { min-width: 0; flex: 1; }
+    .month-spot-k {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-1);
+    }
+    .month-spot-t {
+      font-size: 0.82em;
+      font-weight: 700;
+      line-height: 1.38;
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Mystery / Reveal Flip Cards (Analytics & Embedded Talk Prompts) */
+    .reveal-card {
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--gold-line);
+      background: linear-gradient(145deg, #211a11 0%, #13111a 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, border-color 0.25s ease;
+    }
+    .reveal-card.crimson {
+      border-color: rgba(225, 29, 72, 0.45);
+      background: linear-gradient(145deg, #251219 0%, #13111a 100%);
+    }
+    .reveal-front {
+      padding: 16px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .reveal-front-left { min-width: 0; flex: 1; }
+    .reveal-chip {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-1);
+      margin-bottom: 6px;
+    }
+    .reveal-card.crimson .reveal-chip {
+      background: rgba(225, 29, 72, 0.22);
+      color: #fda4af;
+    }
+    .reveal-q {
+      margin: 0;
+      font-size: 0.98em;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .reveal-action {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fde047, #d97706);
+      color: #171000;
+      font-size: 11.5px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+    }
+    .reveal-card.crimson .reveal-action {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+    }
+    .reveal-card.open .reveal-action {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--sub);
+      box-shadow: none;
+    }
+    .reveal-back {
+      display: none;
+      padding: 0 15px 16px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      animation: fadeSlide 0.28s ease;
+    }
+    .reveal-card.open .reveal-back { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Chronicle Filter & Month Strip */
+    .sticky-subnav {
+      position: sticky;
+      top: 47px;
+      z-index: 45;
+      background: rgba(8, 8, 13, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 0 8px;
+      margin: 0 -16px 14px;
+      padding-left: 16px;
+      padding-right: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .h-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+    .f-chip {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--sub);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .f-chip.active {
+      background: linear-gradient(135deg, var(--red-2), var(--red-3));
+      border-color: var(--red-1);
+      color: #fff;
+    }
+    .m-chip {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    /* Chronicle Month Block */
+    .m-section {
+      margin-bottom: 24px;
+      scroll-margin-top: 148px;
+    }
+    .m-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .m-badge {
+      background: linear-gradient(135deg, #f5d061, #b48214);
+      color: #120d00;
+      font-size: 1em;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .m-catch {
+      font-size: 0.85em;
+      font-weight: 800;
+      color: var(--gold-1);
+      line-height: 1.35;
+    }
+
+    /* Visual Event Card (YouTube Thumbnail Card) */
+    .ev-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+    .ev-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0d0d12;
+      overflow: hidden;
+    }
+    .ev-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ev-date-pill {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      background: rgba(8, 8, 13, 0.84);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .ev-views-pill {
+      position: absolute;
+      bottom: 9px;
+      right: 9px;
+      background: rgba(8, 8, 13, 0.88);
+      color: var(--gold-1);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .ev-yt-link {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      background: rgba(225, 29, 72, 0.92);
+      color: #fff;
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .ev-body {
+      padding: 12px 14px 14px;
+    }
+    .ev-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .cat-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    .cat-couple { background: rgba(225, 29, 72, 0.2); color: #fda4af; }
+    .cat-biz { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .cat-yt { background: rgba(212, 175, 55, 0.16); color: var(--gold-1); }
+    .ev-title {
+      margin: 0 0 5px;
+      font-size: 0.96em;
+      font-weight: 800;
+      line-height: 1.42;
+    }
+    .ev-desc {
+      margin: 0;
+      font-size: 0.84em;
+      color: var(--sub);
+      line-height: 1.58;
+    }
+
+    /* Authentic Dark-Mode X (Twitter) Post Card */
+    .x-card {
+      background: #0f1117;
+      border: 1px solid #28303f;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+    .x-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+    .x-user {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .x-avatar-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: #222;
+    }
+    .x-avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.14);
+      display: block;
+    }
+    .x-name-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.86em;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .x-verified {
+      color: #1d9bf0;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .x-handle {
+      font-size: 11.5px;
+      color: #71767b;
+    }
+    .x-logo {
+      font-weight: 900;
+      font-size: 15px;
+      color: #e7e9ea;
+      flex-shrink: 0;
+    }
+    .x-text {
+      font-size: 0.92em;
+      line-height: 1.58;
+      color: #e7e9ea;
+      white-space: pre-line;
+      margin: 0 0 10px;
+    }
+    .x-quote {
+      border: 1px solid #2f3640;
+      border-radius: 12px;
+      padding: 10px 11px;
+      background: rgba(255, 255, 255, 0.02);
+      margin-bottom: 10px;
+    }
+    .x-quote-img {
+      width: 100%;
+      border-radius: 9px;
+      margin-top: 8px;
+      display: block;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .x-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #71767b;
+      border-top: 1px solid #1e2430;
+      padding-top: 7px;
+    }
+
+    /* Milestone Card (Non-YouTube/X event like Malaysia or Tokuban) */
+    .mile-card {
+      background: linear-gradient(145deg, #1b1828 0%, #13131c 100%);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* TANIMOTO-KE AWARDS 2026 */
+    .award-cat {
+      background: linear-gradient(170deg, #191622 0%, #101017 100%);
+      border: 1px solid var(--gold-line);
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .award-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .award-kicker {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--gold-1);
+    }
+    .award-status {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      color: var(--muted);
+    }
+    .award-status.picked {
+      background: linear-gradient(135deg, #fde047, #ca8a04);
+      color: #140d00;
+    }
+    .award-title {
+      margin: 0 0 12px;
+      font-size: 1.12em;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .open-nom-btn {
+      appearance: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px dashed var(--gold-line);
+      background: rgba(212, 175, 55, 0.09);
+      color: var(--gold-1);
+      font-size: 0.9em;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .nom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .nom-grid.hidden { display: none; }
+    .nom-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      width: 100%;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .nom-item.winner {
+      border-color: #fde047;
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.22), rgba(225, 29, 72, 0.14));
+      box-shadow: 0 0 20px rgba(234, 179, 8, 0.28);
+    }
+    .nom-thumb {
+      width: 88px;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .nom-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .nom-info { min-width: 0; flex: 1; }
+    .nom-crown {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #fde047;
+      margin-bottom: 2px;
+    }
+    .nom-item.winner .nom-crown { display: block; }
+    .nom-t {
+      font-size: 0.88em;
+      font-weight: 800;
+      line-height: 1.36;
+    }
+    .nom-s {
+      font-size: 0.76em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* FINALE SCORE METER & MEMORIAL PLATE */
+    .meter-card {
+      background: linear-gradient(160deg, #211722 0%, #12111a 100%);
+      border: 1.5px solid rgba(225, 29, 72, 0.45);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .score-num {
+      font-size: 3.3em;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 8px 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .score-unit {
+      font-size: 0.38em;
+      color: var(--gold-1);
+      margin-left: 3px;
+    }
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9f1239 0%, #eab308 60%, #fef08a 100%);
+      outline: none;
+      margin: 12px 0 14px;
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #eab308;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+      cursor: pointer;
+    }
+    .score-verdict {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--gold-line);
+      font-size: 0.88em;
+      font-weight: 700;
+      color: var(--gold-1);
+      display: none;
+    }
+    .score-verdict.show { display: block; animation: fadeSlide 0.3s ease; }
+
+    /* Memorial Summary Plate */
+    .plate {
+      background: linear-gradient(155deg, #1b1710 0%, #0d0d13 55%, #1a1218 100%);
+      border: 2px solid #d4af37;
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(212, 175, 55, 0.1);
+      margin-bottom: 18px;
+    }
+    .plate-head {
+      text-align: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .plate-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+      font-size: 0.86em;
+    }
+    .plate-row:last-child { border-bottom: none; }
+    .plate-k { color: var(--muted); font-weight: 700; flex-shrink: 0; }
+    .plate-v { color: var(--gold-1); font-weight: 800; text-align: right; }
+
+    /* Next Section Button */
+    .next-sec-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 13px;
+      margin-top: 8px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--gold-line);
+      color: var(--gold-1);
+      font-weight: 800;
+      font-size: 0.9em;
+      text-decoration: none;
+    }
+
+    /* Floating Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 70;
+      background: rgba(10, 10, 16, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav-inner {
+      max-width: 500px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .bnav-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 2px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .bnav-btn span.ico { font-size: 16px; line-height: 1.1; }
+    .bnav-btn.active {
+      color: var(--gold-1);
+      background: rgba(212, 175, 55, 0.13);
+    }
+
+    /* Full 55 Videos Drawer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 86vh;
+      background: #13131d;
+      border-top: 2px solid var(--gold-2);
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-top {
+      padding: 14px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .modal-controls {
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .m-input {
+      flex: 1;
+      background: #0b0b12;
+      border: 1px solid var(--line);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+    }
+    .m-select {
+      background: #0b0b12;
+      border: 1px solid var(--line);
+      color: var(--gold-1);
+      padding: 9px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .modal-list {
+      overflow-y: auto;
+      padding: 8px 16px 28px;
+    }
+    .vlist-item {
+      display: block;
+      padding: 10px 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      color: inherit;
+      text-decoration: none;
+    }
+    .vlist-meta {
+      font-size: 11px;
+      color: var(--gold-1);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .vlist-t {
+      font-size: 0.86em;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Sticky Bar -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="live-dot"></span>
+        <span class="topbar-title">谷本家 2026 GRAND FINALE</span>
+      </div>
+      <button id="sizeBtn" class="size-btn" onclick="toggleTextSize()">文字 大きめ</button>
+    </header>
+
+    <!-- OPENING HERO -->
+    <section class="hero" id="top">
+      <div class="hero-frame">
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" data-asset="couple_hero" alt="谷本社長とエリカ社長" />
+          <div class="hero-photo-shade"></div>
+          <span class="hero-ribbon">2026 年末最終回スペシャル</span>
+        </div>
+        <div class="hero-content">
+          <div class="hero-kicker">YEAR IN REVIEW &amp; AWARDS</div>
+          <h1 class="hero-h1 gold-txt">谷本家の2026年</h1>
+          <p class="hero-sub">
+            元日の夫婦喧嘩スタートから、交際24年目の夏、<br>
+            家族6人マレーシア旅、昨日の2,000万ALLまで。<br>
+            ふたりで触って振り返る365日の記録。
+          </p>
+          <div class="hero-pills">
+            <div class="hero-pill">
+              <div class="hero-pill-v">55本</div>
+              <div class="hero-pill-l">今年公開の動画</div>
+            </div>
+            <div class="hero-pill">
+              <div class="hero-pill-v">370万回</div>
+              <div class="hero-pill-l">2026年分 総再生</div>
+            </div>
+            <div class="hero-pill">
+              <div class="hero-pill-v">24年目</div>
+              <div class="hero-pill-l">ふたりの交際歴</div>
+            </div>
+          </div>
+          <button class="cta-start" onclick="startShow()">
+            ✨ 2026年の振り返りをスタート
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: NUMBERS & ANALYTICS -->
+    <section class="sec" id="sec-numbers">
+      <div class="sec-head">
+        <span class="sec-step">CHAPTER 01 ｜ ANALYTICS</span>
+        <h2 class="sec-title gold-txt">数字で見る谷本家の1年</h2>
+        <p class="sec-lead">YouTube全55本のデータから見えた今年の熱量</p>
+      </div>
+
+      <div class="num-grid">
+        <div class="num-card highlight">
+          <div class="num-label">2026年公開 総再生数</div>
+          <div class="num-val gold-txt"><span class="countup" data-target="370">370</span><small>万回</small></div>
+          <div class="num-sub">チャンネル登録者 11.7万人</div>
+        </div>
+        <div class="num-card">
+          <div class="num-label">今年の公開本数・総尺</div>
+          <div class="num-val"><span class="countup" data-target="55">55</span><small>本</small></div>
+          <div class="num-sub">合計 約21時間分の記録</div>
+        </div>
+        <div class="num-card">
+          <div class="num-label">視聴者からの高評価</div>
+          <div class="num-val"><span class="countup" data-target="28722">28,722</span><small>件</small></div>
+          <div class="num-sub">コメント総数 7,799件</div>
+        </div>
+        <div class="num-card highlight">
+          <div class="num-label">ながら見ch（5月始動）</div>
+          <div class="num-val gold-txt">2.76<small>万人</small></div>
+          <div class="num-sub">本編32本・エリカ社長も出演</div>
+        </div>
+      </div>
+
+      <!-- Interactive Monthly Chart -->
+      <div class="chart-box">
+        <div class="chart-head">
+          <span class="chart-title">📊 月別の再生数推移</span>
+          <span class="chart-hint">棒グラフをタップで切替</span>
+        </div>
+        <div id="barsWrap" class="bars-wrap"></div>
+        <div id="monthSpot" class="month-spot"></div>
+      </div>
+
+      <!-- Analytics Secret Flip Card 1 -->
+      <div class="reveal-card" id="quiz-like">
+        <div class="reveal-front" onclick="toggleReveal('quiz-like', true)">
+          <div class="reveal-front-left">
+            <span class="reveal-chip">🔍 データが明かす意外な真実 ①</span>
+            <p class="reveal-q">再生数1位は「三銃士回（49.5万回）」。では視聴者の満足度を表す【高評価率】1位と2位はどの回？</p>
+          </div>
+          <span class="reveal-action">めくる ▶</span>
+        </div>
+        <div class="reveal-back">
+          <div style="padding-top:12px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; gap:10px; align-items:center;">
+              <img data-asset="Po0hnEqiBRg" style="width:96px; aspect-ratio:16/9; border-radius:8px; object-fit:cover; flex-shrink:0;" alt="" />
+              <div>
+                <div style="font-size:11px; font-weight:900; color:#fde047;">🥇 高評価率 1位（3.69% ｜ 1,315高評価）</div>
+                <div style="font-size:0.86em; font-weight:800; line-height:1.35;">70億調達した「谷本式」事業計画書の書き方を特別公開！（1/12）</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <img data-asset="C3FOhhrq6ZI" style="width:96px; aspect-ratio:16/9; border-radius:8px; object-fit:cover; flex-shrink:0;" alt="" />
+              <div>
+                <div style="font-size:11px; font-weight:900; color:#fda4af;">🥈 高評価率 2位（2.05%）＆ コメント率 年間1位の二冠！</div>
+                <div style="font-size:0.86em; font-weight:800; line-height:1.35;">「林さんを基準にするな」妻・エリカ社長の本音が令和の虎界隈へ（7/27）</div>
+              </div>
+            </div>
+            <p style="margin:2px 0 0; font-size:0.83em; color:var(--sub); background:rgba(255,255,255,0.04); padding:9px 11px; border-radius:10px;">
+              💡 激しい議論回が再生数を伸ばす一方、見た人の満足度トップ2は<strong>「谷本社長の本業ノウハウ」</strong>と<strong>「エリカ社長の率直な本音」</strong>でした！
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics Secret Flip Card 2 -->
+      <div class="reveal-card crimson" id="quiz-top5">
+        <div class="reveal-front" onclick="toggleReveal('quiz-top5', false)">
+          <div class="reveal-front-left">
+            <span class="reveal-chip">🔥 データで見る年間ランキング ②</span>
+            <p class="reveal-q">1本で【1,831件】のコメントが殺到！今年の谷本家・再生数トップ5を一気見</p>
+          </div>
+          <span class="reveal-action">開く ▶</span>
+        </div>
+        <div class="reveal-back">
+          <div id="top5List" style="padding-top:12px; display:flex; flex-direction:column; gap:9px;"></div>
+        </div>
+      </div>
+
+      <a class="next-sec-btn" href="#sec-chronicle">次のコーナー「1〜12月 ビジュアル年表」へ ▼</a>
+    </section>
+
+    <!-- CHAPTER 2: 1-12 CHRONICLE + NATURAL TALK CARDS -->
+    <section class="sec" id="sec-chronicle">
+      <div class="sec-head">
+        <span class="sec-step">CHAPTER 02 ｜ CHRONICLE</span>
+        <h2 class="sec-title gold-txt">1月〜12月 谷本家の年表</h2>
+        <p class="sec-lead">YouTube・ふたりのX・家族と会社の歩み（途中に振り返りカードが登場します）</p>
+      </div>
+
+      <div class="sticky-subnav">
+        <div class="h-scroll" style="margin-bottom:6px;">
+          <button class="f-chip active" data-cat="all" onclick="filterChronicle('all')">すべて</button>
+          <button class="f-chip" data-cat="couple" onclick="filterChronicle('couple')">❤️ 夫婦・家族</button>
+          <button class="f-chip" data-cat="biz" onclick="filterChronicle('biz')">💼 会社・新事業</button>
+          <button class="f-chip" data-cat="yt" onclick="filterChronicle('yt')">🐯 YouTube・X</button>
+        </div>
+        <div id="monthStrip" class="h-scroll"></div>
+      </div>
+
+      <div id="chronicleRoot"></div>
+
+      <a class="next-sec-btn" href="#sec-awards">いよいよ「谷本家アワード2026」選考へ 🏆 ▼</a>
+    </section>
+
+    <!-- CHAPTER 3: TANIMOTO-KE AWARDS 2026 -->
+    <section class="sec" id="sec-awards">
+      <div class="sec-head">
+        <span class="sec-step">CHAPTER 03 ｜ TANIMOTO-KE AWARDS</span>
+        <h2 class="sec-title gold-txt">谷本家アワード 2026</h2>
+        <p class="sec-lead">全4部門！おふたりで話し合って「今年の大賞」をタップで選んでください</p>
+      </div>
+
+      <div id="awardsRoot"></div>
+
+      <a class="next-sec-btn" href="#sec-finale">最終コーナー「夫の採点＆2027年へ」 ▼</a>
+    </section>
+
+    <!-- CHAPTER 4: FINALE & SCORE METER -->
+    <section class="sec" id="sec-finale">
+      <div class="sec-head">
+        <span class="sec-step">FINALE ｜ ANSWER &amp; 2027</span>
+        <h2 class="sec-title gold-txt">2026年の最終採点＆記念プレート</h2>
+        <p class="sec-lead">元日の抱負「離婚だけはしたくない」から365日目の答え合わせ</p>
+      </div>
+
+      <div class="meter-card">
+        <div style="font-size:11.5px; font-weight:900; color:#fda4af; letter-spacing:0.08em;">ERIKA'S FINAL JUDGMENT</div>
+        <div style="font-size:1.05em; font-weight:800; margin-top:4px;">エリカ社長が採点！<br>2026年の夫・谷本社長は…</div>
+        <div class="score-num gold-txt"><span id="scoreReadout">75</span><span class="score-unit">点</span></div>
+        <input id="scoreSlider" class="gold-slider" type="range" min="0" max="100" value="75" oninput="updateScorePreview(this.value)" />
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-bottom:14px;">
+          <span>0点（緊急会議）</span>
+          <span>50点（追試）</span>
+          <span>100点（完璧な夫）</span>
+        </div>
+        <button class="cta-start" onclick="lockScore()">🎉 この点数で発表する！</button>
+        <div id="scoreVerdict" class="score-verdict"></div>
+      </div>
+
+      <!-- Auto-updating Memorial Plate -->
+      <div class="plate">
+        <div class="plate-head">
+          <div style="font-size:10.5px; font-weight:900; letter-spacing:0.16em; color:var(--gold-2);">MEMORIAL SUMMARY</div>
+          <div style="font-size:1.18em; font-weight:900; margin-top:2px;" class="gold-txt">谷本家 2026 決定版プレート</div>
+        </div>
+        <div class="plate-row">
+          <span class="plate-k">🏆 ベスト動画大賞</span>
+          <span class="plate-v" id="pl-aw0">未選択（アワードで選択）</span>
+        </div>
+        <div class="plate-row">
+          <span class="plate-k">❤️ 夫婦・家族事件大賞</span>
+          <span class="plate-v" id="pl-aw1">未選択（アワードで選択）</span>
+        </div>
+        <div class="plate-row">
+          <span class="plate-k">📱 ベストX（SNS）大賞</span>
+          <span class="plate-v" id="pl-aw2">未選択（アワードで選択）</span>
+        </div>
+        <div class="plate-row">
+          <span class="plate-k">💼 ベスト挑戦・事業大賞</span>
+          <span class="plate-v" id="pl-aw3">未選択（アワードで選択）</span>
+        </div>
+        <div class="plate-row">
+          <span class="plate-k">👑 2026年 夫の最終採点</span>
+          <span class="plate-v" id="pl-score">発表ボタンで刻印</span>
+        </div>
+      </div>
+
+      <!-- Final Natural Talk Card for 2027 -->
+      <div class="reveal-card" id="talk-final">
+        <div class="reveal-front" onclick="toggleReveal('talk-final', true)">
+          <div class="reveal-front-left">
+            <span class="reveal-chip">✨ 2026年 ラストカード</span>
+            <p class="reveal-q">今年お互いへの「一番のありがとう」と、2027年の谷本家・3つの宣言！</p>
+          </div>
+          <span class="reveal-action">開く ▶</span>
+        </div>
+        <div class="reveal-back">
+          <div style="padding-top:12px; font-size:0.9em; line-height:1.7; color:var(--sub);">
+            <p style="margin:0 0 10px; color:#fff; font-weight:800;">
+              最後に、交際24年目の今年「一番感謝していること」をお互いに1つずつ伝えて、2027年の目標へ！
+            </p>
+            <ul style="margin:0; padding-left:1.2em;">
+              <li><strong>家族・プライベート</strong>（次の海外教育視察はオーストラリア？台湾？／来年の家庭ルール）</li>
+              <li><strong>エースタイル＆新事業</strong>（現場づくり・『ZEROSY』の全国＆海外展開・『ミライサポートワークス』）</li>
+              <li><strong>YouTube『谷本家』</strong>（年始1月4日〜6日公開予定の大型特番『一流の虎は誰だ！？ 目利きの虎』3夜連続公開から2027年が開幕！）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Floating Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <a class="bnav-btn active" href="#sec-numbers" onclick="setActiveNav(0)">
+        <span class="ico">📊</span><span>数字</span>
+      </a>
+      <a class="bnav-btn" href="#sec-chronicle" onclick="setActiveNav(1)">
+        <span class="ico">🗓️</span><span>1〜12月</span>
+      </a>
+      <a class="bnav-btn" href="#sec-awards" onclick="setActiveNav(2)">
+        <span class="ico">🏆</span><span>アワード</span>
+      </a>
+      <a class="bnav-btn" href="#sec-finale" onclick="setActiveNav(3)">
+        <span class="ico">👑</span><span>最終採点</span>
+      </a>
+      <button class="bnav-btn" onclick="openDrawer(true)">
+        <span class="ico">📺</span><span>全55本</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Full 55 Videos Modal Drawer -->
+  <div id="vidDrawer" class="modal-backdrop" onclick="if(event.target===this)openDrawer(false)">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div style="font-weight:900; font-size:0.98em;" class="gold-txt">📺 2026年 公開動画（全55本）</div>
+        <button class="modal-close" onclick="openDrawer(false)">閉じる ✕</button>
+      </div>
+      <div class="modal-controls">
+        <input id="vSearch" class="m-input" type="search" placeholder="検索（例 エリカ、スーツ、出所）" oninput="renderDrawerList()" />
+        <select id="vSort" class="m-select" onchange="renderDrawerList()">
+          <option value="asc">1月→12月</option>
+          <option value="desc">新しい順</option>
+          <option value="views">再生数順</option>
+        </select>
+      </div>
+      <div id="vListRoot" class="modal-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const ASSETS = {};
+
+    function assetUrl(key) {
+      return ASSETS[key] || ("img/" + key + ".jpg");
+    }
+
+    const MONTHLY_STATS = [
+      { m: 1, count: 4, views: 335196, vid: "a5ialqLsv9A", top: "【暴露】さすがに辞めるぞ？最近の令和の虎の裏側と本音（24.3万再生）" },
+      { m: 2, count: 6, views: 1120432, vid: "jsU58_N44ro", top: "ドバシー・上野・森脇vs谷本社長！炎上三銃士に説教（49.6万再生・年間1位）" },
+      { m: 3, count: 5, views: 639435, vid: "-rh92ACDvf4", top: "【緊急】揉めてる虎2人を呼び出して真相を全て聞く（45.7万再生・1,831コメント）" },
+      { m: 4, count: 4, views: 215311, vid: "wwOkeYsqMbs", top: "エリカ社長の説教で桑田社長が2年半沈黙した離婚の真相を語る（5.8万再生）" },
+      { m: 5, count: 5, views: 160954, vid: "wFw4_g-sqWs", top: "井口＆島やんとの新ch『ながら見チャンネル』発足記念！（7.3万再生）" },
+      { m: 6, count: 7, views: 156257, vid: "mY8RRZPjXCc", top: "新会社2社設立＆敵地『REAL VALUE』登壇の裏側に密着" },
+      { m: 7, count: 4, views: 130314, vid: "jeGk41KkyKU", top: "【離婚危機】交際24年の妻から最後通告を受けました（8.9万再生）" },
+      { m: 8, count: 6, views: 320308, vid: "-V5dy6z86f4", top: "森脇サシ飲み（20.9万再生）＆エリカ社長憧れの荒井さんと50分対談" },
+      { m: 9, count: 4, views: 115093, vid: "_rAam3cH3IQ", top: "騒動続きの虎界隈に物申す（7.7万再生）＆レスリー夫妻トーク" },
+      { m: 10, count: 4, views: 166921, vid: "YHQ8o1EftyQ", top: "南主宰・井口社長との対談＆完成した白いオーダースーツお披露目" },
+      { m: 11, count: 5, views: 326585, vid: "EYaPrtZz71c", top: "約2年半ぶりの最終章「出所しました」前後編（計18.2万再生）" },
+      { m: 12, count: 1, views: 9886, vid: "DNnITEnl8dw", top: "引退と2,000万を懸けて初の志願者挑戦！収録の裏側を全て語る（12/10公開）" }
+    ];
+
+    const CHRONICLE = [
+      {
+        month: "1月",
+        catch: "元日の夫婦喧嘩スタート＆本音動画24万再生",
+        events: [
+          { kind: "yt", cat: "couple", date: "1/1", vid: "uOlBNyTuS54", views: "1.7万再生", title: "【2026】新年の挨拶動画を撮ったら夫婦でガチ喧嘩になりました。", desc: "丹波・多可町の絶景カフェへドライブ。モンブランを絞りながら次女出産予定日の昔話や家事トークで白熱！" },
+          { kind: "yt", cat: "biz", date: "1/12", vid: "Po0hnEqiBRg", views: "3.6万再生・高評価率1位", title: "70億調達した「谷本式」事業計画書の書き方を特別公開！", desc: "今年公開した全動画の中で視聴者の高評価率No.1（1,315高評価）を記録した保存版。" },
+          { kind: "yt", cat: "yt", date: "1/19", vid: "a5ialqLsv9A", views: "24.3万再生（年間3位）", title: "【暴露】さすがに辞めるぞ？最近の令和の虎の裏側と本音を全て語ります。", desc: "コメント544件。年明け早々に24万再生を超える大反響。" }
+        ],
+        talkCard: {
+          id: "tc-jan",
+          chip: "💬 1月を振り返ってひとこと",
+          q: "元日の動画のラストで谷本社長が言った「今年の抱負」、覚えていますか？",
+          body: "丹波のカフェで谷本社長が掲げた2026年の抱負は<strong>「来年また2人揃って『あけましておめでとうございます』と言えるように、離婚だけはしたくない」</strong>でした（エリカ社長「だいぶ低いよね？」／谷本社長「いや高すぎやろ！」）。ここから激動の1年が始まりました。"
+        }
+      },
+      {
+        month: "2月",
+        catch: "月間112万再生！Tier表＆三銃士回が大爆発",
+        events: [
+          { kind: "yt", cat: "yt", date: "2/2", vid: "PsnnZ-Nid8w", views: "21.5万再生（年間4位）", title: "勝手に虎を“経営者として”格付けしたら論争を呼ぶTier表が爆誕", desc: "コメント641件。X上でも虎や視聴者を巻き込む大きな議論に。" },
+          { kind: "yt", cat: "yt", date: "2/16", vid: "jsU58_N44ro", views: "49.6万再生（年間1位👑）", title: "ドバシー・上野・森脇vs谷本社長！炎上三銃士を呼び出して説教", desc: "2026年の谷本家チャンネル最高再生数を記録（コメント880件）。" },
+          { kind: "yt", cat: "yt", date: "2/23", vid: "HpAiKiTqRiI", views: "17.6万再生（年間6位）", title: "引退した井口社長を呼び出して「引退後の本音」をサシ飲みで聞く", desc: "のちの『ながら見チャンネル』結成へとつながる重要回。翌週の島やん回も14.9万再生。" }
+        ]
+      },
+      {
+        month: "3月",
+        catch: "62分の緊急対談に年間最多1,831コメント",
+        events: [
+          { kind: "yt", cat: "yt", date: "3/13", vid: "-rh92ACDvf4", views: "45.7万再生（年間2位）", title: "【緊急】揉めてる虎2人を呼び出して噂の真相を全て吐き出してもらいました", desc: "62分の長尺対談。コメント1,831件は今年の全動画でダントツ1位。" },
+          { kind: "yt", cat: "yt", date: "3/30", vid: "Eg9PdilyYvc", views: "2.6万再生", title: "【BreakingDown19】因縁の溝口勇児に突撃", desc: "6月の敵地『REAL VALUE』登壇へとつながる伏線に。" }
+        ]
+      },
+      {
+        month: "4月",
+        catch: "エリカ社長×桑田社長の対談が大好評",
+        events: [
+          { kind: "yt", cat: "couple", date: "4/11", vid: "wwOkeYsqMbs", views: "5.8万再生", title: "エリカ社長の説教で桑田社長が2年半沈黙した“離婚の真相”をついに語る", desc: "夫婦＋桑田社長で共演。エリカ社長の鋭くも温かい聞き出し方に視聴者から絶賛の声。" }
+        ]
+      },
+      {
+        month: "5月",
+        catch: "『ながら見ch』始動＆令和の虎EXPO・総選挙",
+        events: [
+          { kind: "yt", cat: "yt", date: "5/4・5/23", vid: "wFw4_g-sqWs", views: "登録者2.76万人へ急成長", title: "『井口・谷本・島やんのながら見チャンネル』発足・本始動！", desc: "5月23日に初回配信。切り抜き最高207万再生・本編32本の人気番組へ。" },
+          { kind: "yt", cat: "yt", date: "5/11", vid: "AiPTkJf0v2Y", views: "計5.8万再生（同日2本）", title: "『令和の虎総選挙2026』＆『令和の虎EXPO』波乱の舞台裏に密着", desc: "大型イベントの裏側と総選挙への想いを同日2本公開。" }
+        ]
+      },
+      {
+        month: "6月",
+        catch: "新会社2社設立＆敵地『REAL VALUE』でREAL獲得",
+        events: [
+          { kind: "yt", cat: "biz", date: "6/15", vid: "shrkRWbpiEw", views: "高評価率 年間3位", title: "これからの人生を懸けた「最後の挑戦」。新会社2社設立と番組出演の裏側", desc: "求人事業『リアリー』と、役員報酬ゼロで全利益を子ども食堂や福祉支援に還元する『ミライサポートワークス』を設立。サロン『AKIND LINKS』も本格始動。" },
+          { kind: "yt", cat: "biz", date: "6/24", vid: "mY8RRZPjXCc", views: "完全REAL獲得！", title: "敵地『REAL VALUE』に志願者として登壇！怒号と涙の舞台裏", desc: "15年前に夢を書いた紙を胸ポケットに入れて登壇し、見事REALを獲得。" },
+          { kind: "x", cat: "yt", user: "tanimoto", date: "6月下旬のX", metrics: "REAL VALUE公開直後", text: "巻き込まれた。\n今回の発端になったのは、俺が出演したREAL VALUE回を、公開から24時間も経たないタイミングで三銃士chが生配信で取り上げたこと。\n俺は運営から「ネタバレにならないよう注意してください」と言われていたので投稿内容にもかなり気を遣っていた。それにもかかわらず…" }
+        ],
+        talkCard: {
+          id: "tc-jun",
+          chip: "💬 上半期を振り返ってひとこと",
+          q: "新チャンネル始動・新会社設立・敵地登壇と走り続けた上半期、お互いにどう見えていましたか？",
+          body: "大阪の福祉施設の不正問題で約300人の再就職・施設紹介に無償で奔走した経験から生まれた『ミライサポートワークス』と、15年越しの夢の紙。当時の心境や、横で見ていたエリカ社長の印象はいかがでしたか？"
+        }
+      },
+      {
+        month: "7月",
+        catch: "交際24年目の「最後通告」と家族パスポート初申請",
+        events: [
+          { kind: "yt", cat: "couple", date: "7/20", vid: "jeGk41KkyKU", views: "8.9万再生（年間10位）", title: "【離婚危機】交際24年の妻から最後通告を受けました。", desc: "7月24日で交際丸23年→24年目へ。お子さんの受験や「旅行中もスマホばかり」へのエリカ社長の本音を受け、東京出張の頻度を調整。収録前日に家族のパスポートを初申請！" },
+          { kind: "x", cat: "yt", user: "tanimoto", date: "2026年7月26日", metrics: "20万回表示", text: "めっちゃムカつきます‼️\nで、島やんがしたんですか？\nでも子どもに今聞きました。\n親が喧嘩してるのは見たくない…との事です😭\nファンも然りではないでしょうか？\n王者の風格、頼みます🙇‍♂️🍜", quoteUser: "王道家 @oudouyakashiwa", quoteText: "人の家の子供のしつけ 文句言われたらむかつきませんか？" },
+          { kind: "yt", cat: "couple", date: "7/27", vid: "C3FOhhrq6ZI", views: "コメント率 年間1位👑", title: "「林さんを基準にするな」妻・エリカ社長の本音が令和の虎界隈へ", desc: "前週のコメント欄がエリカ社長支持一色に。「承認欲求はお酒と同じでコントロールしてエネルギーに変えるなら賛成」の名言が誕生。" }
+        ]
+      },
+      {
+        month: "8月",
+        catch: "エリカ社長が憧れの荒井さんと対面＆森脇回20万再生",
+        events: [
+          { kind: "yt", cat: "yt", date: "8/3", vid: "ODe6k5GhKdM", views: "20.9万再生（年間5位）", title: "何もかも失った森脇とサシ飲み。再起する覚悟を聞きました。", desc: "厳しい状況にある仲間と正面から向き合った対談が20万再生突破。" },
+          { kind: "yt", cat: "couple", date: "8/10", vid: "-V5dy6z86f4", views: "5.2万再生（50分大作）", title: "【登録者100万人超】ドントテルミー荒井さんと戦争・教育・留学トーク", desc: "エリカ社長がメンバーシップに入りギフトも送っていた唯一の憧れの方と念願の夫婦共演！" },
+          { kind: "yt", cat: "couple", date: "8/17", vid: "1vU6Hg3ZZBw", views: "オーダースーツ企画前編", title: "オーダースーツ否定派の妻を志願者・金子さんが接客した結果…", desc: "10月の完成お披露目へと続く夫婦検証企画。" }
+        ]
+      },
+      {
+        month: "9月",
+        catch: "家族6人で初のマレーシア教育視察へ！（大冒険）",
+        events: [
+          { kind: "yt", cat: "couple", date: "9/14", vid: "xCYyEOU4ftg", views: "夫婦4人コラボ", title: "「嫁から一生聞かないであろう言葉たち」レスリーさんご夫妻と夫婦トーク", desc: "ご主人も登場し、子育てや夫婦のリアルな掛け合い裏話で意気投合。" },
+          { kind: "mile", cat: "couple", date: "秋（X・動画で報告）", badge: "✈️ 家族6人 初海外視察", title: "完成したパスポートでマレーシア教育・移住視察旅行へ！", desc: "①初日にまさかの飛行機欠航（星野リゾート宿泊に） ②到着後のデジタル入国申請（MDAC）6人分をエリカ社長がチップ交渉で20分で突破 ③33階ホテルの窓を開けてヘイズ（煙）に驚くなど、忘れられない家族旅に！" }
+        ],
+        talkCard: {
+          id: "tc-sep",
+          chip: "💬 夏〜秋を振り返ってひとこと",
+          q: "7月の話し合いからマレーシア家族6人旅、憧れの荒井さん対面まで…家族の思い出ベスト1は？",
+          body: "パスポートを取って実際に行動に移したマレーシア視察や、お子さん4人（小6・小5・小1・4歳）の今年の成長・受験・学校行事で、今振り返って一番笑ったことや嬉しかったことは何ですか？"
+        }
+      },
+      {
+        month: "10月",
+        catch: "井口社長・南主宰との対談＆お気に入り白スーツ誕生",
+        events: [
+          { kind: "yt", cat: "yt", date: "10/5・10/19", vid: "UTRU2wTppqc", views: "2本計 15.6万再生", title: "井口社長との久々サシトーク＆南主宰・初期アバへの直球提言", desc: "起業論から関西版を良くするための本音議論まで連続ヒット。" },
+          { kind: "yt", cat: "couple", date: "10/26", vid: "YHQ8o1EftyQ", views: "お気に入り白スーツ完成", title: "オーダースーツ否定派の妻と丸投げした谷本社長が完成スーツを着た結果", desc: "完成した白スーツを谷本社長が大気に入りし、次回収録にもそのまま着用して登場！" }
+        ]
+      },
+      {
+        month: "11月",
+        catch: "ながら見夫婦共演・介護の日のW挑戦・2年半越しの出所回",
+        events: [
+          { kind: "yt", cat: "couple", date: "11/2", vid: "9VGFd4GL-68", views: "麺スタイル谷本家Uber開始", title: "「自由な時間与えてますやん」夫の一言に妻・エリカ社長の不満が再び爆発", desc: "7月からの行動中間報告。次男が「パパと寝る」ようになった嬉しい変化の一方、カレンダーの塾送迎と飲み会問題が議題に。" },
+          { kind: "mile", cat: "yt", date: "11/6 収録", badge: "🎍 年始大型特番", title: "谷本家 年始特番『一流の虎は誰だ！？ 目利きの虎』を大阪ベイで収録！", desc: "豪華虎14名・カメラ16台規模が集結した過去最大スケールの特番（2027年1月4日〜6日公開予定）。" },
+          { kind: "yt", cat: "couple", date: "11/7（ながら見ch）", vid: "IE7Fg33aJZI", views: "7.3万再生（ながら見）", title: "『ながら見チャンネル』にエリカ社長がゲスト登場！", desc: "門限0時以降1分1万円（過去最高一晩240万円＝ロレックス）秘話や、約500人と面談しエースタイルの離職率を下げた経営手腕に井口社長も感嘆！" },
+          { kind: "x", cat: "biz", user: "tanimoto", date: "2026年11月11日（介護の日）", metrics: "同日に『ZEROSY』登記完了", text: "11月11日は「介護の日」\nそんな日に、利用者さんたちとまさかの「大人の遠足」！？\n\nやるやん！！！\nエリカ社長率いるエースタイル👏\n\n俺も負けられない。頑張らねば。", quoteUser: "エリカ社長【（株）エースタイル代表取締役】 @erinahisho", quoteText: "今日は利用者様大人の遠足😊\n12:00前後に現地からインスタライブします✌️", quoteImg: "nifrel" },
+          { kind: "yt", cat: "yt", date: "11/23・11/30", vid: "EYaPrtZz71c", views: "前後編 計18.2万再生", title: "約2年半ぶり「出所しました」と連絡…例の件の最終章（前編・後編）", desc: "入社当日に音信不通となり刑務所から手紙をくれた男性と出所3日後に対面し、預かっていた時計を返却。" }
+        ],
+        talkCard: {
+          id: "tc-nov",
+          chip: "💬 11月を振り返ってひとこと",
+          q: "11月11日「介護の日」に重なった『大人の遠足』と『ZEROSY設立』…今年の会社の歩みはどうでしたか？",
+          body: "現場を回ってスタッフ一人ひとりの声を聞き利用者さんとニフレル遠足を実現したエリカ社長と、同じ介護の日にAI採用・受電サービス『ゼロジープラス株式会社』を登記した谷本社長。「0→1を作る夫」と「1から組織を育てる妻」で振り返る今年の仕事、そして11月以降の家庭での変化（ソファとの一体化その後）は？"
+        }
+      },
+      {
+        month: "12月",
+        catch: "ホルモン屋1分ツッコミ・忘年会・4年半越しの初志願ALL達成！",
+        events: [
+          { kind: "x", cat: "couple", user: "erika", date: "2026年12月4日 17:09", metrics: "1分後の高速引用ツッコミ", text: "仕事や！🙄", quoteUser: "谷本吉紹｜エースタイルGroup @kaigo_akaruku（17:08）", quoteText: "ホルモンの店で軽飲みナウ。\n飲み相手が携帯ばっかり触ってる。\nなんやねん…" },
+          { kind: "x", cat: "couple", user: "erika", date: "2026年12月5日〜6日", metrics: "1.6万回表示", text: "若い頃『なんでおっさん酒呑んだらクダまくんやろ』ってバカにしてたけど 昨日は私がクダまいてました（家帰ってきて旦那に） だんだんおっさんに進化してます\n商人リンクス忘年会 楽しすぎて 飲み過ぎました\n\n（翌6日にはお子さんの謎ジャンケン「さいしょはぐっちょまっちょはなくそぴーまん とんこつらーめん ぷーさん」投稿でほっこり）" },
+          { kind: "x", cat: "biz", user: "tanimoto", date: "2026年12月10日（昨日！）", metrics: "37.5万回表示", text: "令和の虎に出演して4年半。ふと気づいた。俺志願者として出演したことがない…\nREAL VALUEではREALを獲得した。ならば令和の虎でもALLを獲得してやる！\n『私に忖度しない虎をお願いします』と要望したらドラゴン細井に林主宰…さらに『NOTHINGなら虎を引退する』とまで言ってしまった。" },
+          { kind: "yt", cat: "biz", date: "12/10（昨日公開！）", vid: "DNnITEnl8dw", views: "EXCEEDで2,000万円ALL達成！", title: "【セルフ後追い】引退と2000万を懸けて初の志願者挑戦！収録の裏側を全て話します", desc: "AIサービス『ZEROSY』で計5,000万円が積まれ見事ALL達成（林800万・安藤800万・東400万）！見学席で「最悪6人目の虎で全額出すつもりだった」と見守っていた詠子社長の言葉に、番組への愛を再確認。" }
+        ],
+        talkCard: {
+          id: "tc-dec",
+          chip: "💬 12月・昨日を振り返ってひとこと",
+          q: "ホルモン屋の「仕事や！🙄」から、昨日の『令和の虎』初志願者2,000万円ALL達成まで！",
+          body: "虎歴4年半で初めて本家の志願者席に座り「やっぱり令和の虎がめっちゃ好きやった」と語った昨日の公開動画。挑戦を終えた今の谷本社長の手応えと、横で見守っていたエリカ社長の率直な感想は？"
+        }
+      }
+    ];
+
+    const AWARDS = [
+      {
+        catId: 0,
+        kicker: "CATEGORY 01",
+        title: "🏆 今年のベスト動画（印象に残った回）部門",
+        openByDefault: true,
+        nominees: [
+          { id: "v1", thumb: "jsU58_N44ro", title: "炎上三銃士を呼び出して説教回", sub: "2/16公開 ｜ 49.6万再生で2026年再生数No.1" },
+          { id: "v2", thumb: "-V5dy6z86f4", title: "エリカ社長が憧れのドントテルミー荒井さんと対面", sub: "8/10公開 ｜ メンバーシップ会員だった妻と50分対談" },
+          { id: "v3", thumb: "EYaPrtZz71c", title: "約2年半越しの最終章「出所しました」前後編", sub: "11/23・30公開 ｜ 計18.2万再生・時計返却と再出発" },
+          { id: "v4", thumb: "IE7Fg33aJZI", title: "『ながら見ch』エリカ社長ゲスト出演回", sub: "11/7公開 ｜ 門限一晩240万円＆離職率改善の話で大盛り上がり" }
+        ]
+      },
+      {
+        catId: 1,
+        kicker: "CATEGORY 02",
+        title: "❤️ 谷本家 夫婦＆家族ニュース部門",
+        openByDefault: false,
+        nominees: [
+          { id: "c1", thumb: "uOlBNyTuS54", title: "元日カフェでの「今年は離婚だけはしたくない」宣言", sub: "1/1公開 ｜ 新年挨拶のはずが次女出産予定日の昔話で大激論" },
+          { id: "c2", thumb: "jeGk41KkyKU", title: "交際24年目の「最後通告」からの初パスポート申請", sub: "7/20公開 ｜ 話し合いを経て次男が「パパと寝る」嬉しい変化も" },
+          { id: "c3", icon: "✈️", title: "家族6人マレーシア視察（欠航＆入国QRチップ突破）", sub: "9月〜秋 ｜ 星野リゾート泊・エリカ社長の機転・33階のヘイズ" },
+          { id: "c4", thumb: "YHQ8o1EftyQ", title: "オーダースーツ否定派の妻×お気に入り白スーツ誕生", sub: "8/17・10/26公開 ｜ そのまま11月の夫婦収録でも着用！" }
+        ]
+      },
+      {
+        catId: 2,
+        kicker: "CATEGORY 03",
+        title: "📱 ベストX（SNS）名言・事件部門",
+        openByDefault: false,
+        nominees: [
+          { id: "x1", icon: "🍻", title: "ホルモン屋「携帯ばっかり触ってる」→ 1分後「仕事や！🙄」", sub: "12/4 ｜ 夫婦の立場逆転にタイムラインがほっこり" },
+          { id: "x2", icon: "🐧", title: "11/11介護の日「大人の遠足」に「やるやん！エースタイル👏」", sub: "11/11 ｜ ニフレル日帰りツアーを夫がXで全力称賛" },
+          { id: "x3", icon: "🍜", title: "王道家論争へ「親が喧嘩してるのは見たくないと子どもが😭」", sub: "7/26 ｜ 20万表示・ユーモアと父親目線の仲裁ポスト" },
+          { id: "x4", icon: "🍶", title: "商人リンクス忘年会「家帰って旦那にクダまいた・おっさん進化」", sub: "12/5 ｜ エリカ社長の飾らない翌日朝ポスト（1.6万表示）" }
+        ]
+      },
+      {
+        catId: 3,
+        kicker: "CATEGORY 04",
+        title: "💼 ベスト挑戦・ビジネス部門",
+        openByDefault: false,
+        nominees: [
+          { id: "b1", icon: "🏥", title: "エースタイル約500人面談で離職率改善＆利用者さん遠足", sub: "エリカ社長が現場を回り「仕組みと寄り添い」で組織を強化" },
+          { id: "b2", thumb: "shrkRWbpiEw", title: "福祉支援『ミライサポートワークス』＆敵地REAL獲得", sub: "6月 ｜ 15年前の夢の紙を胸に登壇・利益をすべて支援へ" },
+          { id: "b3", thumb: "DNnITEnl8dw", title: "AI事業『ZEROSY』設立＆本家『令和の虎』2,000万ALL", sub: "11/11登記・12/10公開 ｜ 虎歴4年半で初の志願者ALL達成" },
+          { id: "b4", thumb: "wFw4_g-sqWs", title: "『ながら見ch』＆サロン『AKIND LINKS』急成長", sub: "番組登録者2.76万人突破・関西最大級コミュニティへ" }
+        ]
+      }
+    ];
+
+    const ALL_VIDEOS = [
+      { d: "2026-01-01", v: 17101, c: 36, id: "uOlBNyTuS54", t: "【2026】新年の挨拶動画を撮ったら夫婦でガチ喧嘩になりました。" },
+      { d: "2026-01-12", v: 35662, c: 65, id: "Po0hnEqiBRg", t: "【完全保存版】70億調達した「谷本式」事業計画書の書き方を特別公開！" },
+      { d: "2026-01-19", v: 242565, c: 544, id: "a5ialqLsv9A", t: "【暴露】さすがに辞めるぞ？最近の令和の虎がヤバすぎるので裏側と本音を全て語ります。" },
+      { d: "2026-01-26", v: 39868, c: 91, id: "3fnevQc1LDk", t: "【被害額8000万】谷本社長も騙された！視聴者を狙う悪徳ビジネスの手口を暴露します" },
+      { d: "2026-02-02", v: 215493, c: 641, id: "PsnnZ-Nid8w", t: "【令和の虎】勝手に虎を”経営者として”格付けしたら論争を呼ぶTier表が爆誕しました" },
+      { d: "2026-02-09", v: 76568, c: 103, id: "NpWLJk0pzjE", t: "勘違いするな！令和の虎を見て起業した気になっている人へ。これがビジネスの現実です。" },
+      { d: "2026-02-16", v: 495641, c: 880, id: "jsU58_N44ro", t: "ドバシー・上野・森脇vs谷本社長！キレ芸頼りの炎上三銃士を呼び出してガチ説教したら乱闘になりました。" },
+      { d: "2026-02-17", v: 7756, c: 11, id: "G1MTaG2WV5s", t: "”雑魚”と罵倒された大学生が3ヶ月で覚醒…谷本社長に「独り占めしたい！」と言わせるまでのプレゼンの一部始終" },
+      { d: "2026-02-23", v: 176345, c: 331, id: "HpAiKiTqRiI", t: "【令和の虎】引退した井口社長を呼び出して「引退後の本音」や「令虎への不満」を酒飲みながら聞いてみました。" },
+      { d: "2026-02-28", v: 148629, c: 450, id: "9LC83wgfUo8", t: "【緊急】令和の虎で起きた島やん＆チャーミー「暴露事件」の裏側と”衝撃の結末”をお届けします。" },
+      { d: "2026-03-09", v: 5653, c: 10, id: "0EJCc7VwISk", t: "【谷本商人塾】有名社長たちの”普段は語れない”SNS戦略がスゴすぎたので公開します。" },
+      { d: "2026-03-13", v: 457089, c: 1831, id: "-rh92ACDvf4", t: "【緊急】ガチで揉めてる虎2人を呼び出して噂の真相を全て吐き出してもらいました。" },
+      { d: "2026-03-23", v: 139169, c: 133, id: "Tf8pQF5fjRA", t: "【令和の虎】最近暴走している森脇にガチ説教！炎上した関西版の裏でとんでもないことが起こっていました。" },
+      { d: "2026-03-26", v: 11522, c: 30, id: "CcO6bZQxbbM", t: "【令和の虎】茂木のジジイがお礼と見せかけて事業の宣伝に来たので返り討ちにしました。" },
+      { d: "2026-03-30", v: 26002, c: 30, id: "Eg9PdilyYvc", t: "【BreakingDown19】因縁の溝口勇児に突撃したら暴行を受けたので訴えます。" },
+      { d: "2026-04-06", v: 61900, c: 94, id: "kjn7r4sSvlU", t: "【ガチ飲み】絶品メシ＆日本酒のペアリングに悶絶！泥酔おじさんたちの止まらないぶっちゃけトーク" },
+      { d: "2026-04-11", v: 58206, c: 78, id: "wwOkeYsqMbs", t: "【令和の虎】谷本社長の鬼嫁・エリカ社長のガチ説教で桑田社長が2年半沈黙した\"離婚の真相\"をついに語る…" },
+      { d: "2026-04-22", v: 48399, c: 127, id: "A7s9IcRkwhc", t: "【高木×森脇事件のその後】解決したかと思いきや、どうやらまだ\"言い足らないこと\"があるらしい…" },
+      { d: "2026-04-27", v: 46806, c: 43, id: "JKNcNDCdUq4", t: "【令和の虎】毒舌論破王・為国が襲来！三銃士との因縁、あの虎との絶縁宣言など忖度ゼロで斬りまくる" },
+      { d: "2026-05-04", v: 72631, c: 103, id: "wFw4_g-sqWs", t: "【令和の虎】井口＆島やんとの新ch発足記念！撮影直後の雑談で荒れまくりの”あの騒動”について語りました" },
+      { d: "2026-05-11", v: 30743, c: 172, id: "bP8msJU0JhQ", t: "【緊急】令和の虎総選挙2026について話しておきたいことがあります。" },
+      { d: "2026-05-11", v: 27221, c: 57, id: "AiPTkJf0v2Y", t: "【令和の虎EXPO】平出社長と一触即発、詠子さんに値下げ直談判…波乱だらけの祭典の裏側に密着！" },
+      { d: "2026-05-18", v: 20850, c: 40, id: "IncAh0tGpgk", t: "【令和の虎】谷本社長が途中退出するほどの問題児・森日向子に説教します【関西学生版】" },
+      { d: "2026-05-25", v: 9509, c: 12, id: "LemgMwmujtU", t: "【令和の虎】なぜ”条件付きALL”の志願者は圧倒的に成功するのか？谷本社長が語るお金の考え方と”ミスから学ぶ”マインド" },
+      { d: "2026-06-01", v: 52307, c: 113, id: "Oit2MjW_oR0", t: "【令和の虎】「辞めるべき虎は他におる」野口社長を虎に引き上げた谷本が、責任を持って引退を止めます。" },
+      { d: "2026-06-08", v: 44980, c: 41, id: "387L_Zk9opc", t: "【暴露】島やんの会社のヤバすぎる実状を話しながら、高澤・茂木両社長の引退の真相と「ながら見チャンネル」の裏側について語ります。" },
+      { d: "2026-06-15", v: 15159, c: 50, id: "shrkRWbpiEw", t: "これからの人生を懸けた「最後の挑戦」について。新会社設立と、某番組出演の裏側を語ります。" },
+      { d: "2026-06-17", v: 0, c: 0, id: "InXtBmX2Pww", t: "谷本家 ライブ配信" },
+      { d: "2026-06-22", v: 2673, c: 48, id: "zsB0tXikdhU", t: "「君、バカ？」令和の虎出演直前の20歳社長を谷本社長が\"虎役\"でガチ詰めした様子を公開します。" },
+      { d: "2026-06-23", v: 16082, c: 76, id: "9eRVNPwa95Y", t: "【雑談】井口のドン引き奇行・島やん整形疑惑！令和の虎収録直後に２人で激ゆる楽屋トーク！" },
+      { d: "2026-06-24", v: 25056, c: 49, id: "mY8RRZPjXCc", t: "【因縁対決】令和の虎出禁・トモハッピーvs谷本社長！衝撃の展開となったREAL VALUEの裏側に密着しました。" },
+      { d: "2026-07-06", v: 5464, c: 18, id: "imYoD_6nQdU", t: "【令和の虎】本家級の逸材！？気になる\"〇〇版\"の虎を呼び出したら「島やん逮捕」「後藤主宰は虚像」など危険なトークの連発でした。" },
+      { d: "2026-07-13", v: 20555, c: 56, id: "D2eM5miIqcU", t: "令和の龍に現役虎が出演!?三銃士chがREAL VALUEネタバレで激怒…初期アバ出禁・青汁vs溝口など最近の騒動について語ります。" },
+      { d: "2026-07-20", v: 88899, c: 145, id: "jeGk41KkyKU", t: "【離婚危機】交際24年の妻から最後通告を受けました。令和の虎、家族、これからの夫婦について話します。" },
+      { d: "2026-07-27", v: 15396, c: 87, id: "C3FOhhrq6ZI", t: "前回は夫、今度は“あの界隈”へ…「林さんを基準にするな」妻・エリカ社長の本音が令和の虎界隈にまで及びはじめました。" },
+      { d: "2026-08-03", v: 209333, c: 160, id: "ODe6k5GhKdM", t: "【離婚・追放・炎上・入院】何もかも失った森脇とサシ飲み。令和の龍で再起する覚悟を聞きました。" },
+      { d: "2026-08-10", v: 51894, c: 52, id: "-V5dy6z86f4", t: "【登録者100万人超】ドントテルミー荒井さんに戦争・教育・留学について聞いたら、妻がガチファンすぎてとんでもない収録になりました" },
+      { d: "2026-08-14", v: 8651, c: 9, id: "JfxoCDcmHCw", t: "令和の虎から一生聞かないであろう言葉たち（ショート）" },
+      { d: "2026-08-17", v: 16477, c: 35, id: "1vU6Hg3ZZBw", t: "【令和の虎後追い】“完璧”と絶賛された志願者の接客力は本物か？オーダースーツ否定派の妻をガチ接客してもらった結果…" },
+      { d: "2026-08-26", v: 20527, c: 56, id: "MC5YP6H9wvU", t: "【令和の虎】「その回答、薄すぎる」条件付きALLの3人を再び呼び出し、“福祉への覚悟”を問い詰めました。" },
+      { d: "2026-08-31", v: 13426, c: 18, id: "FCn-b-wHwrE", t: "【令和の虎】「絶対揉める」コメント欄に否定され心が折れた志願者を呼び、シニア犬預かり施設の現在を聞きました。" },
+      { d: "2026-09-07", v: 76911, c: 104, id: "_rAam3cH3IQ", t: "令和の龍始動・踏み絵炎上・野口社長激怒…騒動続きの虎界隈に物申す！本人とのやり取りや林主宰の決算書の話まで【令和の虎】" },
+      { d: "2026-09-14", v: 4570, c: 11, id: "xCYyEOU4ftg", t: "【ご主人も登場】「嫁から一生聞かないであろう言葉たち」で話題のレスリーさんと夫婦トーク！" },
+      { d: "2026-09-21", v: 3600, c: 9, id: "NLqPnzPBsC8", t: "【大阪】ホリエモンも訪れた「相撲横丁」に潜入したら、白鵬の弟子とガチ相撲することになりました。" },
+      { d: "2026-09-28", v: 30012, c: 39, id: "0Y1F3eCKj8Y", t: "【令和の虎】可愛いだけじゃダメと言われた志願者のその後…手嶋さんの壮絶な半生と本編で伝えきれなかった想い【後追い】" },
+      { d: "2026-10-05", v: 77094, c: 23, id: "odSBxjBTtSA", t: "「みんな起業した方がいい！」井口社長と久々のサシトークで虎の引退発表の裏事情・稼ぎ方・ALLを狙うコツを語り尽くしました。" },
+      { d: "2026-10-12", v: 2975, c: 9, id: "bUBJG_DTwdM", t: "「メロい」って何？setlogは何が違う？昭和生まれの谷本が令和のギャルに若者文化を教わっていたら超カワイイ動画が撮れました。" },
+      { d: "2026-10-19", v: 78842, c: 201, id: "UTRU2wTppqc", t: "【令和の虎】初期アバの出禁解除・お金を出さない虎・本家との再生数の差…南主宰と本人に、溜めていた不満をぶつけました。" },
+      { d: "2026-10-26", v: 8010, c: 17, id: "YHQ8o1EftyQ", t: "【令和の虎】オーダースーツ否定派の妻と丸投げした谷本社長が完成したスーツを着てみたら予想外の結果に…" },
+      { d: "2026-11-02", v: 16104, c: 25, id: "9VGFd4GL-68", t: "【意見求む】「自由な時間与えてますやん」行動を改めると誓った夫の無神経な一言に妻・エリカ社長の不満が再び大爆発しました" },
+      { d: "2026-11-09", v: 74934, c: 107, id: "tWa2HRkh-Bs", t: "【前代未聞】関西版令和の虎で条件付きALLを達成した志願者が、重大な事実を隠していたことが発覚しました。" },
+      { d: "2026-11-16", v: 53432, c: 37, id: "WRGJTnD5gzA", t: "【界隈ニュース】「認定虎制度をやった方がいい」〇〇版の虎逮捕に谷本社長が物申す！ななえママ騒動・令和の龍・FLASH勝訴まで" },
+      { d: "2026-11-23", v: 86873, c: 100, id: "qCqSYLHE9Uc", t: "【緊急】突然「出所しました」と連絡が来ました。約2年半ぶり、例の件の最終章を公開します。" },
+      { d: "2026-11-30", v: 95242, c: 122, id: "EYaPrtZz71c", t: "【事態急変】全財産3万円、住所なし。出所直後の男の壮絶な現実…借金50万の担保に預けた高級時計が「査定不能」と告げられ…" },
+      { d: "2026-12-10", v: 9886, c: 45, id: "DNnITEnl8dw", t: "【セルフ後追い】引退と2000万を懸けて初の志願者挑戦！ドラゴン細井・林主宰への本音と、収録の裏側を全て話します【令和の虎】" }
+    ];
+
+    /* Hydrate static data-asset imgs */
+    function hydrateStaticAssets() {
+      document.querySelectorAll('img[data-asset]').forEach(img => {
+        img.src = assetUrl(img.getAttribute('data-asset'));
+      });
+    }
+
+    /* Text Size Toggle */
+    function toggleTextSize() {
+      const on = document.body.classList.toggle('large-mode');
+      const b = document.getElementById('sizeBtn');
+      b.classList.toggle('on', on);
+      b.textContent = on ? '文字 標準' : '文字 大きめ';
+    }
+
+    /* Confetti & Ambient Gold Particles */
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+    const confetti = [];
+    const dust = [];
+
+    function resizeCanvas() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 22; i++) {
+      dust.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.6 + 0.5,
+        vy: -(Math.random() * 0.28 + 0.08),
+        a: Math.random() * 0.45 + 0.12
+      });
+    }
+
+    function burstConfetti(count) {
+      const colors = ['#fde047', '#eab308', '#fb7185', '#e11d48', '#ffffff', '#f59e0b'];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: W * (0.2 + Math.random() * 0.6),
+          y: H * 0.32,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -(Math.random() * 8 + 3),
+          w: Math.random() * 7 + 4,
+          h: Math.random() * 5 + 3,
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        });
+      }
+    }
+
+    function tickFx() {
+      ctx.clearRect(0, 0, W, H);
+      for (const d of dust) {
+        d.y += d.vy;
+        if (d.y < -5) { d.y = H + 5; d.x = Math.random() * W; }
+        ctx.fillStyle = `rgba(245, 208, 97, ${d.a})`;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.24;
+        c.rot += c.vr;
+        c.life -= 0.013;
+        if (c.life <= 0 || c.y > H + 20) {
+          confetti.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        ctx.globalAlpha = Math.max(0, c.life);
+        ctx.fillStyle = c.color;
+        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx.restore();
+      }
+      requestAnimationFrame(tickFx);
+    }
+    tickFx();
+
+    /* Start Button + CountUp */
+    function animateCountups() {
+      document.querySelectorAll('.countup').forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        const start = performance.now();
+        const dur = 900;
+        function step(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * ease).toLocaleString();
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function startShow() {
+      burstConfetti(48);
+      document.getElementById('sec-numbers').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(animateCountups, 280);
+    }
+
+    /* Interactive Monthly Bar Chart */
+    let activeMonth = 2;
+    function renderChart() {
+      const maxV = Math.max(...MONTHLY_STATS.map(x => x.views));
+      document.getElementById('barsWrap').innerHTML = MONTHLY_STATS.map(x => {
+        const hPct = Math.max(10, Math.round((x.views / maxV) * 92));
+        return `
+          <button class="bar-col ${x.m === activeMonth ? 'active' : ''}" onclick="selectMonthBar(${x.m})">
+            <div class="bar-fill" style="height:${hPct}%;"></div>
+            <span class="bar-lbl">${x.m}月</span>
+          </button>
+        `;
+      }).join('');
+
+      const cur = MONTHLY_STATS.find(x => x.m === activeMonth);
+      const man = cur.views >= 10000 ? (cur.views / 10000).toFixed(1) + '万回再生' : cur.views.toLocaleString() + '回再生';
+      document.getElementById('monthSpot').innerHTML = `
+        <img class="month-spot-thumb" src="${assetUrl(cur.vid)}" alt="" />
+        <div class="month-spot-info">
+          <div class="month-spot-k">${cur.m}月合計 ${man}（公開 ${cur.count}本）</div>
+          <div class="month-spot-t">月間1位 ${cur.top}</div>
+        </div>
+      `;
+    }
+    function selectMonthBar(m) {
+      activeMonth = m;
+      renderChart();
+    }
+
+    /* Top 5 list inside quiz card 2 */
+    function renderTop5() {
+      const top5 = [...ALL_VIDEOS].sort((a, b) => b.v - a.v).slice(0, 5);
+      document.getElementById('top5List').innerHTML = top5.map((x, i) => `
+        <a href="https://www.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener" style="display:flex; gap:10px; align-items:center; text-decoration:none; color:inherit; padding:6px; border-radius:10px; background:rgba(255,255,255,0.03);">
+          <div style="width:22px; height:22px; border-radius:6px; background:${i<3?'#e11d48':'#334155'}; color:#fff; font-size:11.5px; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0;">${i+1}</div>
+          <img src="${assetUrl(x.id)}" style="width:84px; aspect-ratio:16/9; border-radius:6px; object-fit:cover; flex-shrink:0;" alt="" />
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:0.82em; font-weight:800; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${x.t}</div>
+            <div style="font-size:11px; color:var(--gold-1); margin-top:2px;">${(x.v/10000).toFixed(1)}万再生 ｜ 💬 ${x.c}件</div>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    /* Reveal Card Toggle */
+    function toggleReveal(id, confettiOnOpen) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.toggle('open');
+      const btn = el.querySelector('.reveal-action');
+      if (btn) btn.textContent = isOpen ? '閉じる ▲' : '開く ▶';
+      if (isOpen && confettiOnOpen) burstConfetti(26);
+    }
+
+    /* Chronicle Rendering */
+    let currentCat = 'all';
+    function filterChronicle(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.f-chip').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+      renderChronicle();
+    }
+
+    function catPill(cat) {
+      if (cat === 'couple') return '<span class="cat-pill cat-couple">❤️ 夫婦・家族</span>';
+      if (cat === 'biz') return '<span class="cat-pill cat-biz">💼 会社・挑戦</span>';
+      return '<span class="cat-pill cat-yt">🐯 YouTube・虎</span>';
+    }
+
+    function renderEventItem(ev) {
+      if (ev.kind === 'yt') {
+        const ytUrl = ev.vid === 'IE7Fg33aJZI'
+          ? 'https://www.youtube.com/watch?v=IE7Fg33aJZI'
+          : `https://www.youtube.com/watch?v=${ev.vid}`;
+        return `
+          <article class="ev-card">
+            <div class="ev-thumb-wrap">
+              <img class="ev-thumb" src="${assetUrl(ev.vid)}" alt="" loading="lazy" />
+              <span class="ev-date-pill">${ev.date}</span>
+              <a class="ev-yt-link" href="${ytUrl}" target="_blank" rel="noopener">▶ YouTube</a>
+              <span class="ev-views-pill">${ev.views}</span>
+            </div>
+            <div class="ev-body">
+              <div class="ev-tags">${catPill(ev.cat)}</div>
+              <h4 class="ev-title">${ev.title}</h4>
+              <p class="ev-desc">${ev.desc}</p>
+            </div>
+          </article>
+        `;
+      }
+      if (ev.kind === 'x') {
+        const isErika = ev.user === 'erika';
+        const av = isErika ? assetUrl('av_erika') : assetUrl('av_tanimoto');
+        const disp = isErika ? 'エリカ社長【（株）エースタイル代表取締役】' : '谷本吉紹｜エースタイルGroup';
+        const handle = isErika ? '@erinahisho' : '@kaigo_akaruku';
+        const quoteBlock = ev.quoteText ? `
+          <div class="x-quote">
+            <div style="font-size:11.5px; font-weight:800; color:#94a3b8; margin-bottom:3px;">${ev.quoteUser}</div>
+            <div style="font-size:0.85em; color:#cbd5e1; white-space:pre-line; line-height:1.5;">${ev.quoteText}</div>
+            ${ev.quoteImg ? `<img class="x-quote-img" src="${assetUrl(ev.quoteImg)}" alt="大人の遠足 ニフレル" />` : ''}
+          </div>
+        ` : '';
+        return `
+          <article class="x-card">
+            <div class="x-head">
+              <div class="x-user">
+                <div class="x-avatar-wrap"><img class="x-avatar" src="${av}" alt="" /></div>
+                <div style="min-width:0;">
+                  <div class="x-name-row"><span>${disp}</span><span class="x-verified">✔</span></div>
+                  <div class="x-handle">${handle}</div>
+                </div>
+              </div>
+              <span class="x-logo">𝕏</span>
+            </div>
+            <p class="x-text">${ev.text}</p>
+            ${quoteBlock}
+            <div class="x-foot">
+              <span>${ev.date}</span>
+              <span style="color:var(--gold-1); font-weight:700;">${ev.metrics}</span>
+            </div>
+          </article>
+        `;
+      }
+      return `
+        <article class="mile-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+            <span style="font-size:11.5px; font-weight:900; color:#93c5fd;">${ev.badge}</span>
+            <span style="font-size:11.5px; color:var(--muted); font-weight:700;">${ev.date}</span>
+          </div>
+          <h4 class="ev-title">${ev.title}</h4>
+          <p class="ev-desc">${ev.desc}</p>
+        </article>
+      `;
+    }
+
+    function renderChronicle() {
+      document.getElementById('monthStrip').innerHTML = CHRONICLE.map((m, idx) =>
+        `<a class="m-chip" href="#cm-${idx}">${m.month}</a>`
+      ).join('');
+
+      document.getElementById('chronicleRoot').innerHTML = CHRONICLE.map((m, idx) => {
+        const list = currentCat === 'all' ? m.events : m.events.filter(e => e.cat === currentCat);
+        if (!list.length) return '';
+        const tc = (currentCat === 'all' && m.talkCard) ? `
+          <div class="reveal-card" id="${m.talkCard.id}" style="margin-top:14px;">
+            <div class="reveal-front" onclick="toggleReveal('${m.talkCard.id}', true)">
+              <div class="reveal-front-left">
+                <span class="reveal-chip">${m.talkCard.chip}</span>
+                <p class="reveal-q">${m.talkCard.q}</p>
+              </div>
+              <span class="reveal-action">開く ▶</span>
+            </div>
+            <div class="reveal-back">
+              <p style="margin:12px 0 0; font-size:0.89em; color:var(--sub); line-height:1.68;">${m.talkCard.body}</p>
+            </div>
+          </div>
+        ` : '';
+        return `
+          <div class="m-section" id="cm-${idx}">
+            <div class="m-header">
+              <span class="m-badge">${m.month}</span>
+              <span class="m-catch">${m.catch}</span>
+            </div>
+            ${list.map(renderEventItem).join('')}
+            ${tc}
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* Awards Rendering & Selection */
+    const openedCats = { 0: true, 1: false, 2: false, 3: false };
+    let pickedWinners = {};
+    try { pickedWinners = JSON.parse(localStorage.getItem('tk2026_awards') || '{}'); } catch(e) {}
+
+    function openAwardCat(catId) {
+      openedCats[catId] = true;
+      burstConfetti(22);
+      renderAwards();
+    }
+
+    function pickWinner(catId, nomId) {
+      pickedWinners[catId] = nomId;
+      try { localStorage.setItem('tk2026_awards', JSON.stringify(pickedWinners)); } catch(e) {}
+      burstConfetti(42);
+      renderAwards();
+      syncMemorialPlate();
+    }
+
+    function renderAwards() {
+      document.getElementById('awardsRoot').innerHTML = AWARDS.map(cat => {
+        const winId = pickedWinners[cat.catId];
+        const isOpen = openedCats[cat.catId] || !!winId;
+        return `
+          <div class="award-cat">
+            <div class="award-head">
+              <span class="award-kicker">${cat.kicker}</span>
+              <span class="award-status ${winId ? 'picked' : ''}">${winId ? '👑 大賞決定！' : 'タップで大賞を選択'}</span>
+            </div>
+            <h3 class="award-title">${cat.title}</h3>
+            ${!isOpen ? `<button class="open-nom-btn" onclick="openAwardCat(${cat.catId})">🎬 ノミネート4作品を発表する</button>` : ''}
+            <div class="nom-grid ${isOpen ? '' : 'hidden'}">
+              ${cat.nominees.map(n => `
+                <button class="nom-item ${winId === n.id ? 'winner' : ''}" onclick="pickWinner(${cat.catId}, '${n.id}')">
+                  ${n.thumb
+                    ? `<img class="nom-thumb" src="${assetUrl(n.thumb)}" alt="" />`
+                    : `<div class="nom-icon">${n.icon}</div>`
+                  }
+                  <div class="nom-info">
+                    <div class="nom-crown">👑 2026 GRAND PRIZE</div>
+                    <div class="nom-t">${n.title}</div>
+                    <div class="nom-s">${n.sub}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* Finale Score Meter */
+    let lockedScore = null;
+    try {
+      const sv = localStorage.getItem('tk2026_score');
+      if (sv !== null) lockedScore = parseInt(sv, 10);
+    } catch(e) {}
+
+    function updateScorePreview(val) {
+      document.getElementById('scoreReadout').textContent = val;
+    }
+
+    function verdictFor(s) {
+      if (s >= 85) return `👑 ${s}点！「まさかの大逆転・殿堂入り」── 元日の抱負を見事クリア！2027年もそのままお願いします！`;
+      if (s >= 65) return `✨ ${s}点！「合格圏内・確かな前進！」── 次男がパパと寝るようになったのは大きな一歩。来年はソファ一体化ゼロへ！`;
+      if (s >= 40) return `🔥 ${s}点！「伸びしろ十分・来年に期待！」── 離婚危機は乗り越えたものの、カレンダーの送迎予定チェックは来年の必須課題！`;
+      return `⚡ ${s}点！「緊急家族会議レベル！」── でも24年目も本音で言い合えるのが谷本家。2027年は大挽回に期待！`;
+    }
+
+    function lockScore() {
+      const val = parseInt(document.getElementById('scoreSlider').value, 10);
+      lockedScore = val;
+      try { localStorage.setItem('tk2026_score', String(val)); } catch(e) {}
+      burstConfetti(60);
+      const box = document.getElementById('scoreVerdict');
+      box.textContent = verdictFor(val);
+      box.classList.add('show');
+      syncMemorialPlate();
+    }
+
+    function syncMemorialPlate() {
+      AWARDS.forEach(cat => {
+        const winId = pickedWinners[cat.catId];
+        const nom = cat.nominees.find(n => n.id === winId);
+        document.getElementById('pl-aw' + cat.catId).textContent = nom ? nom.title : '未選択（アワードで選択）';
+      });
+      if (lockedScore !== null) {
+        document.getElementById('scoreSlider').value = lockedScore;
+        document.getElementById('scoreReadout').textContent = lockedScore;
+        const box = document.getElementById('scoreVerdict');
+        box.textContent = verdictFor(lockedScore);
+        box.classList.add('show');
+        document.getElementById('pl-score').textContent = lockedScore + ' 点';
+      }
+    }
+
+    /* Bottom Nav Active State */
+    function setActiveNav(idx) {
+      document.querySelectorAll('.bnav-btn').forEach((b, i) => {
+        if (i < 4) b.classList.toggle('active', i === idx);
+      });
+    }
+
+    /* Full 55 Videos Drawer */
+    function openDrawer(open) {
+      document.getElementById('vidDrawer').classList.toggle('open', open);
+      if (open) renderDrawerList();
+    }
+
+    function renderDrawerList() {
+      const q = (document.getElementById('vSearch').value || '').trim().toLowerCase();
+      const s = document.getElementById('vSort').value;
+      let arr = ALL_VIDEOS.filter(x => !q || x.t.toLowerCase().includes(q) || x.d.includes(q));
+      if (s === 'desc') arr.sort((a, b) => b.d.localeCompare(a.d));
+      else if (s === 'views') arr.sort((a, b) => b.v - a.v);
+      else arr.sort((a, b) => a.d.localeCompare(b.d));
+
+      document.getElementById('vListRoot').innerHTML = arr.map((x, idx) => `
+        <a class="vlist-item" href="https://www.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener">
+          <div class="vlist-meta">${x.d} ｜ ${x.v > 0 ? x.v.toLocaleString() + '回再生' : 'ライブ配信'}</div>
+          <div class="vlist-t">${x.t}</div>
+        </a>
+      `).join('') || '<div style="padding:20px 0; color:var(--muted); font-size:13px;">該当する動画がありません</div>';
+    }
+
+    
+    /* Automatic Scroll Spy for Bottom Nav */
+    const secIds = ['sec-numbers', 'sec-chronicle', 'sec-awards', 'sec-finale'];
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 220;
+      let cur = 0;
+      secIds.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) cur = idx;
+      });
+      setActiveNav(cur);
+    }, { passive: true });
+
+    hydrateStaticAssets();
+    renderChart();
+    renderTop5();
+    renderChronicle();
+    renderAwards();
+    syncMemorialPlate();
+  </script>
+</body>
+</html>
