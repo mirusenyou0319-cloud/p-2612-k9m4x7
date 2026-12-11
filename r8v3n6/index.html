@@ -969,17 +969,24 @@
       color: var(--red-ink);
     }
 
-    /* Integrated Talk Footer Band inside Month Sheet */
+    /* Integrated "今年一番〇〇" Flip-Style Talk Band inside Month Sheet */
     .ms-talk {
-      background: #fff7f5;
-      border-top: 1.5px solid var(--red-ink);
-      padding: 12px 13px 13px;
+      background: #fff8e6;
+      border-top: 2px dashed var(--ink);
+      padding: 13px 13px 14px;
+      position: relative;
     }
     .tb-head {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 7px;
-      margin-bottom: 5px;
+      margin-bottom: 7px;
+    }
+    .tb-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
     .tb-tag {
       background: var(--red-ink);
@@ -993,20 +1000,104 @@
     .tb-label {
       font-size: 11.5px;
       font-weight: 800;
+      color: var(--ink);
+    }
+    .tb-cue {
+      font-size: 10px;
+      font-weight: 700;
       color: var(--red-ink);
+      background: #fff;
+      border: 1px solid var(--red-ink);
+      padding: 1px 6px;
+      border-radius: 999px;
     }
     .tb-q {
       font-family: var(--head);
-      font-size: 0.98em;
+      font-size: 1.06em;
       font-weight: 800;
-      line-height: 1.48;
+      line-height: 1.44;
       color: var(--ink);
       margin-bottom: 5px;
     }
+    .tb-q mark {
+      background: linear-gradient(transparent 58%, #ffe066 58%);
+      color: inherit;
+      padding: 0 1px;
+    }
     .tb-note {
-      font-size: 0.82em;
+      font-size: 0.8em;
       color: var(--ink-sub);
-      line-height: 1.6;
+      line-height: 1.58;
+    }
+
+    /* Extra Random "今年一番〇〇" Shuffle Deck at End of Chronicle */
+    .extra-deck-wrap {
+      padding: 18px 14px 0;
+    }
+    .extra-deck {
+      background: var(--ink);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--red-ink);
+      padding: 16px 15px;
+    }
+    .ed-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .ed-badge {
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+    }
+    .ed-cnt {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dark-muted);
+    }
+    .ed-q-box {
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .ed-q {
+      font-family: var(--head);
+      font-size: 1.12em;
+      font-weight: 800;
+      line-height: 1.45;
+      color: #fff;
+    }
+    .ed-q span {
+      color: var(--yellow);
+    }
+    .ed-sub {
+      font-size: 0.8em;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+    .ed-btn {
+      width: 100%;
+      min-height: 44px;
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 0.92em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .ed-btn:active {
+      background: var(--yellow);
     }
 
     .proof-toggle-btn {
@@ -1687,6 +1778,23 @@
       </div>
 
       <div id="chronicleRoot" class="timeline-stream"></div>
+
+      <!-- Playful Extra "今年一番〇〇" Gacha Card tucked at the end of the timeline -->
+      <div class="extra-deck-wrap">
+        <div class="extra-deck">
+          <div class="ed-top">
+            <span class="ed-badge">SECRET TOPIC GACHA</span>
+            <span class="ed-cnt" id="gachaCount">01 / 08</span>
+          </div>
+          <div class="ed-q-box">
+            <div class="ed-q" id="gachaQ">今年一番<span>「テンションが上がった」</span>最高の日といえば？</div>
+            <div class="ed-sub" id="gachaSub">仕事でもプライベートでも、思わずガッツポーズした瞬間！</div>
+          </div>
+          <button class="ed-btn" onclick="nextGachaTopic()">
+            <span>別の「今年一番〇〇」を引く ↻</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1788,7 +1896,7 @@
 
       <div class="epilogue-box">
         <span class="ep-tag">LAST TALK — 2027年へ</span>
-        <h3 class="ep-ttl">今年お互いへの「一番のありがとう」と、2027年の宣言</h3>
+        <h3 class="ep-ttl">今年一番「相手にありがとうと言いたいこと」と、2027年の宣言は？</h3>
         <p style="font-size:0.88em; color:#e5e7eb; line-height:1.68;">
           交際24年目の今年、普段はなかなか口にしない「一番感謝していること」をお互いに1つずつ伝えて、来年の谷本家の目標へ。
         </p>
@@ -1860,8 +1968,9 @@
               { date: "01.19", vid: "a5ialqLsv9A", badge: "24.3万再生・年間3位", title: "【暴露】さすがに辞めるぞ？最近の令和の虎の裏側と本音を全て語ります。" }
             ],
             talk: {
-              q: "元日に「離婚だけはしたくない」と宣言して始まった2026年。年明け当時の空気、覚えていますか？",
-              note: "この何気ない一言が、半年後の7月に本当の転機を迎える伏線になりました。"
+              no: "TALK 01", theme: "夫婦バトル編",
+              q: "今年一番<mark>「しょうもないことで揉めた」</mark>未公開の夫婦喧嘩は？",
+              note: "動画になっていない日常（LINE・車の中・自宅）での小競り合いや、今年一番イラッとした一言！"
             }
           },
           {
@@ -1879,7 +1988,12 @@
             lead: { cat: "yt", tag: "#コメント年間1位", date: "2026.03.13", vid: "-rh92ACDvf4", metric: "45.7万再生 / 1,831件", title: "【緊急】揉めてる虎2人を呼び出して噂の真相を全て吐き出してもらいました", desc: "62分の長尺対談。1本についたコメント1,831件は今年の全55本で圧倒的No.1。" },
             subs: [
               { date: "03.30", vid: "Eg9PdilyYvc", badge: "6月への伏線", title: "【BreakingDown19】因縁の溝口勇児に突撃（6月のREAL VALUE登壇へ）" }
-            ]
+            ],
+            talk: {
+              no: "TALK 02", theme: "お金・買い物編",
+              q: "今年一番<mark>「思い切ってお金を使ったもの」</mark>と、相手の謎な無駄遣いは？",
+              note: "お互いが「それ絶対いらんやろ！」とツッコみたくなった今年の買い物・出費No.1。"
+            }
           }
         ]
       },
@@ -1911,8 +2025,9 @@
               { user: "tanimoto", date: "2026.06", metric: "REAL VALUE公開直後", text: "巻き込まれた。\n今回の発端になったのは、俺が出演したREAL VALUE回を、公開から24時間も経たないタイミングで三銃士chが生配信で取り上げたこと。\n俺は運営から「ネタバレにならないよう注意してください」と言われていたので投稿内容にもかなり気を遣っていた。それにもかかわらず…" }
             ],
             talk: {
-              q: "新番組・新会社2社・敵地登壇とノンストップだった上半期、隣で見ていたエリカ社長にはどう映っていましたか？",
-              note: "大阪の福祉施設の不正問題で約300人の再就職・施設紹介に無償で奔走した実体験から『ミライサポートワークス』が生まれました。"
+              no: "TALK 03", theme: "仕事の裏側編",
+              q: "今年一番<mark>「実はヒヤッとした」</mark>仕事のピンチや裏話は？",
+              note: "カメラの裏で冷や汗をかいた瞬間、または「今年の相手の仕事ぶりで一番すごいと思った瞬間」。"
             }
           }
         ]
@@ -1932,8 +2047,9 @@
               { user: "tanimoto", date: "2026.07.26", metric: "20万回表示", text: "めっちゃムカつきます!!\nで、島やんがしたんですか？\nでも子どもに今聞きました。\n親が喧嘩してるのは見たくない…との事です\nファンも然りではないでしょうか？\n王者の風格、頼みます", qtUser: "王道家 @oudouyakashiwa", qtText: "人の家の子供のしつけ 文句言われたらむかつきませんか？" }
             ],
             talk: {
-              q: "7月の「最後通告」動画に寄せられた視聴者からの圧倒的なエリカ社長支持コメント、当時読んでどう感じましたか？",
-              note: "「わがままに見える覚悟で初めて殻を破って本音を言ったら、賛同で溢れ返って驚いた」と語っていた夏の転機。"
+              no: "TALK 04", theme: "24年目の変化編",
+              q: "今年一番<mark>「相手を見直した瞬間」</mark>と、逆にまだ直ってへん所は？",
+              note: "夏の話し合い以降でグッときた行動の変化や、交際24年目にして新しく気づいた意外な一面。"
             }
           },
           {
@@ -1953,8 +2069,9 @@
               { date: "09.07", vid: "_rAam3cH3IQ", badge: "7.7万再生", title: "騒動続きの虎界隈に物申す！＆Xでグループchの危機管理を発信" }
             ],
             talk: {
-              q: "初日の飛行機欠航から始まった家族6人マレーシア旅と、お子さん4人の今年の成長で一番笑った出来事は？",
-              note: "欠航で星野リゾート泊、入国デジタル申請（MDAC）6人分をエリカ社長がチップ交渉で20分突破、「フィンガー（指紋）」を「アンガー（怒ってる？）」と聞き違えた事件、33階のヘイズ体験まで大冒険に。"
+              no: "TALK 05", theme: "家族・子ども編",
+              q: "今年一番<mark>「家族6人で爆笑した（または泣きそうになった）」</mark>事件は？",
+              note: "マレーシア欠航＆入国突破、受験、次男が「パパと寝る」変化など、子どもたち4人の今年のハイライト。"
             }
           }
         ]
@@ -1982,8 +2099,9 @@
               { user: "tanimoto", date: "2026.11.11（介護の日）", metric: "同日に『ZEROSY』登記", text: "11月11日は「介護の日」\nそんな日に、利用者さんたちとまさかの「大人の遠足」！？\n\nやるやん！！！\nエリカ社長率いるエースタイル\n\n俺も負けられない。頑張らねば。", qtUser: "エリカ社長【（株）エースタイル代表取締役】 @erinahisho", qtText: "今日は利用者様大人の遠足\n12:00前後に現地からインスタライブします", qtImg: "nifrel" }
             ],
             talk: {
-              q: "同じ11月11日「介護の日」にニフレル遠足を実現した妻と新会社を登記した夫。そして中間報告で話題になった「自宅ソファと一体化」の実際の証拠写真がこちら！",
-              note: "11月6日には大阪ベイタワーで年始大型特番『一流の虎は誰だ！？ 目利きの虎』も収録しました。",
+              no: "TALK 06", theme: "自宅の素顔編",
+              q: "今年一番<mark>「かっこ悪かった・酔ってやらかした」</mark>お互いの目撃談は？",
+              note: "忘年会で旦那にクダをまいた夜 vs 自宅ソファと一体化する夫…お互いだけが知る愛すべきダメ瞬間！（下に実際の証拠写真あり）",
               proofImg: "sofa_proof",
               proofCap: "エリカ社長撮影 — 自宅ソファと完全一体化しながらスマホを見る谷本社長"
             }
@@ -1999,8 +2117,9 @@
             lead: { cat: "biz", tag: "#2000万EXCEED_ALL", date: "2026.12.10（昨日公開）", vid: "DNnITEnl8dw", metric: "X告知 37.5万表示", title: "【セルフ後追い】引退と2000万を懸けて初の志願者挑戦！収録の裏側を全て話します", desc: "AI事業『ZEROSY』で林主宰・ドラゴン細井氏を指名し、計5,000万円が積まれEXCEEDで2,000万円ALL達成（林800万・安藤800万・東400万）。見学席で「最悪6人目の虎で全額出すつもりだった」と見守っていた詠子社長の言葉に番組愛を再確認。" },
             subs: [],
             talk: {
-              q: "昨日公開されたばかりの『令和の虎』初志願2,000万円ALL達成を終えて、今の率直な手応えは？",
-              note: "虎歴4年半で初めて審査される側に座り「やっぱり令和の虎がめっちゃ好きやった」と語った昨日の最新回。"
+              no: "TALK 07", theme: "出会い・衝撃編",
+              q: "今年一番<mark>「衝撃を受けた人・心を動かされた言葉」</mark>は誰のどんな一言？",
+              note: "憧れの荒井さん、見学席で待っていた詠子社長、エースタイルの仲間、そして初の志願者席に座って感じたこと。"
             }
           }
         ]
@@ -2299,8 +2418,11 @@
       const talkHtml = mo.talk ? `
         <div class="ms-talk">
           <div class="tb-head">
-            <span class="tb-tag">TALK</span>
-            <span class="tb-label">ここでひとこと</span>
+            <div class="tb-head-left">
+              <span class="tb-tag">${mo.talk.no || 'TALK'}</span>
+              <span class="tb-label">${mo.talk.theme || 'ふたりの話題'}</span>
+            </div>
+            <span class="tb-cue">せーので回答！</span>
           </div>
           <p class="tb-q">${mo.talk.q}</p>
           <p class="tb-note">${mo.talk.note}</p>
@@ -2351,6 +2473,27 @@
           ${q.months.map(mo => renderMonthSheet(mo, mo.m === 12)).join('')}
         </div>
       `).join('');
+    }
+
+    
+    /* Extra Random "今年一番〇〇" Topic Shuffle Deck */
+    const GACHA_TOPICS = [
+      { q: '今年一番<span>「テンションが上がった」</span>最高の日といえば？', sub: '仕事でもプライベートでも、思わずガッツポーズした瞬間！' },
+      { q: '今年一番<span>「正直、嘘やろ！？」</span>と耳を疑った出来事は？', sub: '予想外すぎたハプニングや、思わずツッコんだ今年の珍事件。' },
+      { q: '今年一番<span>「相手の顔色をうかがった」</span>瞬間は？', sub: '「あ、今ちょっと怒ってるかも…」と背筋が伸びた瞬間を正直に告白！' },
+      { q: '今年一番<span>「美味しかったご飯・楽しかったお酒」</span>はどこ？', sub: '夫婦で行ったお店、旅先の一皿、仲間との忘れられない飲み会。' },
+      { q: '今年一番<span>「スマホの写真フォルダで見返してしまう1枚」</span>は？', sub: '手元のスマホで実際に見返したくなる、今年のお気に入り写真。' },
+      { q: '今年一番<span>「自分のことを褒めてあげたい」</span>頑張りは？', sub: '普段は謙遜して言わない「今年の私、ここだけはほんまによくやった！」。' },
+      { q: '今年一番<span>「密かにハマっていたマイブーム」</span>は何？', sub: '実は毎日見ていたもの、買い続けていたもの、クセになっていた習慣。' },
+      { q: '今年一番<span>「悔しかったこと・来年リベンジしたいこと」</span>は？', sub: '2027年に絶対取り返したい今年の宿題や目標！' }
+    ];
+    let gachaIdx = 0;
+    function nextGachaTopic() {
+      gachaIdx = (gachaIdx + 1) % GACHA_TOPICS.length;
+      const item = GACHA_TOPICS[gachaIdx];
+      document.getElementById('gachaCount').textContent = `${String(gachaIdx + 1).padStart(2, '0')} / ${String(GACHA_TOPICS.length).padStart(2, '0')}`;
+      document.getElementById('gachaQ').innerHTML = item.q;
+      document.getElementById('gachaSub').textContent = item.sub;
     }
 
     function toggleProof(m) {
