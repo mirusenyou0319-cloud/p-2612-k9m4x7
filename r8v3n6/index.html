@@ -4,1905 +4,1831 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta name="theme-color" content="#070709" />
-  <title>谷本家 二〇二六｜YEAR-END SPECIAL ARCHIVE</title>
+  <meta name="theme-color" content="#0d0e10" />
+  <title>谷本家 2026 REWIND｜年末最終回 特設クロニクル</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --obsidian: #070709;
-      --stage: #0c0c10;
-      --surface: #121218;
-      --surface-2: #17171f;
-      --ivory: #f5f2eb;
-      --sand: #ccc5b7;
-      --ash: #857f73;
-      --gold-hi: #fff3c4;
-      --gold: #d8b35e;
-      --gold-lo: #8f6d24;
-      --crimson: #c81e3a;
-      --crimson-lo: #6e0f20;
-      --hairline: rgba(216, 179, 94, 0.28);
-      --hairline-soft: rgba(245, 242, 235, 0.1);
-      --mincho: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
-      --display: "Cinzel", "Cormorant Garamond", Georgia, serif;
-      --serif-num: "Cormorant Garamond", Georgia, serif;
+      /* Dark Stage (Hero / Numbers / Awards) — measured from Roof Park 2026 & YAAAS dark band */
+      --dark: #0d0e10;
+      --dark-card: #16181d;
+      --dark-card-2: #1e2027;
+      --dark-line: #2b2e37;
+      --dark-muted: #9ca3af;
+
+      /* Warm Editorial Magazine Paper (1–12 Chronicle) — measured from Nittoh 100th / B.LEAGUE / CCC */
+      --paper: #f2efe9;
+      --white: #ffffff;
+      --ink: #141416;
+      --ink-sub: #4b4d52;
+      --ink-muted: #76787e;
+      --paper-line: #18181b;
+      --paper-soft: #dad5cb;
+
+      /* Flat High-Contrast Poster Accents (Zero metallic gold gradients) */
+      --red: #ff2e1f;
+      --red-ink: #e01e12;
+      --yellow: #ffd600;
+
+      /* Modern Editorial Font Stack */
+      --sans: "IBM Plex Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+      --head: "Zen Kaku Gothic New", "IBM Plex Sans JP", sans-serif;
+      --num: "Barlow Condensed", "Arial Narrow", sans-serif;
       --mono: "DM Mono", ui-monospace, Menlo, monospace;
-      --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+
+      --nav-h: 48px;
     }
 
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { background: var(--obsidian); color: var(--ivory); scroll-behavior: smooth; }
+    html {
+      background: var(--dark);
+      color: var(--white);
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 10px);
+    }
     body {
       margin: 0;
       padding: 0;
       width: 100%;
-      max-width: 100%;
-      min-height: 100dvh;
       overflow-x: clip;
-      background:
-        radial-gradient(ellipse 110% 420px at 50% -90px, rgba(200, 30, 58, 0.18), transparent 70%),
-        radial-gradient(ellipse 85% 380px at 92% 18%, rgba(216, 179, 94, 0.09), transparent 70%),
-        var(--obsidian);
       font-family: var(--sans);
       font-size: 14.5px;
-      line-height: 1.7;
-      letter-spacing: 0.02em;
+      line-height: 1.72;
+      letter-spacing: 0.015em;
       word-break: auto-phrase;
       -webkit-font-smoothing: antialiased;
     }
-    body.large-font { font-size: 16.6px; }
-    h1, h2, h3, h4, .mincho { font-family: var(--mincho); font-feature-settings: "palt"; }
-    button { font: inherit; color: inherit; cursor: pointer; }
+    body.large-font { font-size: 16.5px; }
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--head);
+      font-feature-settings: "palt";
+    }
+    p { margin: 0; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
 
-    .gold-foil {
-      background: linear-gradient(135deg, #fff8db 0%, #e4c272 44%, #a87e28 84%, #f7df94 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .container {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
     }
 
-    /* Particle & Confetti Canvas */
+    /* Confetti Overlay Canvas */
     #fxCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 120;
+      z-index: 150;
     }
-
-    /* Diagonal Cinema Wipe Transition */
-    #wipeLayer {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    #wipeLayer i {
-      position: absolute;
-      top: -15%;
-      bottom: -15%;
-      left: -100%;
-      width: 300%;
-      transform: translateX(-115%) skewX(-22deg);
-      transition: transform 0.58s cubic-bezier(0.72, 0, 0.22, 1);
-    }
-    #wipeLayer i:nth-child(1) { background: var(--crimson); }
-    #wipeLayer i:nth-child(2) { background: var(--gold); transition-delay: 0.05s; }
-    #wipeLayer i:nth-child(3) { background: #0b0b0f; transition-delay: 0.1s; }
-    #wipeLayer.closing i { transform: translateX(0%) skewX(-22deg); }
-    #wipeLayer.opening i { transform: translateX(115%) skewX(-22deg); }
 
     /* =========================================================
-       STAGE 00 : FULLSCREEN CINEMA OPENING COVER
+       TOP RUNNING TICKER (Nittoh 100th / giftee 10th motif)
        ========================================================= */
-    #introCover {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: var(--obsidian);
+    .top-ticker {
+      background: var(--red);
+      color: #fff;
+      height: 28px;
       overflow: hidden;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: calc(16px + env(safe-area-inset-top, 0px)) 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      align-items: center;
+      border-bottom: 1px solid #111;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
     }
-    #introCover.dismissed {
-      display: none !important;
-    }
-
-    /* Moving 6-Row Full-Height Diagonal Film Wall */
-    .film-wall {
-      position: absolute;
-      inset: -22% -40%;
-      transform: rotate(-11deg);
+    .ticker-track {
       display: flex;
-      flex-direction: column;
-      gap: 11px;
-      justify-content: center;
-      opacity: 0.56;
-      pointer-events: none;
-    }
-    .film-row {
-      display: flex;
-      gap: 11px;
       width: max-content;
+      animation: tickerSlide 28s linear infinite;
     }
-    .film-row.odd { animation: marqueeLeft 48s linear infinite; }
-    .film-row.even { animation: marqueeRight 54s linear infinite; }
-    .film-cell {
-      width: 184px;
-      aspect-ratio: 16 / 9;
-      border-radius: 2px;
-      overflow: hidden;
-      border: 1px solid rgba(216, 179, 94, 0.25);
-      flex-shrink: 0;
-      filter: saturate(0.88) contrast(1.06);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    .ticker-track span {
+      white-space: nowrap;
+      padding-right: 32px;
     }
-    .film-cell img { width: 100%; height: 100%; object-fit: cover; }
-    @keyframes marqueeLeft {
+    @keyframes tickerSlide {
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
     }
-    @keyframes marqueeRight {
-      from { transform: translateX(-50%); }
-      to { transform: translateX(0); }
-    }
-
-    .intro-vignette {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(7, 7, 9, 0.35) 0%, rgba(7, 7, 9, 0.72) 68%, rgba(7, 7, 9, 0.92) 100%),
-        linear-gradient(180deg, rgba(7,7,9,0.82) 0%, rgba(7,7,9,0.22) 22%, rgba(7,7,9,0.22) 78%, rgba(7,7,9,0.9) 100%);
-      pointer-events: none;
-    }
-
-    /* Viewfinder Frame Marks */
-    .vf-top, .vf-bottom {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
-      color: var(--sand);
-      text-shadow: 0 1px 8px rgba(0,0,0,0.9);
-    }
-    .rec-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: #fff;
-      font-weight: 500;
-    }
-    .rec-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--crimson);
-      box-shadow: 0 0 10px var(--crimson);
-      animation: recBlink 1.2s steps(2) infinite;
-    }
-    @keyframes recBlink { 50% { opacity: 0.2; } }
-
-    .intro-center {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-      max-width: 420px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 12px 4px;
-    }
-    /* Hairline Double-Framed Centerpiece */
-    .corner-box {
-      position: relative;
-      padding: 28px 18px 26px;
-      border: 1px solid rgba(216, 179, 94, 0.34);
-      background: linear-gradient(170deg, rgba(12, 12, 17, 0.84) 0%, rgba(7, 7, 10, 0.91) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), inset 0 0 0 4px rgba(7, 7, 9, 0.55), inset 0 0 0 5px rgba(216, 179, 94, 0.14);
-    }
-    .corner-box::before, .corner-box::after,
-    .cb-in::before, .cb-in::after {
-      content: "";
-      position: absolute;
-      width: 13px;
-      height: 13px;
-      border-color: var(--gold-hi);
-      border-style: solid;
-      pointer-events: none;
-    }
-    .corner-box::before { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; }
-    .corner-box::after { top: -1px; right: -1px; border-width: 1.5px 1.5px 0 0; }
-    .cb-in::before { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; }
-    .cb-in::after { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; }
-
-    .intro-eyebrow {
-      font-family: var(--display);
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      color: var(--gold);
-      margin-bottom: 14px;
-    }
-    .intro-logo {
-      width: 156px;
-      margin: 0 auto 4px;
-      filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.85));
-    }
-    .intro-year {
-      font-family: var(--serif-num);
-      font-style: italic;
-      font-weight: 700;
-      font-size: 4.3em;
-      line-height: 0.9;
-      letter-spacing: 0.02em;
-      margin: 2px 0 13px;
-    }
-    .intro-rule {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin: 0 auto 14px;
-    }
-    .intro-rule::before, .intro-rule::after {
-      content: "";
-      width: 34px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold));
-    }
-    .intro-rule::after {
-      background: linear-gradient(90deg, var(--gold), transparent);
-    }
-    .intro-diamond {
-      width: 5px;
-      height: 5px;
-      background: var(--gold);
-      transform: rotate(45deg);
-    }
-    .intro-copy {
-      margin: 0 0 10px;
-      font-family: var(--mincho);
-      font-size: 1.24em;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #fff;
-    }
-    .intro-desc {
-      margin: 0 0 22px;
-      font-size: 0.82em;
-      color: var(--sand);
-      line-height: 1.82;
-    }
-
-    .enter-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      width: 100%;
-      padding: 15px 20px;
-      background: linear-gradient(135deg, rgba(216, 179, 94, 0.24), rgba(200, 30, 58, 0.22));
-      border: 1px solid var(--gold);
-      color: var(--gold-hi);
-      font-family: var(--mincho);
-      font-size: 0.98em;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      transition: background 0.25s ease, transform 0.15s ease;
-    }
-    .enter-btn:active { transform: scale(0.985); }
-    .enter-arrow {
-      width: 18px;
-      height: 1px;
-      background: var(--gold-hi);
-      position: relative;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-    .enter-arrow::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: -3px;
-      width: 6px;
-      height: 6px;
-      border-top: 1px solid var(--gold-hi);
-      border-right: 1px solid var(--gold-hi);
-      transform: rotate(45deg);
-    }
 
     /* =========================================================
-       MAIN APP SHELL & TOP HEADER
+       HERO : BENTO PHOTO GRID + STAGGERED HIGHLIGHT STRIPS
+       (No fixed gate! Immediate natural scroll + bottom peek)
        ========================================================= */
-    .shell {
-      max-width: 500px;
-      width: 100%;
-      margin: 0 auto;
-      padding-bottom: 98px;
-      overflow-x: clip;
+    .hero {
+      background: var(--dark);
+      padding: 16px 16px 24px;
+      border-bottom: 1px solid var(--dark-line);
     }
-
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 55;
-      height: 52px;
-      padding: 0 16px;
+    .hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(7, 7, 9, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 14px;
     }
-    .hdr-left {
+    .hero-brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      cursor: pointer;
     }
-    .hdr-logo {
-      height: 20px;
+    .hero-logo {
+      height: 26px;
       width: auto;
     }
-    .hdr-sep {
-      width: 1px;
-      height: 14px;
-      background: var(--hairline);
-    }
-    .hdr-seq {
+    .hero-year-pill {
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-    }
-    .hdr-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .util-btn {
-      background: transparent;
-      border: 1px solid var(--hairline);
-      color: var(--sand);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-    }
-    .util-btn.active {
-      background: var(--gold);
-      color: var(--obsidian);
-      border-color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      padding: 3px 10px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      color: #fff;
     }
 
-    /* Stage Views */
-    .stage-view {
-      display: none;
-      padding: 20px 16px 16px;
-      animation: stageFade 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .stage-view.active { display: block; }
-    @keyframes stageFade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Editorial Section Heading */
-    .act-header {
+    .hero-visual-wrap {
       position: relative;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 16px;
     }
-    .act-kicker {
-      font-family: var(--display);
-      font-size: 10px;
-      letter-spacing: 0.24em;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 5px;
+    .hero-mosaic {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      border: 1px solid var(--dark-line);
+      background: #070809;
+      padding: 4px;
     }
-    .act-kicker::before {
+    .hm-tile {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #111;
+    }
+    .hm-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.04);
+    }
+    .hm-tile::after {
       content: "";
-      width: 18px;
-      height: 1px;
-      background: var(--crimson);
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(13,14,16,0.55) 100%);
+      pointer-events: none;
     }
-    .act-title {
-      margin: 0 0 5px;
-      font-size: 1.5em;
+    .hm-date {
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: #fff;
+      background: rgba(13,14,16,0.84);
+      padding: 1px 6px;
+    }
+
+    /* Staggered White Highlight Copy Blocks (giftee 10th / YAAAS motif) */
+    .hero-headlines {
+      position: relative;
+      z-index: 3;
+      margin-top: -30px;
+      padding-left: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .hl-strip {
+      display: inline-block;
+      background: var(--white);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--red);
+      font-family: var(--head);
+      font-weight: 900;
+      font-size: 1.36em;
+      line-height: 1.25;
+      padding: 6px 12px 7px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-meta-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-lead {
+      font-size: 0.86em;
+      color: #d1d5db;
+      line-height: 1.65;
+      flex: 1;
+    }
+    .hero-big-yr {
+      font-family: var(--num);
       font-weight: 800;
-      line-height: 1.3;
-      letter-spacing: 0.02em;
+      font-size: 3.3em;
+      line-height: 0.85;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      flex-shrink: 0;
     }
-    .act-sub {
-      margin: 0;
-      font-size: 0.83em;
-      color: var(--sand);
+    .hero-big-yr small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.22em;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--red);
+      text-align: right;
+      margin-bottom: 3px;
     }
 
     /* =========================================================
-       STAGE 01 : MONUMENT HERO KPI, WAVEFORM & 3D TAROT CARDS
+       STICKY SCROLL-SPY CHAPTER BAR (1-Tap Jump + Live Progress)
        ========================================================= */
-    .hero-monument {
-      position: relative;
-      border: 1px solid var(--gold);
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(216, 179, 94, 0.18), transparent 68%),
-        radial-gradient(ellipse at 85% 100%, rgba(200, 30, 58, 0.16), transparent 60%),
-        linear-gradient(170deg, #16141c 0%, #0b0b0f 100%);
-      margin-bottom: 20px;
-      overflow: hidden;
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(13, 14, 16, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--dark-line);
     }
-    .hm-main {
-      padding: 20px 16px 16px;
-      text-align: center;
-      border-bottom: 1px solid var(--hairline);
-      position: relative;
+    .nav-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
     }
-    .hm-eyebrow {
-      font-family: var(--display);
-      font-size: 9.5px;
-      letter-spacing: 0.26em;
-      color: var(--gold);
-    }
-    .hm-big {
-      font-family: var(--serif-num);
-      font-style: italic;
-      font-weight: 700;
-      font-size: 3.6em;
-      line-height: 1;
-      margin: 6px 0 4px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.01em;
-    }
-    .hm-sub {
-      font-family: var(--mincho);
-      font-size: 0.86em;
-      color: var(--sand);
-      letter-spacing: 0.06em;
-    }
-    .hm-trio {
+    .nav-pills {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(7, auto);
+      justify-content: space-between;
+      align-items: center;
+      gap: 3px;
+      width: 100%;
     }
-    .hm-cell {
-      padding: 12px 8px;
+    .nav-pill {
       text-align: center;
-      border-right: 1px solid var(--hairline-soft);
-    }
-    .hm-cell:last-child { border-right: none; }
-    .hm-k {
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.12em;
-      color: var(--ash);
-    }
-    .hm-v {
-      font-family: var(--serif-num);
+      padding: 5px 7px;
+      border-radius: 999px;
+      font-size: 11px;
       font-weight: 700;
-      font-size: 1.55em;
-      line-height: 1.15;
-      margin: 2px 0;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-pill.active {
+      background: var(--red);
+      border-color: var(--red);
       color: #fff;
-      font-variant-numeric: tabular-nums;
     }
-    .hm-v small {
-      font-family: var(--mincho);
-      font-size: 0.5em;
-      color: var(--gold);
-      margin-left: 2px;
+    .font-toggle {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e5e7eb;
     }
-    .hm-f {
-      font-size: 0.7em;
-      color: var(--sand);
-      line-height: 1.35;
+    .font-toggle.active {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--ink);
+    }
+    .scroll-bar-track {
+      height: 2px;
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+    }
+    .scroll-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+      transition: width 0.08s linear;
     }
 
-    /* Timeline Waveform Chart */
-    .wave-panel {
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      padding: 15px 14px;
-      margin-bottom: 22px;
+    /* =========================================================
+       SECTION HEADERS (Editorial Ruler Motif from YAAAS / Nittoh)
+       ========================================================= */
+    .sec-head-dark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--dark-line);
     }
-    .wave-top {
+    .sec-no {
+      background: var(--red);
+      color: #fff;
+      font-family: var(--num);
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1;
+      padding: 5px 8px;
+      letter-spacing: 0.04em;
+    }
+    .sec-ttl-wrap { flex: 1; min-width: 0; }
+    .sec-ttl {
+      font-size: 1.34em;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+    }
+    .sec-en {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--dark-muted);
+    }
+
+    /* =========================================================
+       CHAPTER 01 : DATA & QUIZ BENTO (DARK STAGE)
+       ========================================================= */
+    .sec-data {
+      background: var(--dark);
+      padding: 24px 16px 32px;
+    }
+    .bento-hero-stat {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      padding: 16px 16px 14px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .bhs-left .bhs-lbl {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      color: var(--dark-muted);
+    }
+    .bhs-num {
+      font-family: var(--num);
+      font-weight: 800;
+      font-size: 3.4em;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .bhs-num span {
+      font-family: var(--head);
+      font-size: 0.34em;
+      margin-left: 5px;
+      color: var(--red);
+    }
+    .bhs-sub {
+      font-size: 0.8em;
+      font-weight: 600;
+      color: #e5e7eb;
+      background: rgba(255,255,255,0.07);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .bento-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .b3-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      padding: 12px 10px;
+    }
+    .b3-k {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--dark-muted);
+    }
+    .b3-v {
+      font-family: var(--num);
+      font-weight: 800;
+      font-size: 1.95em;
+      line-height: 1.05;
+      margin: 3px 0 2px;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .b3-v small {
+      font-family: var(--head);
+      font-size: 0.46em;
+      margin-left: 2px;
+      color: #cbd5e1;
+    }
+    .b3-f {
+      font-size: 10.5px;
+      color: var(--dark-muted);
+      line-height: 1.35;
+    }
+
+    /* Monthly Bar Chart */
+    .chart-box {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      padding: 15px 14px;
+      margin-bottom: 16px;
+    }
+    .chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 10px;
     }
-    .wave-ttl {
-      font-family: var(--mincho);
-      font-size: 0.96em;
+    .chart-ttl {
       font-weight: 700;
+      font-size: 0.92em;
     }
-    .wave-hint {
-      font-family: var(--mono);
-      font-size: 9.5px;
-      letter-spacing: 0.1em;
-      color: var(--gold);
+    .chart-hint {
+      font-size: 11px;
+      color: var(--yellow);
+      font-weight: 600;
     }
-    .wave-bars {
+    .bars-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 4px;
-      height: 108px;
+      gap: 5px;
+      height: 104px;
       align-items: end;
-      padding: 8px 0 6px;
-      border-bottom: 1px solid var(--hairline-soft);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--dark-line);
     }
-    .w-col {
-      background: none;
-      border: none;
-      padding: 0;
+    .bar-btn {
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
     }
-    .w-bar {
+    .bar-fill {
       width: 100%;
-      max-width: 15px;
-      background: rgba(245, 242, 235, 0.19);
-      border-top: 1px solid rgba(255, 255, 255, 0.28);
-      transition: all 0.22s ease;
+      max-width: 16px;
+      background: #323642;
       min-height: 10px;
+      transition: background 0.18s ease, transform 0.18s ease;
     }
-    .w-col.active .w-bar {
-      background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 48%, var(--crimson) 100%);
-      border-top-color: #fff;
-      box-shadow: 0 0 14px rgba(216, 179, 94, 0.5);
+    .bar-btn.active .bar-fill {
+      background: var(--red);
     }
-    .w-mon {
+    .bar-lbl {
       font-family: var(--mono);
-      font-size: 9.5px;
-      color: var(--ash);
-      margin-top: 6px;
+      font-size: 10px;
+      color: var(--dark-muted);
+      margin-top: 5px;
     }
-    .w-col.active .w-mon {
-      color: var(--gold-hi);
+    .bar-btn.active .bar-lbl {
+      color: #fff;
       font-weight: 700;
     }
-    .wave-monitor {
+    .chart-detail {
       margin-top: 12px;
       display: flex;
       gap: 11px;
       align-items: center;
     }
-    .wm-thumb {
+    .cd-thumb {
       width: 108px;
       aspect-ratio: 16 / 9;
       object-fit: cover;
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--dark-line);
       flex-shrink: 0;
     }
-    .wm-meta {
+    .cd-stat {
       font-family: var(--mono);
-      font-size: 10px;
-      color: var(--gold);
-      letter-spacing: 0.05em;
+      font-size: 11px;
+      color: var(--yellow);
+      font-weight: 500;
     }
-    .wm-title {
-      font-size: 0.82em;
+    .cd-title {
+      font-size: 0.83em;
       font-weight: 700;
-      line-height: 1.44;
+      line-height: 1.42;
       margin-top: 2px;
-      color: var(--ivory);
+      color: #fff;
     }
-    .wm-jump {
+    .cd-jump {
       display: inline-block;
       margin-top: 5px;
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--gold-hi);
-      border-bottom: 1px solid var(--gold);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+      border-bottom: 1.5px solid var(--red);
       padding-bottom: 1px;
     }
 
-    /* TRUE 3D GRID-STACKED FLIP CARDS (AUTO-HEIGHT, NEVER CLIPS) */
-    .flip-deck-label {
-      font-family: var(--display);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      color: var(--gold);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* Clean Tap-to-Reveal Quiz Cards (High affordance, zero 3D skew clipping) */
+    .quiz-card {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      border-left: 4px solid var(--yellow);
+      margin-bottom: 12px;
     }
-    .flip-scene {
-      perspective: 1400px;
-      -webkit-perspective: 1400px;
-      margin-bottom: 16px;
-    }
-    .flip-inner {
-      display: grid;
+    .qz-trigger {
       width: 100%;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-      transition: transform 0.64s cubic-bezier(0.32, 0.08, 0.24, 1);
-      cursor: pointer;
-    }
-    .flip-scene.flipped .flip-inner {
-      transform: rotateY(180deg);
-    }
-    .flip-face {
-      grid-area: 1 / 1;
-      width: 100%;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border: 1px solid var(--gold);
-      padding: 18px 16px;
-      position: relative;
-      overflow: hidden;
-    }
-    .flip-front {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(216, 179, 94, 0.16), transparent 65%),
-        linear-gradient(160deg, #17151e 0%, #0c0b10 100%);
-      box-shadow: inset 0 0 0 3px rgba(7, 7, 9, 0.75), inset 0 0 0 4px rgba(216, 179, 94, 0.2);
+      text-align: left;
+      padding: 14px 14px;
       display: flex;
-      flex-direction: column;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
-    .flip-watermark {
-      position: absolute;
-      right: -18px;
-      bottom: -24px;
-      width: 140px;
-      height: 140px;
-      opacity: 0.08;
-      pointer-events: none;
-    }
-    .flip-back {
-      transform: rotateY(180deg);
-      background:
-        radial-gradient(circle at 100% 0%, rgba(200, 30, 58, 0.14), transparent 60%),
-        linear-gradient(160deg, #171419 0%, #0d0d12 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .seal-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--display);
+    .qz-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: var(--mono);
       font-size: 10px;
-      letter-spacing: 0.22em;
-      color: var(--gold);
-    }
-    .wax-seal {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid var(--gold);
-      background: radial-gradient(circle, var(--crimson) 0%, var(--crimson-lo) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--serif-num);
-      font-style: italic;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--gold-hi);
-      box-shadow: 0 3px 10px rgba(0,0,0,0.5);
-    }
-    .flip-question {
-      font-family: var(--mincho);
-      font-size: 1.06em;
-      font-weight: 700;
-      line-height: 1.62;
-      margin: 0;
-      color: #fff;
-      position: relative;
-      z-index: 1;
-    }
-    .flip-pill-row {
-      display: flex;
-      justify-content: flex-end;
-    }
-    .flip-cue-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border: 1px solid rgba(216, 179, 94, 0.55);
-      background: rgba(216, 179, 94, 0.12);
-      font-family: var(--mincho);
-      font-size: 0.76em;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: var(--gold-hi);
+      padding: 1px 7px;
+      margin-bottom: 6px;
+    }
+    .qz-q {
+      font-family: var(--head);
+      font-size: 0.98em;
+      font-weight: 700;
+      line-height: 1.52;
+      color: #fff;
+    }
+    .qz-btn-pill {
+      flex-shrink: 0;
+      margin-top: 2px;
+      padding: 6px 10px;
+      background: var(--dark-card-2);
+      border: 1px solid rgba(255,214,0,0.5);
+      color: var(--yellow);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .quiz-card.open .qz-btn-pill {
+      border-color: var(--dark-line);
+      color: var(--dark-muted);
+    }
+    .qz-ans {
+      display: none;
+      padding: 14px;
+      border-top: 1px solid var(--dark-line);
+      background: #121317;
+    }
+    .quiz-card.open .qz-ans { display: block; }
+
+    .all55-trigger {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px 16px;
+      background: var(--dark-card-2);
+      border: 1px solid rgba(255,255,255,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.9em;
+      color: #fff;
     }
 
     /* =========================================================
-       STAGE 02 : MONTHLY REEL CHRONICLE
+       CHAPTER 02 : 1–12 EDITORIAL MAGAZINE CHRONICLE (WARM PAPER)
        ========================================================= */
-    .mode-bar {
+    .sec-paper {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 28px 0 36px;
+      border-top: 3px solid var(--ink);
+    }
+    .paper-intro {
+      padding: 0 16px 18px;
+    }
+    .sec-head-light {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--paper-line);
+      margin-bottom: 8px;
+    }
+
+    /* Quarter Divider Strip */
+    .quarter-band {
+      background: var(--ink);
+      color: var(--white);
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .mode-toggle {
-      display: inline-flex;
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-    }
-    .mode-btn {
-      background: transparent;
-      border: none;
-      padding: 6px 12px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ash);
-    }
-    .mode-btn.active {
-      background: var(--gold);
-      color: var(--obsidian);
-    }
-
-    /* 12-Month Film Dial */
-    .month-dial {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 4px 0 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--hairline);
-    }
-    .month-dial::-webkit-scrollbar { display: none; }
-    .dial-item {
-      flex: 0 0 auto;
-      min-width: 50px;
-      padding: 6px 7px;
-      border: 1px solid var(--hairline-soft);
-      background: var(--surface);
-      text-align: center;
-      transition: all 0.2s ease;
-    }
-    .dial-item .d-num {
       font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ivory);
-      display: block;
-      line-height: 1.1;
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      margin: 8px 0 20px;
     }
-    .dial-item .d-en {
-      font-family: var(--display);
-      font-size: 8.5px;
-      letter-spacing: 0.14em;
-      color: var(--ash);
-      display: block;
-      margin-top: 2px;
+    .quarter-band strong {
+      font-family: var(--head);
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
     }
-    .dial-item.active {
-      border-color: var(--gold);
-      background: linear-gradient(180deg, rgba(216, 179, 94, 0.24), rgba(200, 30, 58, 0.16));
-    }
-    .dial-item.active .d-num, .dial-item.active .d-en { color: var(--gold-hi); }
 
-    /* Month Chapter Stage Header */
-    .m-stage-card {
-      position: relative;
-      margin-bottom: 26px;
-      animation: stageFade 0.28s ease;
+    /* Month Editorial Block */
+    .m-article {
+      padding: 0 16px;
+      margin-bottom: 34px;
     }
-    .m-hero-head {
-      position: relative;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      border: 1px solid var(--hairline);
-      border-left: 3px solid var(--gold);
-      background: linear-gradient(95deg, rgba(216, 179, 94, 0.12), rgba(18, 18, 24, 0.92) 75%);
-      overflow: hidden;
+    .m-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-top: 12px;
+      padding-bottom: 10px;
+      border-top: 2px solid var(--paper-line);
+      border-bottom: 1px solid var(--paper-line);
+      margin-bottom: 12px;
     }
-    .m-watermark {
-      position: absolute;
-      right: 10px;
-      bottom: -14px;
-      font-family: var(--serif-num);
-      font-style: italic;
-      font-weight: 700;
-      font-size: 4.8em;
-      line-height: 1;
-      color: rgba(216, 179, 94, 0.11);
-      pointer-events: none;
-      user-select: none;
+    .m-big-num {
+      font-family: var(--num);
+      font-weight: 800;
+      font-size: 3.1em;
+      line-height: 0.84;
+      letter-spacing: -0.02em;
+      color: var(--red-ink);
+      flex-shrink: 0;
+      min-width: 44px;
     }
-    .m-meta-row {
+    .m-head-txt { flex: 1; min-width: 0; }
+    .m-head-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
+      gap: 6px;
+      margin-bottom: 3px;
     }
-    .m-en-kicker {
+    .m-en {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+    .m-stat-chip {
       font-family: var(--mono);
       font-size: 10px;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-    }
-    .m-stat-pill {
-      font-family: var(--mono);
-      font-size: 9.5px;
-      color: var(--sand);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--hairline-soft);
+      font-weight: 500;
+      background: var(--white);
+      border: 1px solid var(--paper-line);
       padding: 1px 7px;
+      color: var(--ink);
     }
-    .m-ja-title {
-      margin: 0;
-      font-family: var(--mincho);
+    .m-ttl {
       font-size: 1.18em;
-      font-weight: 800;
-      line-height: 1.4;
-      position: relative;
-      z-index: 1;
-      padding-right: 28px;
+      font-weight: 900;
+      line-height: 1.36;
+      color: var(--ink);
     }
 
-    /* Editorial Video Card */
-    .film-card {
-      background: var(--surface);
-      border: 1px solid var(--hairline-soft);
-      margin-bottom: 14px;
+    /* Oversized Pull-Quote Hook (0.5s instant laugh/topic trigger) */
+    .pull-quote {
+      margin: 0 0 12px;
+      padding: 9px 12px;
+      background: var(--white);
+      border-left: 4px solid var(--red-ink);
+      border-top: 1px solid var(--paper-soft);
+      border-right: 1px solid var(--paper-soft);
+      border-bottom: 1px solid var(--paper-soft);
+      font-family: var(--head);
+      font-weight: 900;
+      font-size: 1.05em;
+      line-height: 1.4;
+      color: var(--ink);
     }
-    .film-media {
+    .pull-quote small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.72em;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Lead Feature Video Card */
+    .lead-card {
+      background: var(--white);
+      border: 1px solid var(--paper-line);
+      margin-bottom: 10px;
+    }
+    .lead-thumb {
       position: relative;
       aspect-ratio: 16 / 9;
-      background: #050507;
+      background: #111;
       overflow: hidden;
+      border-bottom: 1px solid var(--paper-line);
     }
-    .film-media img {
+    .lead-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
-    .film-tc {
+    .lt-date {
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(7, 7, 9, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 2px 8px;
+      background: var(--ink);
+      color: #fff;
       font-family: var(--mono);
       font-size: 10.5px;
-      letter-spacing: 0.06em;
-      color: #fff;
+      padding: 2px 8px;
     }
-    .film-metric {
+    .lt-metric {
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background: rgba(7, 7, 9, 0.92);
-      border: 1px solid var(--hairline);
-      padding: 2px 8px;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--gold-hi);
-    }
-    .film-play {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(200, 30, 58, 0.94);
-      color: #fff;
-      padding: 3px 9px;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .film-body {
-      padding: 13px 14px 15px;
-    }
-    .film-cat {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      color: var(--gold);
-      margin-bottom: 4px;
-      display: inline-block;
-    }
-    .film-cat.c-couple { color: #fb7185; }
-    .film-cat.c-biz { color: #7dd3fc; }
-    .film-ttl {
-      margin: 0 0 6px;
-      font-family: var(--mincho);
-      font-size: 1em;
+      background: var(--yellow);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      font-size: 11px;
       font-weight: 700;
-      line-height: 1.46;
+      padding: 2px 8px;
     }
-    .film-txt {
-      margin: 0;
-      font-size: 0.84em;
-      color: var(--sand);
-      line-height: 1.66;
+    .lead-body {
+      padding: 12px 13px 13px;
     }
-
-    /* Authentic X Post Editorial Card */
-    .xpost {
-      background: #0b0d12;
-      border: 1px solid #242b38;
-      border-left: 2px solid var(--ivory);
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .xp-top {
+    .lead-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tag-pill {
+      display: inline-block;
+      border: 1px solid var(--paper-line);
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 9px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .tag-pill.couple { background: #ffe4e6; border-color: #be123c; color: #9f1239; }
+    .tag-pill.biz { background: #e0f2fe; border-color: #0369a1; color: #075985; }
+    .yt-link {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--red-ink);
+      border-bottom: 1px solid var(--red-ink);
+    }
+    .lead-ttl {
+      font-size: 1.02em;
+      font-weight: 900;
+      line-height: 1.44;
+      margin-bottom: 5px;
+    }
+    .lead-desc {
+      font-size: 0.85em;
+      color: var(--ink-sub);
+      line-height: 1.62;
+    }
+
+    /* Compact Horizontal Sub-Episode Row (Eliminates repetitive giant card fatigue!) */
+    .sub-ep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       margin-bottom: 10px;
     }
-    .xp-author {
+    .sub-ep {
       display: flex;
       align-items: center;
       gap: 10px;
+      background: var(--white);
+      border: 1px solid var(--paper-line);
+      padding: 8px;
+    }
+    .se-thumb {
+      width: 98px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border: 1px solid #d4d4d8;
+      flex-shrink: 0;
+    }
+    .se-body { min-width: 0; flex: 1; }
+    .se-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    .se-badge {
+      background: var(--ink);
+      color: #fff;
+      padding: 0 6px;
+      font-weight: 700;
+      font-family: var(--sans);
+      font-size: 10px;
+    }
+    .se-ttl {
+      font-family: var(--head);
+      font-size: 0.86em;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    /* Clean Light-Mode Authentic X Post Card */
+    .x-card {
+      background: var(--white);
+      border: 1.5px solid var(--paper-line);
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .xc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .xc-user {
+      display: flex;
+      align-items: center;
+      gap: 9px;
       min-width: 0;
     }
-    .xp-av {
-      width: 38px;
-      height: 38px;
+    .xc-av {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       overflow: hidden;
+      border: 1px solid #d4d4d8;
       flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.22);
     }
-    .xp-av img {
+    .xc-av img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transform: scale(1.14);
     }
-    .xp-name {
-      font-size: 0.85em;
+    .xc-name {
+      font-size: 0.84em;
       font-weight: 700;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: var(--ink);
       display: flex;
       align-items: center;
       gap: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .xp-id {
+    .xc-handle {
       font-family: var(--mono);
-      font-size: 11px;
-      color: #7d8590;
+      font-size: 10.5px;
+      color: var(--ink-muted);
     }
-    .xp-body {
-      margin: 0 0 10px;
-      font-size: 0.91em;
-      line-height: 1.66;
-      color: #e7e9ea;
+    .xc-text {
+      font-size: 0.9em;
+      line-height: 1.64;
+      color: var(--ink);
       white-space: pre-line;
+      margin-bottom: 9px;
     }
-    .xp-qt {
-      border: 1px solid #283142;
-      background: rgba(255, 255, 255, 0.025);
-      padding: 10px 12px;
-      margin-bottom: 10px;
+    .xc-quote {
+      border: 1px solid #d4d4d8;
+      background: #f8f8f7;
+      padding: 9px 11px;
+      margin-bottom: 9px;
     }
-    .xp-qt-u {
+    .xc-q-user {
       font-size: 11px;
       font-weight: 700;
-      color: #94a3b8;
-      margin-bottom: 3px;
+      color: var(--ink-sub);
+      margin-bottom: 2px;
     }
-    .xp-qt-t {
-      font-size: 0.84em;
-      color: #cbd5e1;
+    .xc-q-txt {
+      font-size: 0.83em;
+      color: var(--ink-sub);
       white-space: pre-line;
-      line-height: 1.55;
+      line-height: 1.52;
     }
-    .xp-qt-img {
+    .xc-q-img {
       width: 100%;
-      margin-top: 8px;
-      border: 1px solid rgba(255,255,255,0.12);
+      margin-top: 7px;
+      border: 1px solid #e4e4e7;
     }
-    .xp-foot {
+    .xc-foot {
       display: flex;
       justify-content: space-between;
       font-family: var(--mono);
       font-size: 10.5px;
-      color: #7d8590;
-      padding-top: 8px;
-      border-top: 1px solid #1a202c;
+      color: var(--ink-muted);
+      padding-top: 7px;
+      border-top: 1px solid #eceae4;
+    }
+    .xc-foot strong {
+      font-family: var(--sans);
+      color: var(--red-ink);
     }
 
-    /* Sealed Talk Prompt Card Embedded Naturally in Chronicle */
-    .sealed-talk {
-      position: relative;
-      border: 1px solid var(--gold);
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(200, 30, 58, 0.17), transparent 70%),
-        linear-gradient(160deg, #1a1518 0%, #0e0d12 100%);
-      margin: 18px 0 8px;
-      overflow: hidden;
+    /* Always-Visible Natural Talk Callout (Zero extra tap required to read!) */
+    .talk-box {
+      margin-top: 12px;
+      background: #fff9f7;
+      border: 1.5px solid var(--paper-line);
+      box-shadow: 4px 4px 0 var(--red-ink);
+      padding: 13px 14px;
     }
-    .st-head {
-      padding: 15px 15px;
+    .tb-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
+      gap: 7px;
+      margin-bottom: 6px;
     }
-    .st-kicker {
-      font-family: var(--display);
-      font-size: 9.5px;
-      letter-spacing: 0.18em;
-      color: var(--gold);
-      margin-bottom: 4px;
-    }
-    .st-q {
-      margin: 0;
-      font-family: var(--mincho);
-      font-size: 1em;
-      font-weight: 700;
-      line-height: 1.52;
+    .tb-tag {
+      background: var(--red-ink);
       color: #fff;
-    }
-    .st-open-tag {
-      flex-shrink: 0;
-      border: 1px solid var(--gold);
-      padding: 6px 10px;
-      font-family: var(--mincho);
-      font-size: 11px;
+      font-family: var(--mono);
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      color: var(--gold-hi);
-      background: rgba(216, 179, 94, 0.14);
+      padding: 2px 7px;
     }
-    .sealed-talk.opened .st-open-tag {
-      border-color: var(--hairline-soft);
-      background: transparent;
-      color: var(--ash);
-    }
-    .st-drawer {
-      display: none;
-      padding: 14px 15px 16px;
-      border-top: 1px solid var(--hairline);
-      font-size: 0.88em;
-      color: var(--ivory);
-      line-height: 1.74;
-    }
-    .sealed-talk.opened .st-drawer { display: block; }
-    .proof-box {
-      margin-top: 12px;
-      border: 1px solid var(--gold);
-      background: #07070a;
-      padding: 8px;
-    }
-    .proof-cap {
-      font-family: var(--mincho);
-      font-size: 11px;
+    .tb-label {
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--gold-hi);
-      margin-top: 7px;
-      text-align: center;
+      color: var(--red-ink);
+    }
+    .tb-q {
+      font-family: var(--head);
+      font-size: 1.02em;
+      font-weight: 900;
+      line-height: 1.48;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .tb-note {
+      font-size: 0.83em;
+      color: var(--ink-sub);
+      line-height: 1.62;
     }
 
-    /* Month Pager Controls */
-    .month-pager {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .mp-btn {
-      padding: 13px 12px;
-      border: 1px solid var(--hairline);
-      background: var(--surface);
-      font-family: var(--mincho);
-      font-size: 0.9em;
-      font-weight: 700;
-      color: var(--sand);
-      text-align: center;
-    }
-    .mp-btn.primary {
-      border-color: var(--gold);
-      background: linear-gradient(135deg, rgba(216, 179, 94, 0.22), rgba(200, 30, 58, 0.16));
-      color: var(--gold-hi);
-    }
-
-    /* =========================================================
-       STAGE 03 : TANIMOTO-KE AWARDS (BESPOKE LAUREL CREST)
-       ========================================================= */
-    .cat-stepper {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--hairline);
-      margin-bottom: 16px;
-      background: var(--surface);
-    }
-    .cs-tab {
-      background: transparent;
-      border: none;
-      border-right: 1px solid var(--hairline-soft);
-      padding: 10px 4px;
-      text-align: center;
-      position: relative;
-    }
-    .cs-tab:last-child { border-right: none; }
-    .cs-roman {
-      font-family: var(--display);
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      color: var(--ash);
-      display: block;
-    }
-    .cs-name {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--sand);
-      display: block;
-      margin-top: 2px;
-    }
-    .cs-tab.active {
-      background: rgba(216, 179, 94, 0.16);
-    }
-    .cs-tab.active .cs-roman, .cs-tab.active .cs-name { color: var(--gold-hi); }
-    .cs-tab.done::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 18%;
-      right: 18%;
-      height: 2px;
-      background: var(--gold);
-    }
-
-    .ceremony-stage {
-      border: 1px solid var(--gold);
-      background:
-        radial-gradient(ellipse at 50% -8%, rgba(216, 179, 94, 0.18), transparent 65%),
-        var(--surface);
-      padding: 18px 13px 16px;
-      margin-bottom: 14px;
-      box-shadow: inset 0 0 0 3px rgba(7, 7, 9, 0.65), inset 0 0 0 4px rgba(216, 179, 94, 0.15);
-    }
-    .laurel-header {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .laurel-svg {
-      width: 210px;
-      height: 54px;
-      margin: 0 auto 4px;
-      display: block;
-    }
-    .aw-cat-title {
-      margin: 0;
-      font-size: 1.18em;
-      font-weight: 800;
-      line-height: 1.35;
-    }
-    .aw-cat-hint {
-      margin: 4px 0 0;
-      font-size: 0.77em;
-      color: var(--sand);
-    }
-
-    .nom-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .nom-card {
-      display: flex;
-      align-items: center;
-      gap: 11px;
+    /* Surprise Evidence Photo Button (Nov) */
+    .proof-toggle-btn {
+      margin-top: 10px;
       width: 100%;
-      text-align: left;
-      padding: 10px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--hairline-soft);
-      transition: all 0.22s ease;
-      position: relative;
-    }
-    .nom-card.selected {
-      border-color: var(--gold-hi);
-      background: linear-gradient(135deg, rgba(216, 179, 94, 0.24), rgba(200, 30, 58, 0.15));
-      box-shadow: 0 6px 24px rgba(216, 179, 94, 0.2);
-    }
-    .nom-pic {
-      width: 86px;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border: 1px solid var(--hairline-soft);
-      flex-shrink: 0;
-    }
-    .nom-monogram {
-      width: 86px;
-      aspect-ratio: 16 / 9;
-      border: 1px solid var(--hairline);
-      background: linear-gradient(135deg, #1b1821, #0d0c10);
+      padding: 10px 12px;
+      background: var(--ink);
+      color: var(--yellow);
+      font-family: var(--head);
+      font-weight: 700;
+      font-size: 0.88em;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--display);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      flex-shrink: 0;
-      text-align: center;
-      padding: 2px;
+      gap: 8px;
     }
-    .nom-meta { min-width: 0; flex: 1; }
-    .winner-ribbon {
+    .proof-reveal {
       display: none;
-      align-items: center;
-      gap: 5px;
-      font-family: var(--display);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: var(--obsidian);
-      background: linear-gradient(90deg, var(--gold-hi), var(--gold));
-      padding: 1px 7px;
-      margin-bottom: 4px;
-      width: fit-content;
-    }
-    .nom-card.selected .winner-ribbon { display: inline-flex; }
-    .nom-ttl {
-      font-family: var(--mincho);
-      font-size: 0.89em;
-      font-weight: 700;
-      line-height: 1.42;
+      margin-top: 10px;
+      background: var(--ink);
+      padding: 8px;
       color: #fff;
     }
-    .nom-sub {
-      font-size: 0.74em;
-      color: var(--sand);
-      margin-top: 3px;
-      line-height: 1.45;
-    }
-    .aw-progress {
+    .proof-reveal.open { display: block; }
+    .proof-reveal-cap {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--yellow);
       text-align: center;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--gold);
-      margin-bottom: 10px;
-      letter-spacing: 0.08em;
+      margin-top: 7px;
     }
 
     /* =========================================================
-       STAGE 04 : FINALE SCORE & OFFICIAL CERTIFICATE
+       CHAPTER 03 : TANIMOTO-KE AWARDS (2x2 VISUAL GRID, ALL 4 VISIBLE)
        ========================================================= */
-    .judge-panel {
-      border: 1px solid var(--gold);
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(216, 179, 94, 0.14), transparent 65%),
-        var(--surface);
-      padding: 22px 16px 20px;
-      text-align: center;
-      margin-bottom: 22px;
+    .sec-awards {
+      background: var(--dark);
+      color: var(--white);
+      padding: 28px 16px 20px;
+      border-top: 3px solid var(--red);
     }
-    .judge-score {
-      font-family: var(--serif-num);
-      font-style: italic;
+    .aw-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      padding: 9px 13px;
+      margin-bottom: 20px;
+      font-size: 12.5px;
       font-weight: 700;
-      font-size: 4.8em;
-      line-height: 0.92;
+    }
+    .aw-count-pill {
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .aw-cat-block {
+      margin-bottom: 26px;
+    }
+    .aw-cat-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .aw-cat-no {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .aw-cat-ttl {
+      font-size: 1.12em;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    /* 2x2 Visual Comparison Grid — see all 4 nominees at one glance! */
+    .aw-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .nom-tile {
+      background: var(--dark-card);
+      border: 1.5px solid var(--dark-line);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.16s ease;
+    }
+    .nom-tile:active { transform: scale(0.985); }
+    .nom-tile.selected {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 1px var(--yellow), 0 10px 24px rgba(0,0,0,0.5);
+      background: #1d1f24;
+    }
+    .nt-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0a0b0d;
+      overflow: hidden;
+      width: 100%;
+    }
+    .nt-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .nt-typo-poster {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      background:
+        repeating-linear-gradient(-45deg, #15171c 0 8px, #121418 8px 16px);
+    }
+    .nt-typo-main {
+      font-family: var(--head);
+      font-weight: 900;
+      font-size: 0.96em;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .nt-typo-sub {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      color: var(--yellow);
+      margin-top: 3px;
+    }
+    .nt-win-badge {
+      display: none;
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 3;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: var(--head);
+      font-weight: 900;
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border: 1px solid var(--ink);
+    }
+    .nom-tile.selected .nt-win-badge { display: inline-block; }
+    .nt-body {
+      padding: 9px 10px 11px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .nt-ttl {
+      font-family: var(--head);
+      font-size: 0.84em;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #fff;
+    }
+    .nt-sub {
+      font-size: 10.5px;
+      color: var(--dark-muted);
+      line-height: 1.35;
+    }
+
+    /* =========================================================
+       CHAPTER 04 : ERIKA'S SCORE & WRAPPED POSTER SUMMARY CARD
+       ========================================================= */
+    .sec-finale {
+      background: var(--dark);
+      color: var(--white);
+      padding: 16px 16px 56px;
+    }
+    .score-console {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-line);
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .sc-kicker {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--yellow);
+    }
+    .sc-title {
+      font-size: 1.12em;
+      font-weight: 900;
+      margin-top: 4px;
+    }
+    .sc-num-row {
       margin: 10px 0 6px;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+    }
+    .sc-big {
+      font-family: var(--num);
+      font-weight: 800;
+      font-size: 5em;
+      line-height: 0.9;
+      color: var(--white);
       font-variant-numeric: tabular-nums;
     }
-    .judge-pts {
-      font-family: var(--display);
-      font-style: normal;
-      font-size: 0.23em;
-      letter-spacing: 0.2em;
-      color: var(--gold);
-      margin-left: 6px;
-      -webkit-text-fill-color: var(--gold);
+    .sc-unit {
+      font-family: var(--head);
+      font-weight: 900;
+      font-size: 1.15em;
+      color: var(--red);
     }
-    input[type="range"].lux-range {
+
+    /* High-Affordance Modern Slider (44px touch target) */
+    input[type="range"].modern-range {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 3px;
-      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 65%, var(--gold-hi) 100%);
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--yellow) 100%);
       outline: none;
-      margin: 16px 0 10px;
+      margin: 16px 0 8px;
     }
-    input[type="range"].lux-range::-webkit-slider-thumb {
+    input[type="range"].modern-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 24px;
-      height: 24px;
-      background: var(--obsidian);
-      border: 2px solid var(--gold-hi);
-      transform: rotate(45deg);
-      box-shadow: 0 0 14px rgba(216, 179, 94, 0.65);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.55);
       cursor: pointer;
     }
-    .nudge-row {
+    .sc-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--dark-muted);
+      margin-bottom: 12px;
+    }
+    .sc-nudges {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin: 10px 0 16px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    .nudge-btn {
-      padding: 6px 0;
-      border: 1px solid var(--hairline);
-      background: rgba(255, 255, 255, 0.03);
+    .sc-nudge {
+      min-height: 42px;
+      background: var(--dark-card-2);
+      border: 1px solid var(--dark-line);
       font-family: var(--mono);
-      font-size: 11px;
-      color: var(--sand);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
     }
-    .nudge-btn:active { background: rgba(216, 179, 94, 0.2); color: var(--gold-hi); }
-    .verdict-banner {
+    .sc-nudge:active { background: var(--yellow); color: var(--ink); }
+    .sc-submit {
+      width: 100%;
+      min-height: 48px;
+      background: var(--red);
+      color: #fff;
+      font-family: var(--head);
+      font-weight: 900;
+      font-size: 1em;
+      letter-spacing: 0.04em;
+    }
+    .sc-verdict {
       display: none;
-      margin-top: 16px;
-      padding: 13px 14px;
-      border: 1px solid var(--gold);
-      background: rgba(216, 179, 94, 0.1);
-      font-family: var(--mincho);
-      font-size: 0.9em;
-      line-height: 1.68;
-      color: var(--gold-hi);
+      margin-top: 14px;
+      padding: 12px 13px;
+      background: #111317;
+      border-left: 4px solid var(--yellow);
       text-align: left;
+      font-size: 0.88em;
+      line-height: 1.65;
+      color: #f3f4f6;
     }
-    .verdict-banner.visible { display: block; }
+    .sc-verdict.show { display: block; }
 
-    /* Official Certificate Diploma */
-    .certificate {
-      position: relative;
-      padding: 24px 18px 20px;
-      border: 1px solid var(--gold);
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(216, 179, 94, 0.16), transparent 70%),
-        linear-gradient(170deg, #151310 0%, #09090c 100%);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), inset 0 0 0 4px rgba(7, 7, 9, 0.92), inset 0 0 0 5px rgba(216, 179, 94, 0.3);
-      margin-bottom: 22px;
+    /* =========================================================
+       WRAPPED / EDITORIAL SUMMARY POSTER CARD (Camera-Ready!)
+       ========================================================= */
+    .rewind-poster {
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--red);
+      padding: 18px 16px 16px;
+      margin-bottom: 24px;
     }
-    .cert-top {
-      text-align: center;
-      padding-bottom: 14px;
+    .rp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--ink);
       margin-bottom: 12px;
-      border-bottom: 1px solid var(--hairline);
     }
-    .cert-logo {
-      height: 28px;
-      margin: 0 auto 6px;
+    .rp-logo {
+      height: 24px;
+      width: auto;
     }
-    .cert-row {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--hairline-soft);
+    .rp-stamp {
+      background: var(--red);
+      color: #fff;
+      font-family: var(--num);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+    }
+    .rp-score-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      padding: 10px 13px;
+      margin-bottom: 12px;
+    }
+    .rp-sb-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+    .rp-sb-lbl strong {
+      display: block;
+      font-family: var(--head);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .rp-sb-val {
+      font-family: var(--num);
+      font-weight: 800;
+      font-size: 2.6em;
+      line-height: 0.9;
+      color: var(--red-ink);
+    }
+    .rp-sb-val small {
+      font-size: 0.42em;
+      color: var(--ink);
+      margin-left: 2px;
+    }
+    .rp-list {
+      border-top: 1px solid var(--ink);
+    }
+    .rp-item {
+      padding: 9px 0;
+      border-bottom: 1px solid #d4d4d8;
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
-    .cert-row:last-of-type { border-bottom: none; }
-    .cert-k {
+    .rp-k {
       font-family: var(--mono);
-      font-size: 9.5px;
-      letter-spacing: 0.15em;
-      color: var(--ash);
-    }
-    .cert-v {
-      font-family: var(--mincho);
-      font-size: 0.93em;
+      font-size: 10px;
       font-weight: 700;
-      color: var(--gold-hi);
-      line-height: 1.45;
+      color: var(--red-ink);
     }
-    .cert-foot {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--hairline);
+    .rp-v {
+      font-family: var(--head);
+      font-size: 0.9em;
+      font-weight: 900;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+    .rp-foot {
+      margin-top: 10px;
       display: flex;
       justify-content: space-between;
       font-family: var(--mono);
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
-      color: var(--sand);
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    /* Closing Epilogue Talk Box */
+    .epilogue-box {
+      background: var(--dark-card);
+      border: 1.5px solid var(--yellow);
+      padding: 16px 15px;
+    }
+    .ep-tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      margin-bottom: 8px;
+    }
+    .ep-ttl {
+      font-size: 1.08em;
+      font-weight: 900;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .ep-list {
+      margin-top: 10px;
+      padding-left: 11px;
+      border-left: 2px solid var(--red);
+      font-size: 0.85em;
+      color: #d1d5db;
+      line-height: 1.75;
     }
 
     /* =========================================================
-       BOTTOM NAVIGATION BAR (PURE VECTOR LINE ICONS)
+       ALL 55 VIDEOS BOTTOM SHEET DRAWER
        ========================================================= */
-    .dock {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 65;
-      background: rgba(8, 8, 11, 0.95);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--hairline);
-      padding: 4px 8px calc(6px + env(safe-area-inset-bottom, 0px));
-    }
-    .dock-grid {
-      max-width: 500px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-    }
-    .dock-item {
-      background: none;
-      border: none;
-      padding: 7px 2px 5px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      color: var(--ash);
-      position: relative;
-      transition: color 0.2s ease;
-    }
-    .dock-item svg {
-      width: 19px;
-      height: 19px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.5;
-    }
-    .dock-item span {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    .dock-item.active {
-      color: var(--gold-hi);
-    }
-    .dock-item.active::before {
-      content: "";
-      position: absolute;
-      top: -5px;
-      left: 26%;
-      right: 26%;
-      height: 2px;
-      background: var(--gold);
-    }
-
-    /* Archive Drawer (All 55 Episodes) */
-    .drawer-mask {
+    .sheet-mask {
       position: fixed;
       inset: 0;
-      z-index: 110;
-      background: rgba(0, 0, 0, 0.84);
-      backdrop-filter: blur(6px);
+      z-index: 140;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: flex-end;
       justify-content: center;
     }
-    .drawer-mask.open { display: flex; }
-    .drawer-panel {
+    .sheet-mask.open { display: flex; }
+    .sheet-panel {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 86dvh;
-      background: var(--stage);
-      border-top: 1px solid var(--gold);
+      background: var(--paper);
+      color: var(--ink);
+      border-top: 3px solid var(--red);
       display: flex;
       flex-direction: column;
     }
-    .drawer-head {
-      padding: 14px 16px;
+    .sheet-head {
+      padding: 13px 16px;
+      background: var(--white);
+      border-bottom: 1px solid var(--paper-line);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--hairline);
     }
-    .drawer-tools {
-      padding: 10px 16px;
-      display: flex;
-      gap: 8px;
-      border-bottom: 1px solid var(--hairline-soft);
-    }
-    .d-input {
-      flex: 1;
-      background: var(--surface);
-      border: 1px solid var(--hairline-soft);
+    .sheet-close {
+      padding: 5px 12px;
+      background: var(--ink);
       color: #fff;
-      padding: 8px 11px;
-      font-size: 13px;
-    }
-    .d-sel {
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      color: var(--gold);
-      padding: 8px;
       font-size: 12px;
       font-weight: 700;
     }
-    .drawer-scroll {
-      overflow-y: auto;
-      padding: 6px 16px 28px;
+    .sheet-tools {
+      padding: 10px 16px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--paper-soft);
+      display: flex;
+      gap: 8px;
     }
-    .arc-row {
+    .sh-input {
+      flex: 1;
+      background: var(--white);
+      border: 1px solid var(--paper-line);
+      color: var(--ink);
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .sh-sel {
+      background: var(--white);
+      border: 1px solid var(--paper-line);
+      color: var(--ink);
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .sheet-list {
+      overflow-y: auto;
+      padding: 4px 16px 28px;
+      background: var(--white);
+    }
+    .sh-row {
       display: flex;
       gap: 10px;
-      padding: 11px 2px;
-      border-bottom: 1px solid var(--hairline-soft);
+      padding: 11px 0;
+      border-bottom: 1px solid #e5e5e5;
       align-items: baseline;
     }
-    .arc-idx {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--gold);
+    .sh-no {
+      font-family: var(--num);
+      font-weight: 800;
+      font-size: 1.15em;
+      color: var(--red-ink);
+      width: 24px;
       flex-shrink: 0;
     }
   </style>
 </head>
 <body>
   <canvas id="fxCanvas"></canvas>
-  <div id="wipeLayer"><i></i><i></i><i></i></div>
+
+  <!-- TOP RUNNING TICKER -->
+  <div class="top-ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>TANIMOTO-KE 2026 REWIND /// 2026.01.01 — 12.11 年末最終回収録 /// 公開55本・総再生 3,696,692回</span>
+      <span>TANIMOTO-KE 2026 REWIND /// 2026.01.01 — 12.11 年末最終回収録 /// 公開55本・総再生 3,696,692回</span>
+    </div>
+  </div>
 
   <!-- =========================================================
-       STAGE 00 : FULLSCREEN CINEMATIC OPENING
+       HERO : BENTO PHOTO GRID + STAGGERED HIGHLIGHT STRIPS
        ========================================================= -->
-  <section id="introCover">
-    <div class="film-wall" id="filmWall"></div>
-    <div class="intro-vignette"></div>
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <img class="hero-logo" data-asset="logo_white" alt="谷本家" />
+          <span class="hero-year-pill">2026.01—12</span>
+        </div>
+        <button id="fontBtn" class="font-toggle" onclick="toggleLargeFont()">文字サイズ 大</button>
+      </div>
 
-    <div class="vf-top">
-      <span class="rec-badge"><i class="rec-dot"></i>REC 2026</span>
-      <span>ARCHIVE 55 EPISODES</span>
-    </div>
+      <div class="hero-visual-wrap">
+        <div class="hero-mosaic">
+          <div class="hm-tile"><img data-asset="uOlBNyTuS54" alt="" /><span class="hm-date">01.01 元日喧嘩</span></div>
+          <div class="hm-tile"><img data-asset="jsU58_N44ro" alt="" /><span class="hm-date">02.16 年間1位</span></div>
+          <div class="hm-tile"><img data-asset="jeGk41KkyKU" alt="" /><span class="hm-date">07.20 最後通告</span></div>
+          <div class="hm-tile"><img data-asset="-V5dy6z86f4" alt="" /><span class="hm-date">08.10 憧れ対面</span></div>
+          <div class="hm-tile"><img data-asset="IE7Fg33aJZI" alt="" /><span class="hm-date">11.07 ながら見</span></div>
+          <div class="hm-tile"><img data-asset="DNnITEnl8dw" alt="" /><span class="hm-date">12.10 初志願ALL</span></div>
+        </div>
 
-    <div class="intro-center">
-      <div class="corner-box">
-        <div class="cb-in">
-          <div class="intro-eyebrow">YEAR-END SPECIAL ARCHIVE</div>
-          <img class="intro-logo" data-asset="logo_gold" alt="谷本家" />
-          <div class="intro-year gold-foil">2026</div>
-          <div class="intro-rule"><span class="intro-diamond"></span></div>
-          <p class="intro-copy">激動と挑戦の三六五日</p>
-          <p class="intro-desc">
-            元日の夫婦喧嘩から交際24年目の夏、<br>
-            家族6人マレーシア旅、昨日の2,000万ALLまで。<br>
-            ふたりでめくる年末最終回クロニクル。
-          </p>
-          <button class="enter-btn" onclick="enterArchive()">
-            <span>振り返りを始める</span>
-            <i class="enter-arrow"></i>
-          </button>
+        <div class="hero-headlines">
+          <span class="hl-strip">元日の夫婦喧嘩から、</span>
+          <span class="hl-strip">昨日の2,000万ALLまで。</span>
         </div>
       </div>
-    </div>
 
-    <div class="vf-bottom">
-      <span>TC 01.01 — 12.11</span>
-      <span>TANIMOTO-KE STUDIO</span>
+      <div class="hero-meta-row">
+        <p class="hero-lead">
+          交際24年目の転機、家族6人のマレーシア旅、新事業への挑戦。<br>
+          ふたりでスクロールして振り返る2026年の全記録。
+        </p>
+        <div class="hero-big-yr"><small>REWIND</small>2026</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       STICKY SCROLL-SPY NAVIGATION BAR
+       ========================================================= -->
+  <nav class="sticky-nav" aria-label="チャプター移動">
+    <div class="nav-inner">
+      <div class="nav-pills" id="navPills">
+        <a class="nav-pill active" href="#sec-data" data-spy="sec-data">数字</a>
+        <a class="nav-pill" href="#q1" data-spy="q1">1-3月</a>
+        <a class="nav-pill" href="#q2" data-spy="q2">4-6月</a>
+        <a class="nav-pill" href="#q3" data-spy="q3">7-9月</a>
+        <a class="nav-pill" href="#q4" data-spy="q4">10-12月</a>
+        <a class="nav-pill" href="#sec-awards" data-spy="sec-awards">大賞</a>
+        <a class="nav-pill" href="#sec-finale" data-spy="sec-finale">採点</a>
+      </div>
+    </div>
+    <div class="scroll-bar-track"><div id="scrollFill" class="scroll-bar-fill"></div></div>
+  </nav>
+
+  <!-- =========================================================
+       CHAPTER 01 : NUMBERS & ANALYTICS QUIZ
+       ========================================================= -->
+  <section class="sec-data" id="sec-data" data-chapter="sec-data">
+    <div class="container">
+      <div class="sec-head-dark">
+        <span class="sec-no">01</span>
+        <div class="sec-ttl-wrap">
+          <div class="sec-en">NUMBERS &amp; ANALYTICS</div>
+          <h2 class="sec-ttl">数字で見る 2026年の谷本家</h2>
+        </div>
+      </div>
+
+      <div class="bento-hero-stat">
+        <div class="bhs-left">
+          <div class="bhs-lbl">2026 TOTAL YOUTUBE VIEWS</div>
+          <div class="bhs-num">3,696,692<span>回再生</span></div>
+        </div>
+        <span class="bhs-sub">登録者 11.7万人</span>
+      </div>
+
+      <div class="bento-3">
+        <div class="b3-card">
+          <div class="b3-k">公開本数</div>
+          <div class="b3-v">55<small>本</small></div>
+          <div class="b3-f">総尺20時間57分</div>
+        </div>
+        <div class="b3-card">
+          <div class="b3-k">高評価数</div>
+          <div class="b3-v">28,722</div>
+          <div class="b3-f">コメント7,799件</div>
+        </div>
+        <div class="b3-card">
+          <div class="b3-k">ながら見ch</div>
+          <div class="b3-v">2.76<small>万人</small></div>
+          <div class="b3-f">5月始動・全32本</div>
+        </div>
+      </div>
+
+      <!-- Interactive 12-Month Bar Chart -->
+      <div class="chart-box">
+        <div class="chart-head">
+          <span class="chart-ttl">月別再生数の推移</span>
+          <span class="chart-hint">棒グラフをタップで月切替</span>
+        </div>
+        <div id="barsGrid" class="bars-grid"></div>
+        <div id="chartDetail" class="chart-detail"></div>
+      </div>
+
+      <!-- Tap-to-Reveal Quiz 01 -->
+      <div class="quiz-card" id="qz1">
+        <button class="qz-trigger" onclick="toggleQuiz('qz1')">
+          <div>
+            <span class="qz-badge">QUIZ 01</span>
+            <p class="qz-q">再生数1位は「三銃士への説教回（49.6万回）」。では視聴者の満足度を表す「高評価率」の年間1位と2位はどの回？</p>
+          </div>
+          <span class="qz-btn-pill" id="qz1-btn">正解を見る ＋</span>
+        </button>
+        <div class="qz-ans">
+          <div style="display:flex; flex-direction:column; gap:11px;">
+            <div style="display:flex; gap:10px; align-items:center;">
+              <img data-asset="Po0hnEqiBRg" style="width:96px; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--dark-line); flex-shrink:0;" alt="" />
+              <div>
+                <div style="font-family:var(--mono); font-size:10.5px; color:var(--yellow); font-weight:700;">高評価率 1位（3.69% ／ 1,315高評価）</div>
+                <div style="font-weight:700; font-size:0.88em; line-height:1.38;">70億調達した「谷本式」事業計画書の書き方（1/12）</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <img data-asset="C3FOhhrq6ZI" style="width:96px; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--dark-line); flex-shrink:0;" alt="" />
+              <div>
+                <div style="font-family:var(--mono); font-size:10.5px; color:#fb7185; font-weight:700;">高評価率 2位 ＆ コメント率 1位の二冠</div>
+                <div style="font-weight:700; font-size:0.88em; line-height:1.38;">「林さんを基準にするな」妻・エリカ社長の本音（7/27）</div>
+              </div>
+            </div>
+            <p style="font-size:0.8em; color:var(--dark-muted); border-top:1px solid var(--dark-line); padding-top:8px;">
+              再生数では炎上・議論系が強い一方、視聴者満足度のトップ2は「本業の経営ノウハウ」と「エリカ社長の本音回」でした。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tap-to-Reveal Quiz 02 -->
+      <div class="quiz-card" id="qz2">
+        <button class="qz-trigger" onclick="toggleQuiz('qz2')">
+          <div>
+            <span class="qz-badge">QUIZ 02</span>
+            <p class="qz-q">1本の動画に「1,831件」ものコメントが殺到した今年最大の議論回と、年間再生数トップ4は？</p>
+          </div>
+          <span class="qz-btn-pill" id="qz2-btn">正解を見る ＋</span>
+        </button>
+        <div class="qz-ans">
+          <div id="top4Box" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+
+      <button class="all55-trigger" onclick="toggleSheet(true)">
+        <span>2026年 公開動画 全55本リスト（検索・並び替え）</span>
+        <span style="color:var(--yellow); font-family:var(--mono);">一覧を開く ↗</span>
+      </button>
     </div>
   </section>
 
   <!-- =========================================================
-       MAIN INTERACTIVE STAGES
+       CHAPTER 02 : 1–12 EDITORIAL MAGAZINE CHRONICLE (WARM PAPER)
        ========================================================= -->
-  <div class="shell">
-    <header class="app-header">
-      <div class="hdr-left" onclick="reopenIntro()">
-        <img class="hdr-logo" data-asset="logo_gold" alt="谷本家" />
-        <span class="hdr-sep"></span>
-        <span class="hdr-seq" id="seqIndicator">ACT 01 / DATA</span>
-      </div>
-      <div class="hdr-right">
-        <button id="fontBtn" class="util-btn" onclick="toggleLargeFont()">文字 大</button>
-      </div>
-    </header>
-
-    <!-- ACT 01 : NUMBERS & ANALYTICS -->
-    <main id="stage-data" class="stage-view active">
-      <div class="act-header">
-        <div class="act-kicker">ACT 01 — ANALYTICS</div>
-        <h1 class="act-title gold-foil">数字で見る二〇二六年</h1>
-        <p class="act-sub">今年公開した全55本の記録と、データが示した意外な反響</p>
-      </div>
-
-      <div class="hero-monument">
-        <div class="hm-main">
-          <div class="hm-eyebrow">2026 TOTAL YOUTUBE VIEWS</div>
-          <div class="hm-big gold-foil"><span class="cnt" data-val="3696692">3,696,692</span></div>
-          <div class="hm-sub">年間総再生 約370万回 ／ 登録者 11.7万人</div>
-        </div>
-        <div class="hm-trio">
-          <div class="hm-cell">
-            <div class="hm-k">EPISODES</div>
-            <div class="hm-v"><span class="cnt" data-val="55">55</span><small>本</small></div>
-            <div class="hm-f">総尺20時間57分</div>
-          </div>
-          <div class="hm-cell">
-            <div class="hm-k">LIKES</div>
-            <div class="hm-v"><span class="cnt" data-val="28722">28,722</span></div>
-            <div class="hm-f">コメント7,799件</div>
-          </div>
-          <div class="hm-cell">
-            <div class="hm-k">NAGARAMI</div>
-            <div class="hm-v">2.76<small>万人</small></div>
-            <div class="hm-f">5月始動・全32本</div>
+  <section class="sec-paper">
+    <div class="container">
+      <div class="paper-intro">
+        <div class="sec-head-light">
+          <span class="sec-no">02</span>
+          <div class="sec-ttl-wrap">
+            <div class="sec-en" style="color:var(--ink-muted);">MONTHLY CHRONICLE 01 — 12</div>
+            <h2 class="sec-ttl">1月〜12月 ふたりの年表</h2>
           </div>
         </div>
+        <p style="font-size:0.84em; color:var(--ink-sub);">
+          そのまま下にスクロールするだけで1年をたどれます。上のバーから見たい季節へ1タップで移動できます。
+        </p>
       </div>
 
-      <!-- Interactive Monthly Waveform -->
-      <div class="wave-panel">
-        <div class="wave-top">
-          <span class="wave-ttl">月別再生数の推移</span>
-          <span class="wave-hint">月をタップして確認</span>
-        </div>
-        <div id="waveBars" class="wave-bars"></div>
-        <div id="waveMonitor" class="wave-monitor"></div>
-      </div>
-
-      <!-- 3D Flip Card 01 -->
-      <div class="flip-deck-label">
-        <span>ANALYTICS MYSTERY CARD</span>
-        <span>タップでカードをめくる</span>
-      </div>
-
-      <div class="flip-scene" id="flip1" onclick="flipCard('flip1')">
-        <div class="flip-inner">
-          <div class="flip-face flip-front">
-            <svg class="flip-watermark" viewBox="0 0 100 100" fill="none" stroke="#d8b35e" stroke-width="0.7">
-              <circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="32"/><path d="M50 6v88M6 50h88M19 19l62 62M81 19L19 81"/>
-            </svg>
-            <div class="seal-row">
-              <span>SECRET DATA 01</span>
-              <span class="wax-seal">I</span>
-            </div>
-            <p class="flip-question">
-              今年の再生数1位は「三銃士への説教回」（49.6万回）。<br>
-              では視聴者の満足度を表す「高評価率」の年間1位と2位はどの回？
-            </p>
-            <div class="flip-pill-row">
-              <span class="flip-cue-pill">答えをめくる ↻</span>
-            </div>
-          </div>
-          <div class="flip-face flip-back">
-            <div style="display:flex; flex-direction:column; gap:11px;">
-              <div style="display:flex; gap:10px; align-items:center;">
-                <img data-asset="Po0hnEqiBRg" style="width:90px; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--hairline); flex-shrink:0;" alt="" />
-                <div>
-                  <div style="font-family:var(--mono); font-size:10px; color:var(--gold);">高評価率 年間1位 — 3.69%（1,315高評価）</div>
-                  <div class="mincho" style="font-size:0.86em; font-weight:700; line-height:1.38;">70億調達した「谷本式」事業計画書の書き方（1/12）</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:10px; align-items:center;">
-                <img data-asset="C3FOhhrq6ZI" style="width:90px; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--hairline); flex-shrink:0;" alt="" />
-                <div>
-                  <div style="font-family:var(--mono); font-size:10px; color:#fb7185;">高評価率 年間2位 ＆ コメント率 年間1位</div>
-                  <div class="mincho" style="font-size:0.86em; font-weight:700; line-height:1.38;">「林さんを基準にするな」妻・エリカ社長の本音（7/27）</div>
-                </div>
-              </div>
-              <div style="font-size:0.77em; color:var(--sand); border-top:1px solid var(--hairline-soft); padding-top:7px;">
-                満足度トップ2は「本業の経営ノウハウ」と「エリカ社長の本音回」でした（タップで表に戻る）
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3D Flip Card 02 -->
-      <div class="flip-scene" id="flip2" onclick="flipCard('flip2')">
-        <div class="flip-inner">
-          <div class="flip-face flip-front">
-            <svg class="flip-watermark" viewBox="0 0 100 100" fill="none" stroke="#d8b35e" stroke-width="0.7">
-              <circle cx="50" cy="50" r="44"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/><rect x="24" y="24" width="52" height="52"/>
-            </svg>
-            <div class="seal-row">
-              <span>SECRET DATA 02</span>
-              <span class="wax-seal">II</span>
-            </div>
-            <p class="flip-question">
-              1本の動画に「1,831件」ものコメントが殺到した今年最大の議論回と、年間再生数トップ4は？
-            </p>
-            <div class="flip-pill-row">
-              <span class="flip-cue-pill">答えをめくる ↻</span>
-            </div>
-          </div>
-          <div class="flip-face flip-back">
-            <div id="top4Mini" style="display:flex; flex-direction:column; gap:9px;"></div>
-          </div>
-        </div>
-      </div>
-
-      <button class="enter-btn" style="margin-top:8px;" onclick="switchStage('chronicle')">
-        <span>一月〜十二月の年表へ進む</span>
-        <i class="enter-arrow"></i>
-      </button>
-    </main>
-
-    <!-- ACT 02 : 1-12 MONTHLY REEL CHRONICLE -->
-    <section id="stage-chronicle" class="stage-view">
-      <div class="act-header">
-        <div class="act-kicker">ACT 02 — CHRONICLE</div>
-        <h2 class="act-title gold-foil">一月〜十二月の軌跡</h2>
-        <p class="act-sub">月ダイヤルまたは左右スワイプで1ヶ月ずつめくれます</p>
-      </div>
-
-      <div class="mode-bar">
-        <div class="mode-toggle">
-          <button id="mModeReel" class="mode-btn active" onclick="setChronicleMode('reel')">月めくり表示</button>
-          <button id="mModeAll" class="mode-btn" onclick="setChronicleMode('all')">1〜12月通し表示</button>
-        </div>
-        <span style="font-family:var(--mono); font-size:10.5px; color:var(--gold);" id="monthCounter">01 / 12</span>
-      </div>
-
-      <div id="monthDial" class="month-dial"></div>
-      <div id="chronicleStage"></div>
-    </section>
-
-    <!-- ACT 03 : TANIMOTO-KE AWARDS 2026 -->
-    <section id="stage-awards" class="stage-view">
-      <div class="act-header">
-        <div class="act-kicker">ACT 03 — GRAND PRIZE</div>
-        <h2 class="act-title gold-foil">谷本家アワード 二〇二六</h2>
-        <p class="act-sub">全4部門。おふたりで話し合い、今年の大賞をタップで刻印してください</p>
-      </div>
-
-      <div id="awardTabs" class="cat-stepper"></div>
-      <div id="ceremonyRoot"></div>
-    </section>
-
-    <!-- ACT 04 : FINALE JUDGMENT & OFFICIAL CERTIFICATE -->
-    <section id="stage-finale" class="stage-view">
-      <div class="act-header">
-        <div class="act-kicker">ACT 04 — FINALE</div>
-        <h2 class="act-title gold-foil">最終採点と二〇二七年へ</h2>
-        <p class="act-sub">元日の抱負「離婚だけはしたくない」から365日目の答え合わせ</p>
-      </div>
-
-      <div class="judge-panel">
-        <div style="font-family:var(--display); font-size:10px; letter-spacing:0.22em; color:var(--gold);">ERIKA'S FINAL EVALUATION</div>
-        <div class="mincho" style="font-size:1.05em; font-weight:700; margin-top:6px;">
-          エリカ社長が採点する<br>二〇二六年の夫・谷本社長
-        </div>
-        <div class="judge-score gold-foil"><span id="scoreVal">75</span><span class="judge-pts">PTS</span></div>
-        <input id="scoreRange" class="lux-range" type="range" min="0" max="100" value="75" oninput="previewScore(this.value)" />
-        <div style="display:flex; justify-content:space-between; font-family:var(--mono); font-size:10px; color:var(--ash);">
-          <span>0点 緊急会議</span>
-          <span>50点 追試</span>
-          <span>100点 理想の夫</span>
-        </div>
-        <div class="nudge-row">
-          <button class="nudge-btn" onclick="nudgeScore(-5)">-5点</button>
-          <button class="nudge-btn" onclick="nudgeScore(-1)">-1点</button>
-          <button class="nudge-btn" onclick="nudgeScore(1)">+1点</button>
-          <button class="nudge-btn" onclick="nudgeScore(5)">+5点</button>
-        </div>
-        <button class="enter-btn" onclick="confirmScore()">
-          <span>この点数を認定証に刻む</span>
-          <i class="enter-arrow"></i>
-        </button>
-        <div id="verdictBox" class="verdict-banner"></div>
-      </div>
-
-      <!-- Official Certificate -->
-      <div class="certificate">
-        <div class="cert-top">
-          <img class="cert-logo" data-asset="logo_gold" alt="谷本家" />
-          <div style="font-family:var(--display); font-size:9.5px; letter-spacing:0.24em; color:var(--gold);">2026 OFFICIAL ARCHIVE RECORD</div>
-        </div>
-        <div class="cert-row">
-          <span class="cert-k">CATEGORY I — ベスト動画部門</span>
-          <span class="cert-v" id="cert-0">未選出（アワード DEPT I で選択）</span>
-        </div>
-        <div class="cert-row">
-          <span class="cert-k">CATEGORY II — 夫婦・家族事件部門</span>
-          <span class="cert-v" id="cert-1">未選出（アワード DEPT II で選択）</span>
-        </div>
-        <div class="cert-row">
-          <span class="cert-k">CATEGORY III — ベストX部門</span>
-          <span class="cert-v" id="cert-2">未選出（アワード DEPT III で選択）</span>
-        </div>
-        <div class="cert-row">
-          <span class="cert-k">CATEGORY IV — 挑戦・ビジネス部門</span>
-          <span class="cert-v" id="cert-3">未選出（アワード DEPT IV で選択）</span>
-        </div>
-        <div class="cert-row">
-          <span class="cert-k">FINAL EVALUATION — 2026年 夫採点</span>
-          <span class="cert-v" id="cert-score">未確定</span>
-        </div>
-        <div class="cert-foot">
-          <span>RECORDED 2026.12.11</span>
-          <span>TANIMOTO-KE FINALE</span>
-        </div>
-      </div>
-
-      <!-- Closing Talk Prompt -->
-      <div class="sealed-talk" id="closingPrompt">
-        <div class="st-head" onclick="toggleSealed('closingPrompt')">
-          <div>
-            <div class="st-kicker">EPILOGUE — 二〇二七年へのラストトーク</div>
-            <p class="st-q">今年お互いへの「一番のありがとう」と、来年の谷本家の宣言</p>
-          </div>
-          <span class="st-open-tag">ひらく</span>
-        </div>
-        <div class="st-drawer">
-          <p style="margin:0 0 10px;">
-            交際24年目の今年、普段はなかなか口にしない「一番感謝していること」をお互いに1つずつ伝えて、2027年の目標へ。
-          </p>
-          <div style="font-size:0.9em; color:var(--sand); border-left:2px solid var(--gold); padding-left:10px;">
-            ・家族と次の海外教育旅（オーストラリア・台湾など）<br>
-            ・エースタイルの現場づくりと『ZEROSY』『ミライサポートワークス』<br>
-            ・年始1月4日〜6日公開予定の大型特番『一流の虎は誰だ！？ 目利きの虎』3夜連続公開から始まる2027年の谷本家！
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+      <div id="chronicleRoot"></div>
+    </div>
+  </section>
 
   <!-- =========================================================
-       BOTTOM DOCK (CLEAN SVG LINE ICONS)
+       CHAPTER 03 : TANIMOTO-KE AWARDS 2026 (2x2 VISUAL GRID)
        ========================================================= -->
-  <nav class="dock">
-    <div class="dock-grid">
-      <button class="dock-item active" data-st="data" onclick="switchStage('data')">
-        <svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8" stroke-linecap="square"/></svg>
-        <span>数字</span>
-      </button>
-      <button class="dock-item" data-st="chronicle" onclick="switchStage('chronicle')">
-        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        <span>年表</span>
-      </button>
-      <button class="dock-item" data-st="awards" onclick="switchStage('awards')">
-        <svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM12 13v5M8 21h8M8 6H5a2 2 0 0 0 2 4h1M16 6h3a2 2 0 0 1-2 4h-1"/></svg>
-        <span>アワード</span>
-      </button>
-      <button class="dock-item" data-st="finale" onclick="switchStage('finale')">
-        <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 6 .8-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 9.2l6-.8L12 3z"/></svg>
-        <span>最終採点</span>
-      </button>
-      <button class="dock-item" onclick="toggleArchiveDrawer(true)">
-        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-        <span>全55本</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ALL 55 EPISODES DRAWER -->
-  <div id="archiveDrawer" class="drawer-mask" onclick="if(event.target===this)toggleArchiveDrawer(false)">
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <div>
-          <div style="font-family:var(--mono); font-size:9.5px; letter-spacing:0.18em; color:var(--gold);">COMPLETE INDEX</div>
-          <div class="mincho" style="font-size:1.02em; font-weight:700;">2026年 公開動画一覧（全55本）</div>
+  <section class="sec-awards" id="sec-awards" data-chapter="sec-awards">
+    <div class="container">
+      <div class="sec-head-dark">
+        <span class="sec-no">03</span>
+        <div class="sec-ttl-wrap">
+          <div class="sec-en">TANIMOTO-KE AWARDS 2026</div>
+          <h2 class="sec-ttl">谷本家アワード 全4部門</h2>
         </div>
-        <button class="util-btn" onclick="toggleArchiveDrawer(false)">閉じる</button>
       </div>
-      <div class="drawer-tools">
-        <input id="arcQuery" class="d-input" type="search" placeholder="検索（例 エリカ、スーツ、出所）" oninput="drawArchiveList()" />
-        <select id="arcSort" class="d-sel" onchange="drawArchiveList()">
+      <p style="font-size:0.85em; color:#d1d5db; margin-bottom:14px;">
+        4つの部門ごとに候補が4つ並んでいます。ふたりで話し合って「これ！」というカードを1枚ずつタップしてください。
+      </p>
+
+      <div class="aw-status-bar">
+        <span>大賞の選出状況</span>
+        <span class="aw-count-pill" id="awProgressPill">0 / 4 部門 決定</span>
+      </div>
+
+      <div id="awardsRoot"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CHAPTER 04 : ERIKA'S SCORE & 2026 REWIND POSTER CARD
+       ========================================================= -->
+  <section class="sec-finale" id="sec-finale" data-chapter="sec-finale">
+    <div class="container">
+      <div class="sec-head-dark">
+        <span class="sec-no">04</span>
+        <div class="sec-ttl-wrap">
+          <div class="sec-en">FINAL SCORE &amp; 2026 SUMMARY</div>
+          <h2 class="sec-ttl">エリカ社長の最終夫採点</h2>
+        </div>
+      </div>
+
+      <div class="score-console">
+        <div class="sc-kicker">元日の抱負「離婚だけはしたくない」から365日</div>
+        <div class="sc-title">2026年の夫・谷本社長は何点？</div>
+        <div class="sc-num-row">
+          <span class="sc-big" id="scoreVal">75</span>
+          <span class="sc-unit">/ 100点</span>
+        </div>
+        <input id="scoreRange" class="modern-range" type="range" min="0" max="100" value="75" oninput="previewScore(this.value)" />
+        <div class="sc-scale">
+          <span>0点（緊急会議）</span>
+          <span>50点（追試）</span>
+          <span>100点（理想の夫）</span>
+        </div>
+        <div class="sc-nudges">
+          <button class="sc-nudge" onclick="nudgeScore(-5)">-5</button>
+          <button class="sc-nudge" onclick="nudgeScore(-1)">-1</button>
+          <button class="sc-nudge" onclick="nudgeScore(1)">+1</button>
+          <button class="sc-nudge" onclick="nudgeScore(5)">+5</button>
+        </div>
+        <button class="sc-submit" onclick="confirmScore()">この点数をまとめカードに刻む</button>
+        <div id="verdictBox" class="sc-verdict"></div>
+      </div>
+
+      <!-- Camera-Ready Wrapped / Magazine Poster Summary Card -->
+      <div class="rewind-poster" id="rewindPoster">
+        <div class="rp-head">
+          <img class="rp-logo" data-asset="logo_ink" alt="谷本家" />
+          <span class="rp-stamp">2026 REWIND</span>
+        </div>
+        <div class="rp-score-band">
+          <div class="rp-sb-lbl">
+            エリカ社長の最終夫採点
+            <strong id="rpRankLabel">採点ボタンを押すと確定します</strong>
+          </div>
+          <div class="rp-sb-val" id="rpScoreNum">--<small>/100</small></div>
+        </div>
+        <div class="rp-list">
+          <div class="rp-item" style="flex-direction:row; align-items:center; gap:10px;">
+            <img id="rp-thumb-0" src="" alt="" style="display:none; width:76px; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--ink); flex-shrink:0;" />
+            <div style="min-width:0; flex:1;">
+              <div class="rp-k">01 ベスト動画部門</div>
+              <div class="rp-v" id="rp-0">未選出（上の部門01からタップ）</div>
+            </div>
+          </div>
+          <div class="rp-item">
+            <span class="rp-k">02 夫婦・家族事件部門</span>
+            <span class="rp-v" id="rp-1">未選出（上の部門02からタップ）</span>
+          </div>
+          <div class="rp-item">
+            <span class="rp-k">03 ベストX部門</span>
+            <span class="rp-v" id="rp-2">未選出（上の部門03からタップ）</span>
+          </div>
+          <div class="rp-item">
+            <span class="rp-k">04 挑戦・ビジネス部門</span>
+            <span class="rp-v" id="rp-3">未選出（上の部門04からタップ）</span>
+          </div>
+        </div>
+        <div class="rp-foot" style="gap:10px;">
+          <span>2026.12.11 RECORDED</span>
+          <span>55 VIDEOS / 3.7M VIEWS</span>
+        </div>
+      </div>
+
+      <!-- Closing Epilogue Talk -->
+      <div class="epilogue-box">
+        <span class="ep-tag">LAST TALK — 2027年へ</span>
+        <h3 class="ep-ttl">今年お互いへの「一番のありがとう」と、2027年の宣言</h3>
+        <p style="font-size:0.88em; color:#e5e7eb; line-height:1.68;">
+          交際24年目の今年、普段はなかなか口にしない「一番感謝していること」をお互いに1つずつ伝えて、来年の谷本家の目標へ。
+        </p>
+        <div class="ep-list">
+          ・家族と次の海外教育旅（オーストラリア・台湾など）<br>
+          ・エースタイルの現場づくりと『ZEROSY』『ミライサポートワークス』<br>
+          ・年始1月4日〜6日公開予定の大型特番『一流の虎は誰だ！？ 目利きの虎』3夜連続公開から始まる2027年の谷本家！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL 55 EPISODES BOTTOM SHEET -->
+  <div id="videoSheet" class="sheet-mask" onclick="if(event.target===this)toggleSheet(false)">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <div>
+          <div style="font-family:var(--mono); font-size:10px; color:var(--red-ink); font-weight:700;">ALL 55 EPISODES</div>
+          <div style="font-family:var(--head); font-weight:900; font-size:1.02em;">2026年 公開動画一覧（全55本）</div>
+        </div>
+        <button class="sheet-close" onclick="toggleSheet(false)">閉じる</button>
+      </div>
+      <div class="sheet-tools">
+        <input id="shQuery" class="sh-input" type="search" placeholder="検索（例 エリカ、スーツ、出所）" oninput="drawSheetList()" />
+        <select id="shSort" class="sh-sel" onchange="drawSheetList()">
           <option value="asc">1月→12月</option>
           <option value="desc">新しい順</option>
           <option value="views">再生数順</option>
         </select>
       </div>
-      <div id="arcList" class="drawer-scroll"></div>
+      <div id="shList" class="sheet-list"></div>
     </div>
   </div>
 
@@ -1910,199 +1836,221 @@
     const ASSETS = {};
     function asset(k) {
       if (ASSETS[k]) return ASSETS[k];
-      const ext = k === 'logo_gold' ? '.png' : '.jpg';
-      return 'img/' + k + ext;
+      const pngs = ['logo_gold', 'logo_white', 'logo_ink'];
+      return 'img/' + k + (pngs.includes(k) ? '.png' : '.jpg');
     }
 
-    const FILM_IDS = [
-      "uOlBNyTuS54","Po0hnEqiBRg","a5ialqLsv9A","PsnnZ-Nid8w","jsU58_N44ro","HpAiKiTqRiI",
-      "-rh92ACDvf4","wwOkeYsqMbs","wFw4_g-sqWs","AiPTkJf0v2Y","shrkRWbpiEw","mY8RRZPjXCc",
-      "jeGk41KkyKU","C3FOhhrq6ZI","ODe6k5GhKdM","-V5dy6z86f4","1vU6Hg3ZZBw","xCYyEOU4ftg",
-      "UTRU2wTppqc","YHQ8o1EftyQ","9VGFd4GL-68","IE7Fg33aJZI","EYaPrtZz71c","DNnITEnl8dw",
-      "9LC83wgfUo8","Tf8pQF5fjRA","Eg9PdilyYvc","Oit2MjW_oR0","_rAam3cH3IQ","odSBxjBTtSA",
-      "tWa2HRkh-Bs","qCqSYLHE9Uc"
-    ];
-
     const MONTHLY = [
-      { m: 1, en: "JAN", count: 4, views: 335196, vid: "a5ialqLsv9A", top: "【暴露】さすがに辞めるぞ？最近の令和の虎の裏側と本音（24.3万再生）" },
-      { m: 2, en: "FEB", count: 6, views: 1120432, vid: "jsU58_N44ro", top: "ドバシー・上野・森脇vs谷本社長！炎上三銃士に説教（49.6万再生・年間1位）" },
-      { m: 3, en: "MAR", count: 5, views: 639435, vid: "-rh92ACDvf4", top: "揉めてる虎2人を呼び出して真相を全て聞く（45.7万再生・1,831コメント）" },
-      { m: 4, en: "APR", count: 4, views: 215311, vid: "wwOkeYsqMbs", top: "エリカ社長の説教で桑田社長が2年半沈黙した離婚の真相を語る（5.8万再生）" },
-      { m: 5, en: "MAY", count: 5, views: 160954, vid: "wFw4_g-sqWs", top: "井口＆島やんとの新番組『ながら見チャンネル』発足記念（7.3万再生）" },
-      { m: 6, en: "JUN", count: 7, views: 156257, vid: "mY8RRZPjXCc", top: "新会社2社設立＆敵地『REAL VALUE』完全REAL獲得の裏側" },
-      { m: 7, en: "JUL", count: 4, views: 130314, vid: "jeGk41KkyKU", top: "【離婚危機】交際24年の妻から最後通告を受けました（8.9万再生）" },
-      { m: 8, en: "AUG", count: 6, views: 320308, vid: "-V5dy6z86f4", top: "森脇サシ飲み（20.9万再生）＆憧れのドントテルミー荒井さんと50分対談" },
-      { m: 9, en: "SEP", count: 4, views: 115093, vid: "_rAam3cH3IQ", top: "騒動続きの虎界隈に物申す（7.7万再生）＆レスリー夫妻トーク" },
-      { m: 10, en: "OCT", count: 4, views: 166921, vid: "YHQ8o1EftyQ", top: "井口社長・南主宰との対談＆完成した白のオーダースーツお披露目" },
-      { m: 11, en: "NOV", count: 5, views: 326585, vid: "EYaPrtZz71c", top: "約2年半ぶりの最終章「出所しました」前後編（計18.2万再生）" },
-      { m: 12, en: "DEC", count: 1, views: 9886, vid: "DNnITEnl8dw", top: "引退と2,000万を懸けて初の志願者挑戦！収録の裏側を全て語る（12/10公開）" }
+      { m: 1, count: 4, views: 335196, vid: "a5ialqLsv9A", top: "【暴露】さすがに辞めるぞ？最近の令和の虎の裏側と本音（24.3万再生）" },
+      { m: 2, count: 6, views: 1120432, vid: "jsU58_N44ro", top: "ドバシー・上野・森脇vs谷本社長！炎上三銃士に説教（49.6万再生・年間1位）" },
+      { m: 3, count: 5, views: 639435, vid: "-rh92ACDvf4", top: "揉めてる虎2人を呼び出して真相を全て聞く（45.7万再生・1,831コメント）" },
+      { m: 4, count: 4, views: 215311, vid: "wwOkeYsqMbs", top: "エリカ社長の説教で桑田社長が2年半沈黙した離婚の真相を語る（5.8万再生）" },
+      { m: 5, count: 5, views: 160954, vid: "wFw4_g-sqWs", top: "井口＆島やんとの新番組『ながら見チャンネル』発足記念（7.3万再生）" },
+      { m: 6, count: 7, views: 156257, vid: "mY8RRZPjXCc", top: "新会社2社設立＆敵地『REAL VALUE』完全REAL獲得の裏側" },
+      { m: 7, count: 4, views: 130314, vid: "jeGk41KkyKU", top: "【離婚危機】交際24年の妻から最後通告を受けました（8.9万再生）" },
+      { m: 8, count: 6, views: 320308, vid: "-V5dy6z86f4", top: "森脇サシ飲み（20.9万再生）＆憧れのドントテルミー荒井さんと50分対談" },
+      { m: 9, count: 4, views: 115093, vid: "_rAam3cH3IQ", top: "騒動続きの虎界隈に物申す（7.7万再生）＆家族6人マレーシア旅" },
+      { m: 10, count: 4, views: 166921, vid: "YHQ8o1EftyQ", top: "井口社長・南主宰との対談＆完成した白のオーダースーツお披露目" },
+      { m: 11, count: 5, views: 326585, vid: "EYaPrtZz71c", top: "約2年半ぶりの最終章「出所しました」前後編（計18.2万再生）" },
+      { m: 12, count: 1, views: 9886, vid: "DNnITEnl8dw", top: "引退と2,000万を懸けて初の志願者挑戦！収録の裏側を全て語る（12/10公開）" }
     ];
 
-    const CHRONICLE = [
+    const QUARTERS = [
       {
-        num: "01", en: "JANUARY 2026", stat: "4本公開 ／ 33.5万再生", ja: "一月　丹波の絶景カフェと、低すぎる新年の抱負",
-        items: [
-          { kind: "yt", cat: "couple", tag: "COUPLE", date: "2026.01.01", vid: "uOlBNyTuS54", metric: "1.7万再生", title: "【2026】新年の挨拶動画を撮ったら夫婦でガチ喧嘩になりました。", desc: "丹波・多可町のカフェへドライブ。モンブランを絞りながら次女出産予定日の昔話や家事トークで白熱。" },
-          { kind: "yt", cat: "biz", tag: "BUSINESS", date: "2026.01.12", vid: "Po0hnEqiBRg", metric: "高評価率 年間1位", title: "70億調達した「谷本式」事業計画書の書き方を特別公開！", desc: "今年公開した全55本の中で視聴者の高評価率No.1（3.69%・1,315高評価）を記録。" },
-          { kind: "yt", cat: "yt", tag: "REIWA NO TORA", date: "2026.01.19", vid: "a5ialqLsv9A", metric: "24.3万再生（年間3位）", title: "【暴露】さすがに辞めるぞ？最近の令和の虎の裏側と本音を全て語ります。", desc: "コメント544件。年明け早々に24万再生を超える反響。" }
-        ],
-        prompt: {
-          id: "tp-01",
-          q: "元日の動画のラストで谷本社長が掲げた「今年の抱負」、覚えていますか？",
-          a: "丹波のカフェで谷本社長が宣言した2026年の抱負は<strong>「来年また2人揃って新年の挨拶ができるように、離婚だけはしたくない」</strong>でした（エリカ社長「だいぶ低いよね？」／谷本社長「いや高すぎやろ！」）。この一言が半年後の伏線に。"
-        }
-      },
-      {
-        num: "02", en: "FEBRUARY 2026", stat: "6本公開 ／ 112.0万再生", ja: "二月　月間112万再生、Tier表と三銃士回が大爆発",
-        items: [
-          { kind: "yt", cat: "yt", tag: "YOUTUBE & X", date: "2026.02.02", vid: "PsnnZ-Nid8w", metric: "21.5万再生（年間4位）", title: "勝手に虎を“経営者として”格付けしたら論争を呼ぶTier表が爆誕", desc: "コメント641件。X上でも虎や視聴者を巻き込む大きな議論に発展。" },
-          { kind: "yt", cat: "yt", tag: "NO.1 HIT", date: "2026.02.16", vid: "jsU58_N44ro", metric: "49.6万再生（年間1位）", title: "ドバシー・上野・森脇vs谷本社長！炎上三銃士を呼び出して説教", desc: "2026年の谷本家チャンネル最高再生数を記録（コメント880件）。" },
-          { kind: "yt", cat: "yt", tag: "TALK", date: "2026.02.23", vid: "HpAiKiTqRiI", metric: "17.6万再生（年間6位）", title: "引退した井口社長を呼び出して「引退後の本音」をサシ飲みで聞く", desc: "5月の『ながら見チャンネル』結成へとつながるサシ飲み対談。翌週の島やん回も14.9万再生。" }
+        qid: "q1", code: "Q1 / JAN — MAR", label: "1〜3月｜波乱の幕開けと月間112万再生の大爆発",
+        months: [
+          {
+            m: 1, num: "01", en: "JANUARY", stat: "4本公開・33.5万再生",
+            ttl: "丹波のカフェと、低すぎる新年の抱負",
+            quote: { text: "「今年は離婚だけはしたくない」", sub: "元日動画のラストで谷本社長が掲げた2026年の抱負（妻「だいぶ低いよね？」）" },
+            lead: { cat: "couple", tag: "#夫婦ドライブ", date: "2026.01.01", vid: "uOlBNyTuS54", metric: "1.7万再生", title: "【2026】新年の挨拶動画を撮ったら夫婦でガチ喧嘩になりました。", desc: "丹波・多可町のカフェへドライブ。モンブランを絞りながら次女出産予定日の昔話や家事トークで白熱。" },
+            subs: [
+              { date: "01.12", vid: "Po0hnEqiBRg", badge: "高評価率 年間1位", title: "70億調達した「谷本式」事業計画書の書き方を特別公開！（高評価率3.69%）" },
+              { date: "01.19", vid: "a5ialqLsv9A", badge: "24.3万再生・年間3位", title: "【暴露】さすがに辞めるぞ？最近の令和の虎の裏側と本音を全て語ります。" }
+            ],
+            talk: {
+              q: "元日に「離婚だけはしたくない」と宣言して始まった2026年。年明け当時の空気、覚えていますか？",
+              note: "この何気ない一言が、半年後の7月に本当の山場を迎える伏線になりました。"
+            }
+          },
+          {
+            m: 2, num: "02", en: "FEBRUARY", stat: "6本公開・112.0万再生",
+            ttl: "年間再生1位！Tier表と三銃士回が大爆発",
+            lead: { cat: "yt", tag: "#年間再生数1位", date: "2026.02.16", vid: "jsU58_N44ro", metric: "49.6万再生・年間1位", title: "ドバシー・上野・森脇vs谷本社長！炎上三銃士を呼び出して説教", desc: "2026年の谷本家チャンネル最高再生数を記録（コメント880件）。2月は単月112万再生に到達。" },
+            subs: [
+              { date: "02.02", vid: "PsnnZ-Nid8w", badge: "21.5万再生・年間4位", title: "勝手に虎を“経営者として”格付けしたら論争を呼ぶTier表が爆誕" },
+              { date: "02.23", vid: "HpAiKiTqRiI", badge: "17.6万再生・年間6位", title: "引退した井口社長とサシ飲み対談（5月『ながら見ch』結成のきっかけに）" }
+            ]
+          },
+          {
+            m: 3, num: "03", en: "MARCH", stat: "5本公開・63.9万再生",
+            ttl: "62分の緊急対談に年間最多1,831コメント",
+            lead: { cat: "yt", tag: "#コメント年間1位", date: "2026.03.13", vid: "-rh92ACDvf4", metric: "45.7万再生 / 1,831件", title: "【緊急】揉めてる虎2人を呼び出して噂の真相を全て吐き出してもらいました", desc: "62分の長尺対談。1本についたコメント1,831件は今年の全55本で圧倒的No.1。" },
+            subs: [
+              { date: "03.30", vid: "Eg9PdilyYvc", badge: "6月への伏線", title: "【BreakingDown19】因縁の溝口勇児に突撃（6月のREAL VALUE登壇へ）" }
+            ]
+          }
         ]
       },
       {
-        num: "03", en: "MARCH 2026", stat: "5本公開 ／ 63.9万再生", ja: "三月　62分の緊急対談に年間最多1,831コメント",
-        items: [
-          { kind: "yt", cat: "yt", tag: "MOST COMMENTED", date: "2026.03.13", vid: "-rh92ACDvf4", metric: "45.7万再生 / 1,831件", title: "【緊急】揉めてる虎2人を呼び出して噂の真相を全て吐き出してもらいました", desc: "62分の長尺対談。コメント1,831件は今年の全動画で圧倒的1位。" },
-          { kind: "yt", cat: "yt", tag: "LOCATION", date: "2026.03.30", vid: "Eg9PdilyYvc", metric: "2.6万再生", title: "【BreakingDown19】因縁の溝口勇児に突撃", desc: "6月の敵地『REAL VALUE』登壇へとつながる伏線に。" }
+        qid: "q2", code: "Q2 / APR — JUN", label: "4〜6月｜新番組『ながら見ch』と新会社2社・敵地登壇",
+        months: [
+          {
+            m: 4, num: "04", en: "APRIL", stat: "4本公開・21.5万再生",
+            ttl: "エリカ社長×桑田社長、2年半越しの本音対談",
+            lead: { cat: "couple", tag: "#夫婦共演", date: "2026.04.11", vid: "wwOkeYsqMbs", metric: "5.8万再生", title: "エリカ社長の説教で桑田社長が2年半沈黙した“離婚の真相”をついに語る", desc: "夫婦＋桑田社長で共演。エリカ社長の鋭くも温かい聞き出し方に視聴者から絶賛の声。" },
+            subs: []
+          },
+          {
+            m: 5, num: "05", en: "MAY", stat: "5本公開・新番組始動",
+            ttl: "『ながら見チャンネル』発足と令和の虎EXPO",
+            lead: { cat: "yt", tag: "#新チャンネル始動", date: "2026.05.04 / 05.23", vid: "wFw4_g-sqWs", metric: "登録者2.76万人へ成長", title: "『井口・谷本・島やんのながら見チャンネル』発足・本始動", desc: "5月23日に初回配信。切り抜き最高207万再生・本編32本の人気番組へ急成長。" },
+            subs: [
+              { date: "05.11", vid: "AiPTkJf0v2Y", badge: "同日2本公開", title: "『令和の虎総選挙2026』＆『令和の虎EXPO』波乱の舞台裏に密着" }
+            ]
+          },
+          {
+            m: 6, num: "06", en: "JUNE", stat: "7本公開・新会社設立",
+            ttl: "15年前の夢の紙を胸に、新会社と敵地REAL獲得",
+            lead: { cat: "biz", tag: "#新事業と社会還元", date: "2026.06.15", vid: "shrkRWbpiEw", metric: "高評価率 年間3位", title: "これからの人生を懸けた「最後の挑戦」。新会社2社設立と番組出演の裏側", desc: "求人事業『リアリー』と、役員報酬ゼロで利益を子ども食堂や福祉支援に全額還元する『ミライサポートワークス』を設立。サロン『AKIND LINKS』も本格展開。" },
+            subs: [
+              { date: "06.24", vid: "mY8RRZPjXCc", badge: "完全REAL獲得", title: "敵地『REAL VALUE』に志願者として登壇！15年前の夢の紙を胸にREAL獲得" }
+            ],
+            xposts: [
+              { user: "tanimoto", date: "2026.06", metric: "REAL VALUE公開直後", text: "巻き込まれた。\n今回の発端になったのは、俺が出演したREAL VALUE回を、公開から24時間も経たないタイミングで三銃士chが生配信で取り上げたこと。\n俺は運営から「ネタバレにならないよう注意してください」と言われていたので投稿内容にもかなり気を遣っていた。それにもかかわらず…" }
+            ],
+            talk: {
+              q: "新番組・新会社2社・敵地登壇とノンストップだった上半期、隣で見ていたエリカ社長にはどう映っていましたか？",
+              note: "大阪の福祉施設の不正問題で約300人の再就職・施設紹介に無償で奔走した実体験から『ミライサポートワークス』が生まれました。"
+            }
+          }
         ]
       },
       {
-        num: "04", en: "APRIL 2026", stat: "4本公開 ／ 21.5万再生", ja: "四月　エリカ社長×桑田社長、2年半越しの本音対談",
-        items: [
-          { kind: "yt", cat: "couple", tag: "COUPLE & GUEST", date: "2026.04.11", vid: "wwOkeYsqMbs", metric: "5.8万再生", title: "エリカ社長の説教で桑田社長が2年半沈黙した“離婚の真相”をついに語る", desc: "夫婦＋桑田社長で共演。エリカ社長の鋭くも温かい聞き出し方に視聴者から絶賛の声。" }
+        qid: "q3", code: "Q3 / JUL — SEP", label: "7〜9月｜交際24年目の最後通告から家族6人マレーシア旅へ",
+        months: [
+          {
+            m: 7, num: "07", en: "JULY", stat: "4本公開・夫婦の転機",
+            ttl: "交際24年目の「最後通告」と家族パスポート初申請",
+            quote: { text: "「林さんを基準にするな」「承認欲求はお酒と同じ」", sub: "コメント欄がエリカ社長支持一色に染まった7月の名言（コメント率 年間1位）" },
+            lead: { cat: "couple", tag: "#最大の転機", date: "2026.07.20", vid: "jeGk41KkyKU", metric: "8.9万再生・年間10位", title: "【離婚危機】交際24年の妻から最後通告を受けました。", desc: "7月24日で交際丸23年→24年目へ。お子さんの受験や「旅行中もスマホばかり」への本音を受け、東京出張の頻度を調整。収録前日に家族のパスポートを初申請！" },
+            subs: [
+              { date: "07.27", vid: "C3FOhhrq6ZI", badge: "高評価率2位・コメント率1位", title: "「林さんを基準にするな」妻・エリカ社長の本音が令和の虎界隈へ" }
+            ],
+            xposts: [
+              { user: "tanimoto", date: "2026.07.26", metric: "20万回表示", text: "めっちゃムカつきます!!\nで、島やんがしたんですか？\nでも子どもに今聞きました。\n親が喧嘩してるのは見たくない…との事です\nファンも然りではないでしょうか？\n王者の風格、頼みます", qtUser: "王道家 @oudouyakashiwa", qtText: "人の家の子供のしつけ 文句言われたらむかつきませんか？" }
+            ],
+            talk: {
+              q: "7月の「最後通告」動画に寄せられた視聴者からの圧倒的なエリカ社長支持コメント、当時読んでどう感じましたか？",
+              note: "「わがままに見える覚悟で初めて殻を破って本音を言ったら、賛同で溢れ返って驚いた」と語っていた夏の転機。"
+            }
+          },
+          {
+            m: 8, num: "08", en: "AUGUST", stat: "6本公開・32.0万再生",
+            ttl: "憧れのドントテルミー荒井さん対面とスーツ企画始動",
+            lead: { cat: "couple", tag: "#念願の対面", date: "2026.08.10", vid: "-V5dy6z86f4", metric: "50分スペシャル対談", title: "【登録者100万人超】ドントテルミー荒井さんと戦争・教育・留学トーク", desc: "エリカ社長がメンバーシップに入りギフトも送っていた唯一の憧れの方と念願の夫婦共演。" },
+            subs: [
+              { date: "08.03", vid: "ODe6k5GhKdM", badge: "20.9万再生・年間5位", title: "何もかも失った森脇とサシ飲み。再起する覚悟を聞きました。" },
+              { date: "08.17", vid: "1vU6Hg3ZZBw", badge: "スーツ企画 前編", title: "オーダースーツ否定派の妻を志願者・金子さんが接客した結果…" }
+            ]
+          },
+          {
+            m: 9, num: "09", en: "SEPTEMBER", stat: "4本公開・家族6人初海外",
+            ttl: "完成パスポートで家族6人・初のマレーシア教育旅",
+            lead: { cat: "couple", tag: "#夫婦コラボ", date: "2026.09.14", vid: "xCYyEOU4ftg", metric: "夫婦4人トーク", title: "「嫁から一生聞かないであろう言葉たち」レスリーさんご夫妻と夫婦トーク", desc: "ご主人も登場し、子育てや夫婦のリアルな掛け合いで意気投合。そして完成したパスポートで家族6人のマレーシア教育視察旅行が実現！" },
+            subs: [
+              { date: "09.07", vid: "_rAam3cH3IQ", badge: "7.7万再生", title: "騒動続きの虎界隈に物申す！＆Xでグループchの危機管理を発信" }
+            ],
+            talk: {
+              q: "初日の飛行機欠航から始まった家族6人マレーシア旅と、お子さん4人の今年の成長で一番笑った出来事は？",
+              note: "欠航で星野リゾート泊、入国デジタル申請（MDAC）6人分をエリカ社長がチップ交渉で20分突破、「フィンガー（指紋）」を「アンガー（怒ってる？）」と聞き違えた事件、33階のヘイズ体験まで大冒険に。"
+            }
+          }
         ]
       },
       {
-        num: "05", en: "MAY 2026", stat: "5本公開 ／ 16.1万再生", ja: "五月　新番組『ながら見ch』始動と令和の虎EXPO",
-        items: [
-          { kind: "yt", cat: "yt", tag: "NEW CHANNEL", date: "2026.05.04 / 05.23", vid: "wFw4_g-sqWs", metric: "登録者2.76万人へ成長", title: "『井口・谷本・島やんのながら見チャンネル』発足・本始動", desc: "5月23日に初回配信。切り抜き最高207万再生・本編32本の人気番組へ急成長。" },
-          { kind: "yt", cat: "yt", tag: "EVENT", date: "2026.05.11", vid: "AiPTkJf0v2Y", metric: "同日2本公開", title: "『令和の虎総選挙2026』＆『令和の虎EXPO』波乱の舞台裏に密着", desc: "大型イベントの裏側と総選挙への想いを同日2本公開。" }
+        qid: "q4", code: "Q4 / OCT — DEC", label: "10〜12月｜白スーツ完成・介護の日シンクロ・昨日の2,000万ALL",
+        months: [
+          {
+            m: 10, num: "10", en: "OCTOBER", stat: "4本公開・16.7万再生",
+            ttl: "井口社長・南主宰との対談と、お気に入り白スーツ完成",
+            lead: { cat: "couple", tag: "#お気に入り白スーツ", date: "2026.10.26", vid: "YHQ8o1EftyQ", metric: "次回収録も連続着用", title: "オーダースーツ否定派の妻と丸投げした谷本社長が完成スーツを着た結果", desc: "完成した白スーツを谷本社長が大気に入りし、翌月の収録にもそのまま着て登場。" },
+            subs: [
+              { date: "10.05 / 10.19", vid: "UTRU2wTppqc", badge: "2本計 15.6万再生", title: "井口社長との久々サシトーク＆南主宰・初期アバへの直球提言" }
+            ]
+          },
+          {
+            m: 11, num: "11", en: "NOVEMBER", stat: "5本公開・32.7万再生",
+            ttl: "介護の日の夫婦シンクロと、2年半越しの「出所」最終章",
+            lead: { cat: "couple", tag: "#ながら見ゲスト回", date: "2026.11.07", vid: "IE7Fg33aJZI", metric: "7.3万再生（ながら見ch）", title: "『ながら見チャンネル』にエリカ社長がゲスト登場！", desc: "門限破り一晩240万円（ロレックス）秘話や、約500人と面談してエースタイルの離職率を下げた経営手腕に井口社長も感嘆。" },
+            subs: [
+              { date: "11.02", vid: "9VGFd4GL-68", badge: "行動中間報告", title: "次男が「パパと寝る」嬉しい変化の一方、塾送迎カレンダーとソファ問題が議題に" },
+              { date: "11.23 / 11.30", vid: "EYaPrtZz71c", badge: "前後編 計18.2万再生", title: "約2年半ぶり「出所しました」と連絡…預かっていた時計を返却した最終章" }
+            ],
+            xposts: [
+              { user: "tanimoto", date: "2026.11.11（介護の日）", metric: "同日に『ZEROSY』登記", text: "11月11日は「介護の日」\nそんな日に、利用者さんたちとまさかの「大人の遠足」！？\n\nやるやん！！！\nエリカ社長率いるエースタイル\n\n俺も負けられない。頑張らねば。", qtUser: "エリカ社長【（株）エースタイル代表取締役】 @erinahisho", qtText: "今日は利用者様大人の遠足\n12:00前後に現地からインスタライブします", qtImg: "nifrel" }
+            ],
+            talk: {
+              q: "同じ11月11日「介護の日」にニフレル遠足を実現した妻と新会社を登記した夫。そして中間報告で話題になった「自宅ソファと一体化」の実際の証拠写真がこちら！",
+              note: "11月6日には大阪ベイタワーで年始大型特番『一流の虎は誰だ！？ 目利きの虎』も収録しました。",
+              proofImg: "sofa_proof",
+              proofCap: "エリカ社長撮影 — 自宅ソファと完全一体化しながらスマホを見る谷本社長"
+            }
+          },
+          {
+            m: 12, num: "12", en: "DECEMBER", stat: "昨日公開・2,000万ALL達成",
+            ttl: "ホルモン屋1分ツッコミと、虎歴4年半で初の志願者ALL",
+            quote: { text: "17:08「携帯ばっかり触ってる」→ 17:09「仕事や！」", sub: "12月4日 ホルモン屋での夫婦軽飲みX実況と1分後の引用ツッコミ" },
+            xposts: [
+              { user: "erika", date: "2026.12.04 17:09", metric: "1分後の引用ツッコミ", text: "仕事や！", qtUser: "谷本吉紹｜エースタイルGroup @kaigo_akaruku（17:08）", qtText: "ホルモンの店で軽飲みナウ。\n飲み相手が携帯ばっかり触ってる。\nなんやねん…" },
+              { user: "erika", date: "2026.12.05", metric: "1.6万回表示", text: "若い頃『なんでおっさん酒呑んだらクダまくんやろ』ってバカにしてたけど 昨日は私がクダまいてました（家帰ってきて旦那に） だんだんおっさんに進化してます\n商人リンクス忘年会 楽しすぎて 飲み過ぎました\n\n（翌6日にはお子さんの謎ジャンケン「さいしょはぐっちょまっちょはなくそぴーまん とんこつらーめん ぷーさん」投稿も話題に）" }
+            ],
+            lead: { cat: "biz", tag: "#2000万EXCEED_ALL", date: "2026.12.10（昨日公開）", vid: "DNnITEnl8dw", metric: "X告知 37.5万表示", title: "【セルフ後追い】引退と2000万を懸けて初の志願者挑戦！収録の裏側を全て話します", desc: "AI事業『ZEROSY』で林主宰・ドラゴン細井氏を指名し、計5,000万円が積まれEXCEEDで2,000万円ALL達成（林800万・安藤800万・東400万）。見学席で「最悪6人目の虎で全額出すつもりだった」と見守っていた詠子社長の言葉に番組愛を再確認。" },
+            subs: [],
+            talk: {
+              q: "昨日公開されたばかりの『令和の虎』初志願2,000万円ALL達成を終えて、今の率直な手応えは？",
+              note: "虎歴4年半で初めて審査される側に座り「やっぱり令和の虎がめっちゃ好きやった」と語った昨日の最新回。"
+            }
+          }
         ]
-      },
-      {
-        num: "06", en: "JUNE 2026", stat: "7本公開 ／ 15.6万再生", ja: "六月　15年前の夢の紙を胸に、新会社と敵地登壇",
-        items: [
-          { kind: "yt", cat: "biz", tag: "NEW VENTURES", date: "2026.06.15", vid: "shrkRWbpiEw", metric: "高評価率 年間3位", title: "これからの人生を懸けた「最後の挑戦」。新会社2社設立と番組出演の裏側", desc: "求人事業『リアリー』と、役員報酬ゼロで全利益を子ども食堂や福祉支援に還元する『ミライサポートワークス』を設立。サロン『AKIND LINKS』も本格展開。" },
-          { kind: "yt", cat: "biz", tag: "CHALLENGE", date: "2026.06.24", vid: "mY8RRZPjXCc", metric: "完全REAL獲得", title: "敵地『REAL VALUE』に志願者として登壇！怒号と涙の舞台裏", desc: "15年前に夢を書いた紙を胸ポケットに入れて登壇し、見事REALを獲得。" },
-          { kind: "x", user: "tanimoto", date: "2026.06 (X POST)", metric: "REAL VALUE公開直後", text: "巻き込まれた。\n今回の発端になったのは、俺が出演したREAL VALUE回を、公開から24時間も経たないタイミングで三銃士chが生配信で取り上げたこと。\n俺は運営から「ネタバレにならないよう注意してください」と言われていたので投稿内容にもかなり気を遣っていた。それにもかかわらず…" }
-        ],
-        prompt: {
-          id: "tp-06",
-          q: "新チャンネル始動・新会社設立・敵地登壇と走り続けた上半期、横で見ていてどう映っていましたか？",
-          a: "大阪の福祉施設の不正問題で約300人の再就職・施設紹介に無償で奔走した経験から生まれた『ミライサポートワークス』。当時の谷本社長の覚悟と、それを隣で見ていたエリカ社長の印象を振り返り。"
-        }
-      },
-      {
-        num: "07", en: "JULY 2026", stat: "4本公開 ／ 13.0万再生", ja: "七月　交際24年目の「最後通告」とパスポート初申請",
-        items: [
-          { kind: "yt", cat: "couple", tag: "TURNING POINT", date: "2026.07.20", vid: "jeGk41KkyKU", metric: "8.9万再生（年間10位）", title: "【離婚危機】交際24年の妻から最後通告を受けました。", desc: "7月24日で交際丸23年→24年目へ。お子さんの受験や「旅行中もスマホばかり」へのエリカ社長の本音を受け、東京出張の頻度を調整。前日に家族のパスポートを初申請！" },
-          { kind: "x", user: "tanimoto", date: "2026.07.26", metric: "20万回表示", text: "めっちゃムカつきます!!\nで、島やんがしたんですか？\nでも子どもに今聞きました。\n親が喧嘩してるのは見たくない…との事です\nファンも然りではないでしょうか？\n王者の風格、頼みます", qtUser: "王道家 @oudouyakashiwa", qtText: "人の家の子供のしつけ 文句言われたらむかつきませんか？" },
-          { kind: "yt", cat: "couple", tag: "NO.1 COMMENT RATE", date: "2026.07.27", vid: "C3FOhhrq6ZI", metric: "コメント率 年間1位", title: "「林さんを基準にするな」妻・エリカ社長の本音が令和の虎界隈へ", desc: "コメント欄がエリカ社長支持一色に。「承認欲求はお酒と同じ、コントロールしてエネルギーに変えるなら賛成」の名言が誕生。" }
-        ],
-        prompt: {
-          id: "tp-07",
-          q: "7月の「最後通告」動画に寄せられた視聴者からのエリカ社長支持コメント、当時読んでどう感じましたか？",
-          a: "「わがままに見える覚悟で初めて殻を破って本音を言ったら、賛同のコメントで溢れ返って驚いた」と翌週語っていたエリカ社長と、東京行きの回数を調整すると公言した谷本社長の夏の転機。"
-        }
-      },
-      {
-        num: "08", en: "AUGUST 2026", stat: "6本公開 ／ 32.0万再生", ja: "八月　憧れのドントテルミー荒井さん対面と森脇回20万再生",
-        items: [
-          { kind: "yt", cat: "yt", tag: "200K HIT", date: "2026.08.03", vid: "ODe6k5GhKdM", metric: "20.9万再生（年間5位）", title: "何もかも失った森脇とサシ飲み。再起する覚悟を聞きました。", desc: "厳しい状況にある仲間と正面から向き合った対談が20万再生突破。" },
-          { kind: "yt", cat: "couple", tag: "SPECIAL COLLAB", date: "2026.08.10", vid: "-V5dy6z86f4", metric: "5.2万再生（50分大作）", title: "【登録者100万人超】ドントテルミー荒井さんと戦争・教育・留学トーク", desc: "エリカ社長がメンバーシップに入りギフトも送っていた唯一の憧れの方と念願の夫婦共演。" },
-          { kind: "yt", cat: "couple", tag: "TAILOR SUIT", date: "2026.08.17", vid: "1vU6Hg3ZZBw", metric: "スーツ企画 前編", title: "オーダースーツ否定派の妻を志願者・金子さんが接客した結果…", desc: "10月の完成スーツお披露目へと続く検証企画。" }
-        ]
-      },
-      {
-        num: "09", en: "SEPTEMBER 2026", stat: "4本公開 ／ 家族海外旅", ja: "九月　家族6人・初のマレーシア教育視察と大冒険",
-        items: [
-          { kind: "yt", cat: "couple", tag: "COUPLE TALK", date: "2026.09.14", vid: "xCYyEOU4ftg", metric: "夫婦4人コラボ", title: "「嫁から一生聞かないであろう言葉たち」レスリーさんご夫妻と夫婦トーク", desc: "ご主人も登場し、子育てや夫婦のリアルな掛け合い裏話で意気投合。" },
-          { kind: "yt", cat: "yt", tag: "KAIWAI NEWS", date: "2026.09.07", vid: "_rAam3cH3IQ", metric: "7.7万再生", title: "騒動続きの虎界隈に物申す！＆Xでグループchの危機管理を発信", desc: "完成したパスポートで家族6人でのマレーシア教育・移住視察旅行も実現（初日欠航→星野リゾート泊、入国QR申請6人分をエリカ社長がチップ交渉で20分突破、33階のヘイズ体験）。" }
-        ],
-        prompt: {
-          id: "tp-09",
-          q: "飛行機欠航から始まった家族6人マレーシア旅と、お子さん4人の今年の成長で一番笑った出来事は？",
-          a: "入国審査のデジタル申請（MDAC）6人分をエリカ社長がチップ交渉で20分で突破した機転や、「フィンガー（指紋）」を「アンガー（怒ってる？）」と聞き違えた事件など、家族旅ならではの思い出。"
-        }
-      },
-      {
-        num: "10", en: "OCTOBER 2026", stat: "4本公開 ／ 16.7万再生", ja: "十月　井口社長・南主宰との対談と、白スーツ完成",
-        items: [
-          { kind: "yt", cat: "yt", tag: "DIALOGUE", date: "2026.10.05 / 10.19", vid: "UTRU2wTppqc", metric: "2本計 15.6万再生", title: "井口社長との久々サシトーク＆南主宰・初期アバへの直球提言", desc: "起業論から関西版を良くするための率直な議論まで連続ヒット。" },
-          { kind: "yt", cat: "couple", tag: "WHITE SUIT", date: "2026.10.26", vid: "YHQ8o1EftyQ", metric: "お気に入り衣装に", title: "オーダースーツ否定派の妻と丸投げした谷本社長が完成スーツを着た結果", desc: "完成した白スーツを谷本社長が大気に入りし、次回収録にもそのまま着用して登場。" }
-        ]
-      },
-      {
-        num: "11", en: "NOVEMBER 2026", stat: "5本公開 ／ 32.7万再生", ja: "十一月　介護の日の夫婦シンクロと、2年半越しの最終章",
-        items: [
-          { kind: "yt", cat: "couple", tag: "INTERIM REPORT", date: "2026.11.02", vid: "9VGFd4GL-68", metric: "麺スタイルUber開始", title: "「自由な時間与えてますやん」夫の一言に妻・エリカ社長の不満が再び爆発", desc: "7月からの行動中間報告。次男が「パパと寝る」ようになった嬉しい変化の一方、カレンダーの塾送迎と飲み会問題が議題に。11/6には年始特番『目利きの虎』も大阪ベイで収録。" },
-          { kind: "yt", cat: "couple", tag: "NAGARAMI GUEST", date: "2026.11.07", vid: "IE7Fg33aJZI", metric: "7.3万再生（ながら見）", title: "『ながら見チャンネル』にエリカ社長がゲスト登場！", desc: "門限破り一晩240万円（ロレックス）秘話や、約500人と面談しエースタイルの離職率を下げた経営手腕に井口社長も感嘆。" },
-          { kind: "x", user: "tanimoto", date: "2026.11.11（介護の日）", metric: "同日に『ZEROSY』登記", text: "11月11日は「介護の日」\nそんな日に、利用者さんたちとまさかの「大人の遠足」！？\n\nやるやん！！！\nエリカ社長率いるエースタイル\n\n俺も負けられない。頑張らねば。", qtUser: "エリカ社長【（株）エースタイル代表取締役】 @erinahisho", qtText: "今日は利用者様大人の遠足\n12:00前後に現地からインスタライブします", qtImg: "nifrel" },
-          { kind: "yt", cat: "yt", tag: "2.5 YEARS LATER", date: "2026.11.23 / 11.30", vid: "EYaPrtZz71c", metric: "前後編 計18.2万再生", title: "約2年半ぶり「出所しました」と連絡…例の件の最終章（前編・後編）", desc: "入社当日に音信不通となり刑務所から手紙をくれた男性と出所3日後に対面し、預かっていた時計を返却。" }
-        ],
-        prompt: {
-          id: "tp-11",
-          q: "11月11日「介護の日」のW挑戦と、話題の「自宅ソファと一体化」証拠写真がこちら！",
-          a: "同じ11月11日に利用者さんと万博・ニフレル遠足を実現したエリカ社長と、『ゼロジープラス株式会社（ZEROSY）』を登記した谷本社長。そして中間報告でエリカ社長が「証拠写真を撮っておく」と言っていた実際の1枚がこちらです。",
-          proofImg: "sofa_proof",
-          proofCap: "証拠写真 — 自宅ソファと完全一体化しながらスマホを見る谷本社長"
-        }
-      },
-      {
-        num: "12", en: "DECEMBER 2026", stat: "昨日公開 ／ 2,000万ALL", ja: "十二月　ホルモン屋1分ツッコミと、4年半越しの初志願ALL",
-        items: [
-          { kind: "x", user: "erika", date: "2026.12.04 17:09", metric: "1分後の引用ツッコミ", text: "仕事や！", qtUser: "谷本吉紹｜エースタイルGroup @kaigo_akaruku（17:08）", qtText: "ホルモンの店で軽飲みナウ。\n飲み相手が携帯ばっかり触ってる。\nなんやねん…" },
-          { kind: "x", user: "erika", date: "2026.12.05", metric: "1.6万回表示", text: "若い頃『なんでおっさん酒呑んだらクダまくんやろ』ってバカにしてたけど 昨日は私がクダまいてました（家帰ってきて旦那に） だんだんおっさんに進化してます\n商人リンクス忘年会 楽しすぎて 飲み過ぎました\n\n（翌6日にはお子さんの謎ジャンケン「さいしょはぐっちょまっちょはなくそぴーまん とんこつらーめん ぷーさん」投稿も話題に）" },
-          { kind: "yt", cat: "biz", tag: "20M EXCEED ALL", date: "2026.12.10（昨日公開）", vid: "DNnITEnl8dw", metric: "X投稿 37.5万表示", title: "【セルフ後追い】引退と2000万を懸けて初の志願者挑戦！収録の裏側を全て話します", desc: "AIサービス『ZEROSY』で林主宰・ドラゴン細井氏を指名し、計5,000万円が積まれEXCEEDでALL達成（林800万・安藤800万・東400万）。見学席で「最悪6人目の虎で全額出すつもりだった」と見守っていた詠子社長の言葉に、番組への愛を再確認。" }
-        ],
-        prompt: {
-          id: "tp-12",
-          q: "昨日公開されたばかりの『令和の虎』初志願2,000万円ALL達成を終えて、今の率直な手応えは？",
-          a: "虎歴4年半で初めて審査される側に座り「やっぱり令和の虎がめっちゃ好きやった」と語った昨日の動画。挑戦を終えた谷本社長の心境と、それを見届けたエリカ社長の感想。"
-        }
       }
     ];
 
     const AWARDS = [
       {
-        idx: 0, roman: "DEPT I", short: "ベスト動画",
-        title: "ベスト動画（印象に残った回）部門",
+        idx: 0, no: "部門 01", title: "ベスト動画（印象に残った回）",
         noms: [
-          { id: "v1", thumb: "jsU58_N44ro", title: "炎上三銃士を呼び出して説教", sub: "2/16公開 ｜ 49.6万再生・2026年再生数No.1" },
-          { id: "v2", thumb: "-V5dy6z86f4", title: "憧れのドントテルミー荒井さんと夫婦対談", sub: "8/10公開 ｜ メンバーシップ会員の妻が念願の対面" },
-          { id: "v3", thumb: "EYaPrtZz71c", title: "2年半越しの最終章「出所しました」前後編", sub: "11/23・30公開 ｜ 計18.2万再生・時計返却と再出発" },
-          { id: "v4", thumb: "IE7Fg33aJZI", title: "『ながら見ch』エリカ社長ゲスト回", sub: "11/7公開 ｜ 門限一晩240万円＆離職率改善で大反響" }
+          { id: "v1", thumb: "jsU58_N44ro", title: "炎上三銃士を呼び出して説教", sub: "2/16 ｜ 49.6万再生（年間1位）" },
+          { id: "v2", thumb: "-V5dy6z86f4", title: "ドントテルミー荒井さんと夫婦対談", sub: "8/10 ｜ 憧れの人と念願の50分" },
+          { id: "v3", thumb: "EYaPrtZz71c", title: "2年半越し「出所しました」最終章", sub: "11/23・30 ｜ 前後編 計18.2万再生" },
+          { id: "v4", thumb: "IE7Fg33aJZI", title: "『ながら見ch』エリカ社長ゲスト回", sub: "11/7 ｜ 門限240万＆離職率改善" }
         ]
       },
       {
-        idx: 1, roman: "DEPT II", short: "夫婦・家族",
-        title: "谷本家 夫婦＆家族事件部門",
+        idx: 1, no: "部門 02", title: "谷本家 夫婦・家族事件",
         noms: [
-          { id: "c1", thumb: "uOlBNyTuS54", title: "元日カフェ「今年は離婚だけはしたくない」宣言", sub: "1/1公開 ｜ 新年挨拶のはずが出産予定日の昔話で激論" },
-          { id: "c2", thumb: "jeGk41KkyKU", title: "交際24年目の「最後通告」とパスポート初申請", sub: "7/20公開 ｜ 話し合いを経て次男が「パパと寝る」変化も" },
-          { id: "c3", mono: "MALAYSIA", title: "家族6人マレーシア旅（欠航＆入国QR突破）", sub: "9月 ｜ 星野リゾート泊・妻のチップ機転・33階のヘイズ" },
-          { id: "c4", thumb: "sofa_proof", title: "ソファと完全一体化した夫（証拠写真）＆白スーツ", sub: "10〜11月 ｜ 変わらぬ自宅ソファ姿とお気に入り白スーツ" }
+          { id: "c1", thumb: "uOlBNyTuS54", title: "元日カフェ「離婚だけはしたくない」", sub: "1/1 ｜ 新年挨拶がまさかの大激論" },
+          { id: "c2", thumb: "jeGk41KkyKU", title: "交際24年目の最後通告とパスポート", sub: "7/20 ｜ 次男がパパと寝る変化も" },
+          { id: "c3", posterMain: "家族6人 初海外", posterSub: "MALAYSIA TRIP", title: "マレーシア旅（欠航＆入国QR突破）", sub: "9月 ｜ 星野リゾート泊と妻の機転" },
+          { id: "c4", thumb: "sofa_proof", title: "ソファと完全一体化した夫＆白スーツ", sub: "10〜11月 ｜ 証拠写真とお気に入り衣装" }
         ]
       },
       {
-        idx: 2, roman: "DEPT III", short: "ベストX",
-        title: "ベストX（SNS）名言・事件部門",
+        idx: 2, no: "部門 03", title: "ベストX（SNS名言・事件）",
         noms: [
-          { id: "x1", mono: "17:08→09", title: "ホルモン屋「携帯ばっかり」→ 1分後「仕事や！」", sub: "12/4 ｜ 夫婦の立場逆転ツッコミにタイムラインが沸く" },
-          { id: "x2", thumb: "nifrel", title: "介護の日「大人の遠足」に「やるやん！エースタイル」", sub: "11/11 ｜ ニフレル日帰りツアーを夫がXで全力称賛" },
-          { id: "x3", mono: "200K HIT", title: "王道家論争へ「親の喧嘩は見たくないと子どもが」", sub: "7/26 ｜ 20万表示・ユーモアと父親目線の仲裁ポスト" },
-          { id: "x4", mono: "AKIND", title: "忘年会翌朝「家帰って旦那にクダまいた・おっさん進化」", sub: "12/5 ｜ エリカ社長の飾らない翌朝ポスト（1.6万表示）" }
+          { id: "x1", posterMain: "「仕事や！」", posterSub: "17:08 → 17:09", title: "ホルモン屋「携帯ばっかり」1分論破", sub: "12/4 ｜ 立場逆転の引用ツッコミ" },
+          { id: "x2", thumb: "nifrel", title: "介護の日「大人の遠足」を夫が全力称賛", sub: "11/11 ｜ やるやん！エースタイル" },
+          { id: "x3", posterMain: "親の喧嘩は…", posterSub: "200,000 VIEWS", title: "王道家論争へ「子どもに今聞きました」", sub: "7/26 ｜ 20万表示の父親目線ポスト" },
+          { id: "x4", posterMain: "おっさんに進化", posterSub: "AKIND忘年会", title: "忘年会翌朝「家帰って旦那にクダまいた」", sub: "12/5 ｜ エリカ社長の飾らない朝投稿" }
         ]
       },
       {
-        idx: 3, roman: "DEPT IV", short: "挑戦・事業",
-        title: "ベスト挑戦・ビジネス部門",
+        idx: 3, no: "部門 04", title: "ベスト挑戦・ビジネス",
         noms: [
-          { id: "b1", thumb: "nifrel", title: "エースタイル約500人面談で離職率改善＆遠足実現", sub: "エリカ社長が現場を回り「仕組みと寄り添い」で組織強化" },
-          { id: "b2", thumb: "shrkRWbpiEw", title: "福祉支援『ミライサポートワークス』＆敵地REAL獲得", sub: "6月 ｜ 15年前の夢の紙を胸に登壇・利益をすべて支援へ" },
-          { id: "b3", thumb: "DNnITEnl8dw", title: "AI事業『ZEROSY』＆本家『令和の虎』2,000万ALL", sub: "11/11登記・12/10公開 ｜ 虎歴4年半で初の志願者ALL達成" },
-          { id: "b4", thumb: "wFw4_g-sqWs", title: "『ながら見ch』＆サロン『AKIND LINKS』急成長", sub: "番組登録者2.76万人突破・関西最大級コミュニティへ" }
+          { id: "b1", thumb: "nifrel", title: "エースタイル約500人面談＆遠足実現", sub: "現場に寄り添い離職率を大幅改善" },
+          { id: "b2", thumb: "shrkRWbpiEw", title: "福祉支援『ミライサポートワークス』", sub: "6月 ｜ 敵地REAL獲得＆全利益還元" },
+          { id: "b3", thumb: "DNnITEnl8dw", title: "『ZEROSY』＆本家2,000万ALL", sub: "12/10 ｜ 虎歴4年半で初の志願者挑戦" },
+          { id: "b4", thumb: "wFw4_g-sqWs", title: "『ながら見ch』＆商人リンクス急成長", sub: "登録者2.76万人・関西最大級サロンへ" }
         ]
       }
     ];
@@ -2165,51 +2113,10 @@
       { d: "2026-12-10", v: 9886, c: 45, id: "DNnITEnl8dw", t: "【セルフ後追い】引退と2000万を懸けて初の志願者挑戦！ドラゴン細井・林主宰への本音と、収録の裏側を全て話します【令和の虎】" }
     ];
 
-    /* Hydrate static img[data-asset] & 6-row full-bleed film wall */
-    function initStaticImages() {
+    function hydrateStatic() {
       document.querySelectorAll('img[data-asset]').forEach(el => {
         el.src = asset(el.getAttribute('data-asset'));
       });
-      const rows = [
-        [...FILM_IDS.slice(20, 28)],
-        FILM_IDS.slice(0, 8),
-        FILM_IDS.slice(8, 16),
-        FILM_IDS.slice(16, 24),
-        FILM_IDS.slice(24, 32),
-        [...FILM_IDS.slice(4, 12)],
-        [...FILM_IDS.slice(12, 20)],
-        [...FILM_IDS.slice(2, 10)],
-        [...FILM_IDS.slice(14, 22)]
-      ];
-      document.getElementById('filmWall').innerHTML = rows.map((arr, idx) => {
-        const doubled = [...arr, ...arr];
-        const dir = idx % 2 === 0 ? 'odd' : 'even';
-        return `<div class="film-row ${dir}">${doubled.map(id => `<div class="film-cell"><img src="${asset(id)}" alt="" /></div>`).join('')}</div>`;
-      }).join('');
-    }
-
-    /* Diagonal Cinema Wipe Transition Helper */
-    function runWipe(onMid) {
-      const w = document.getElementById('wipeLayer');
-      w.className = 'closing';
-      setTimeout(() => {
-        if (onMid) onMid();
-        w.className = 'opening';
-        setTimeout(() => { w.className = ''; }, 640);
-      }, 580);
-    }
-
-    function enterArchive() {
-      runWipe(() => {
-        document.getElementById('introCover').classList.add('dismissed');
-        window.scrollTo(0, 0);
-        runCountUps();
-      });
-      setTimeout(() => shootGoldSparks(38), 680);
-    }
-
-    function reopenIntro() {
-      document.getElementById('introCover').classList.remove('dismissed');
     }
 
     function toggleLargeFont() {
@@ -2217,71 +2124,39 @@
       document.getElementById('fontBtn').classList.toggle('active', on);
     }
 
-    /* Stage Switcher */
-    const STAGE_LABELS = {
-      data: 'ACT 01 / DATA',
-      chronicle: 'ACT 02 / CHRONICLE',
-      awards: 'ACT 03 / AWARDS',
-      finale: 'ACT 04 / FINALE'
-    };
-    function switchStage(st) {
-      ['data', 'chronicle', 'awards', 'finale'].forEach(k => {
-        document.getElementById('stage-' + k).classList.toggle('active', k === st);
-      });
-      document.querySelectorAll('.dock-item[data-st]').forEach(b => {
-        b.classList.toggle('active', b.dataset.st === st);
-      });
-      document.getElementById('seqIndicator').textContent = STAGE_LABELS[st] || '';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function jumpToMonthChronicle(m) {
-      setChronicleMode('reel');
-      selectMonthIdx(m - 1);
-      switchStage('chronicle');
-    }
-
-    /* Gold Dust & Confetti Canvas */
+    /* Confetti FX (Crisp Vermilion, Signal Yellow, White) */
     const cvs = document.getElementById('fxCanvas');
     const ctx = cvs.getContext('2d');
     let CW = 0, CH = 0;
     const sparks = [];
-    const motes = [];
     function fitCanvas() { CW = cvs.width = window.innerWidth; CH = cvs.height = window.innerHeight; }
     window.addEventListener('resize', fitCanvas);
     fitCanvas();
-    for (let i = 0; i < 18; i++) {
-      motes.push({ x: Math.random() * CW, y: Math.random() * CH, r: Math.random() * 1.3 + 0.4, vy: -(Math.random() * 0.22 + 0.06), a: Math.random() * 0.35 + 0.08 });
-    }
-    function shootGoldSparks(n) {
-      const pal = ['#fff3c4', '#d8b35e', '#a87e28', '#c81e3a', '#f5f2eb'];
+
+    function burstConfetti(n) {
+      const pal = ['#ff2e1f', '#ffd600', '#ffffff', '#141416'];
       for (let i = 0; i < n; i++) {
         sparks.push({
-          x: CW * (0.22 + Math.random() * 0.56),
-          y: CH * 0.36,
-          vx: (Math.random() - 0.5) * 8,
-          vy: -(Math.random() * 7 + 2.5),
-          w: Math.random() * 7 + 3,
-          h: Math.random() * 3.5 + 2,
+          x: CW * (0.2 + Math.random() * 0.6),
+          y: CH * 0.42,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -(Math.random() * 8 + 3),
+          w: Math.random() * 8 + 4,
+          h: Math.random() * 4 + 3,
           rot: Math.random() * Math.PI,
-          vr: (Math.random() - 0.5) * 0.22,
+          vr: (Math.random() - 0.5) * 0.25,
           c: pal[Math.floor(Math.random() * pal.length)],
           life: 1
         });
       }
+      if (sparks.length === n) requestAnimationFrame(stepConfetti);
     }
-    function loopFx() {
+    function stepConfetti() {
       ctx.clearRect(0, 0, CW, CH);
-      for (const m of motes) {
-        m.y += m.vy;
-        if (m.y < -4) { m.y = CH + 4; m.x = Math.random() * CW; }
-        ctx.fillStyle = `rgba(216,179,94,${m.a})`;
-        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
-      }
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
-        s.x += s.vx; s.y += s.vy; s.vy += 0.22; s.rot += s.vr; s.life -= 0.014;
-        if (s.life <= 0 || s.y > CH + 20) { sparks.splice(i, 1); continue; }
+        s.x += s.vx; s.y += s.vy; s.vy += 0.26; s.rot += s.vr; s.life -= 0.016;
+        if (s.life <= 0 || s.y > CH + 24) { sparks.splice(i, 1); continue; }
         ctx.save();
         ctx.translate(s.x, s.y);
         ctx.rotate(s.rot);
@@ -2290,340 +2165,247 @@
         ctx.fillRect(-s.w / 2, -s.h / 2, s.w, s.h);
         ctx.restore();
       }
-      requestAnimationFrame(loopFx);
-    }
-    loopFx();
-
-    /* Count-up numbers */
-    function runCountUps() {
-      document.querySelectorAll('.cnt').forEach(el => {
-        const target = parseInt(el.dataset.val, 10);
-        const t0 = performance.now();
-        function frame(now) {
-          const p = Math.min(1, (now - t0) / 950);
-          const e = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(target * e).toLocaleString();
-          if (p < 1) requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
-      });
+      if (sparks.length > 0) requestAnimationFrame(stepConfetti);
     }
 
-    /* Stage 01: Perceptual-Scale Waveform Chart & 3D Flip */
-    let curWaveMonth = 2;
-    function drawWave() {
+    /* Chapter 01: Monthly Bar Chart & Quiz */
+    let curBarMonth = 2;
+    function drawChart() {
       const maxV = Math.max(...MONTHLY.map(x => x.views));
-      document.getElementById('waveBars').innerHTML = MONTHLY.map(x => {
-        const ratio = Math.pow(x.views / maxV, 0.56);
+      document.getElementById('barsGrid').innerHTML = MONTHLY.map(x => {
+        const ratio = Math.pow(x.views / maxV, 0.55);
         const h = Math.max(14, Math.round(ratio * 96));
-        return `<button class="w-col ${x.m === curWaveMonth ? 'active' : ''}" onclick="pickWaveMonth(${x.m})"><div class="w-bar" style="height:${h}%;"></div><span class="w-mon">${String(x.m).padStart(2,'0')}</span></button>`;
+        return `<button class="bar-btn ${x.m === curBarMonth ? 'active' : ''}" onclick="pickBarMonth(${x.m})"><div class="bar-fill" style="height:${h}%;"></div><span class="bar-lbl">${x.m}</span></button>`;
       }).join('');
-      const d = MONTHLY.find(x => x.m === curWaveMonth);
+      const d = MONTHLY.find(x => x.m === curBarMonth);
       const vStr = d.views >= 10000 ? (d.views / 10000).toFixed(1) + '万回再生' : d.views.toLocaleString() + '回再生';
-      document.getElementById('waveMonitor').innerHTML = `
-        <img class="wm-thumb" src="${asset(d.vid)}" alt="" />
+      document.getElementById('chartDetail').innerHTML = `
+        <img class="cd-thumb" src="${asset(d.vid)}" alt="" />
         <div style="min-width:0; flex:1;">
-          <div class="wm-meta">${d.m}月（${d.count}本公開）— ${vStr}</div>
-          <div class="wm-title">${d.top}</div>
-          <a class="wm-jump" href="javascript:void(0)" onclick="jumpToMonthChronicle(${d.m})">${d.m}月の年表を開く →</a>
+          <div class="cd-stat">${d.m}月（公開${d.count}本）｜ ${vStr}</div>
+          <div class="cd-title">${d.top}</div>
+          <a class="cd-jump" href="#month-${d.m}">${d.m}月の年表へ移動 ↓</a>
         </div>
       `;
     }
-    function pickWaveMonth(m) { curWaveMonth = m; drawWave(); }
+    function pickBarMonth(m) { curBarMonth = m; drawChart(); }
 
-    function flipCard(id) {
-      const sc = document.getElementById(id);
-      const flipped = sc.classList.toggle('flipped');
-      if (flipped) shootGoldSparks(20);
+    function toggleQuiz(id) {
+      const card = document.getElementById(id);
+      const on = card.classList.toggle('open');
+      const btn = document.getElementById(id + '-btn');
+      if (btn) btn.textContent = on ? 'とじる −' : '正解を見る ＋';
     }
 
-    function drawTop4Mini() {
+    function drawTop4() {
       const top4 = [...ALL_VIDEOS].sort((a, b) => b.v - a.v).slice(0, 4);
-      document.getElementById('top4Mini').innerHTML = top4.map((x, i) => `
-        <div style="display:flex; gap:9px; align-items:center;">
-          <span style="font-family:var(--serif-num); font-style:italic; font-weight:700; font-size:1.18em; color:var(--gold); width:16px; flex-shrink:0;">${i+1}</span>
-          <img src="${asset(x.id)}" style="width:74px; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--hairline-soft); flex-shrink:0;" alt="" />
+      document.getElementById('top4Box').innerHTML = top4.map((x, i) => `
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span style="font-family:var(--num); font-weight:800; font-size:1.4em; color:var(--yellow); width:18px; flex-shrink:0;">${i + 1}</span>
+          <img src="${asset(x.id)}" style="width:80px; aspect-ratio:16/9; object-fit:cover; border:1px solid var(--dark-line); flex-shrink:0;" alt="" />
           <div style="min-width:0; flex:1;">
-            <div style="font-size:0.78em; font-weight:700; line-height:1.35; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden;">${x.t}</div>
-            <div style="font-family:var(--mono); font-size:10px; color:var(--gold);">${(x.v/10000).toFixed(1)}万再生 ／ コメント ${x.c.toLocaleString()}件</div>
+            <div style="font-size:0.82em; font-weight:700; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${x.t}</div>
+            <div style="font-family:var(--mono); font-size:10.5px; color:var(--yellow); margin-top:2px;">${(x.v / 10000).toFixed(1)}万再生 ／ コメント ${x.c.toLocaleString()}件</div>
           </div>
         </div>
-      `).join('') + `<div style="font-size:0.74em; color:var(--sand); border-top:1px solid var(--hairline-soft); padding-top:6px;">タップでカード表面に戻ります</div>`;
+      `).join('');
     }
 
-    /* Stage 02: Monthly Reel & All Mode */
-    let chronicleMode = 'reel';
-    let curMonthIdx = 0;
-
-    function setChronicleMode(mode) {
-      chronicleMode = mode;
-      document.getElementById('mModeReel').classList.toggle('active', mode === 'reel');
-      document.getElementById('mModeAll').classList.toggle('active', mode === 'all');
-      document.getElementById('monthDial').style.display = mode === 'reel' ? 'flex' : 'none';
-      document.getElementById('monthCounter').textContent = mode === 'reel'
-        ? `${String(curMonthIdx + 1).padStart(2, '0')} / 12`
-        : 'ALL 12 MONTHS';
-      drawChronicle();
-    }
-
-    function selectMonthIdx(idx) {
-      curMonthIdx = Math.max(0, Math.min(11, idx));
-      document.getElementById('monthCounter').textContent = `${String(curMonthIdx + 1).padStart(2, '0')} / 12`;
-      drawChronicle();
-      const dial = document.getElementById('monthDial');
-      const activeBtn = dial.children[curMonthIdx];
-      if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    }
-
-    function renderChronicleItem(it) {
-      if (it.kind === 'yt') {
-        const cCls = it.cat === 'couple' ? 'c-couple' : (it.cat === 'biz' ? 'c-biz' : '');
-        return `
-          <article class="film-card">
-            <div class="film-media">
-              <img src="${asset(it.vid)}" alt="" loading="lazy" />
-              <span class="film-tc">${it.date}</span>
-              <a class="film-play" href="https://www.youtube.com/watch?v=${it.vid}" target="_blank" rel="noopener">
-                <svg width="8" height="9" viewBox="0 0 8 9" fill="#fff"><path d="M0 0l8 4.5L0 9z"/></svg>
-                <span>PLAY</span>
-              </a>
-              <span class="film-metric">${it.metric}</span>
-            </div>
-            <div class="film-body">
-              <span class="film-cat ${cCls}">${it.tag}</span>
-              <h4 class="film-ttl">${it.title}</h4>
-              <p class="film-txt">${it.desc}</p>
-            </div>
-          </article>
-        `;
-      }
-      const isErika = it.user === 'erika';
+    /* Chapter 02: Render Editorial Magazine Chronicle */
+    function renderXCard(xp) {
+      const isErika = xp.user === 'erika';
       const av = isErika ? asset('av_erika') : asset('av_tanimoto');
       const nm = isErika ? 'エリカ社長【（株）エースタイル代表取締役】' : '谷本吉紹｜エースタイルGroup';
       const hd = isErika ? '@erinahisho' : '@kaigo_akaruku';
-      const qtHtml = it.qtText ? `
-        <div class="xp-qt">
-          <div class="xp-qt-u">${it.qtUser}</div>
-          <div class="xp-qt-t">${it.qtText}</div>
-          ${it.qtImg ? `<img class="xp-qt-img" src="${asset(it.qtImg)}" alt="" />` : ''}
+      const qt = xp.qtText ? `
+        <div class="xc-quote">
+          <div class="xc-q-user">${xp.qtUser}</div>
+          <div class="xc-q-txt">${xp.qtText}</div>
+          ${xp.qtImg ? `<img class="xc-q-img" src="${asset(xp.qtImg)}" alt="" loading="lazy" />` : ''}
         </div>
       ` : '';
       return `
-        <article class="xpost">
-          <div class="xp-top">
-            <div class="xp-author">
-              <div class="xp-av"><img src="${av}" alt="" /></div>
+        <div class="x-card">
+          <div class="xc-head">
+            <div class="xc-user">
+              <div class="xc-av"><img src="${av}" alt="" loading="lazy" /></div>
               <div style="min-width:0;">
-                <div class="xp-name">
+                <div class="xc-name">
                   <span style="overflow:hidden;text-overflow:ellipsis;">${nm}</span>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="#1d9bf0" style="flex-shrink:0;"><path d="M22.5 12.5c0-1.58-.88-2.95-2.15-3.6.54-1.53.1-3.3-1.18-4.4-1.28-1.1-3.1-1.25-4.53-.44C13.8 2.8 12.35 2 10.7 2c-1.65 0-3.1.8-3.94 2.06-1.43-.8-3.25-.66-4.53.44-1.28 1.1-1.72 2.87-1.18 4.4C-.22 9.55-1.1 10.92-1.1 12.5c0 1.58.88 2.95 2.15 3.6-.54 1.53-.1 3.3 1.18 4.4 1.28 1.1 3.1 1.25 4.53.44.84 1.26 2.29 2.06 3.94 2.06 1.65 0 3.1-.8 3.94-2.06 1.43.8 3.25.66 4.53-.44 1.28-1.1 1.72-2.87 1.18-4.4 1.27-.65 2.15-2.02 2.15-3.6zm-12.7 4.7l-4.2-4.2 1.4-1.4 2.8 2.8 6.4-6.4 1.4 1.4-7.8 7.8z"/></svg>
                 </div>
-                <div class="xp-id">${hd}</div>
+                <div class="xc-handle">${hd}</div>
               </div>
             </div>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="#e7e9ea"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#141416"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </div>
-          <p class="xp-body">${it.text}</p>
-          ${qtHtml}
-          <div class="xp-foot">
-            <span>${it.date}</span>
-            <span style="color:var(--gold);">${it.metric}</span>
+          <p class="xc-text">${xp.text}</p>
+          ${qt}
+          <div class="xc-foot">
+            <span>${xp.date}</span>
+            <strong>${xp.metric}</strong>
           </div>
-        </article>
+        </div>
       `;
     }
 
-    function renderMonthBlock(mObj) {
-      const pHtml = mObj.prompt ? `
-        <div class="sealed-talk" id="${mObj.prompt.id}">
-          <div class="st-head" onclick="toggleSealed('${mObj.prompt.id}')">
-            <div>
-              <div class="st-kicker">TALK CARD — ふたりへの話題カード</div>
-              <p class="st-q">${mObj.prompt.q}</p>
-            </div>
-            <span class="st-open-tag">ひらく</span>
-          </div>
-          <div class="st-drawer">
-            <div>${mObj.prompt.a}</div>
-            ${mObj.prompt.proofImg ? `
-              <div class="proof-box">
-                <img src="${asset(mObj.prompt.proofImg)}" alt="" style="width:100%;" />
-                <div class="proof-cap">${mObj.prompt.proofCap}</div>
-              </div>
-            ` : ''}
-          </div>
+    function renderMonth(mo) {
+      const quoteHtml = mo.quote ? `
+        <div class="pull-quote">
+          ${mo.quote.text}
+          <small>${mo.quote.sub}</small>
         </div>
       ` : '';
-      return `
-        <div class="m-stage-card">
-          <div class="m-hero-head">
-            <span class="m-watermark">${mObj.num}</span>
-            <div class="m-meta-row">
-              <span class="m-en-kicker">${mObj.en}</span>
-              <span class="m-stat-pill">${mObj.stat}</span>
-            </div>
-            <h3 class="m-ja-title">${mObj.ja}</h3>
+
+      const xFirst = mo.m === 12 && mo.xposts ? mo.xposts.map(renderXCard).join('') : '';
+      const xAfter = mo.m !== 12 && mo.xposts ? mo.xposts.map(renderXCard).join('') : '';
+
+      const ld = mo.lead;
+      const tagCls = ld.cat === 'couple' ? 'couple' : (ld.cat === 'biz' ? 'biz' : '');
+      const leadHtml = `
+        <article class="lead-card">
+          <div class="lead-thumb">
+            <img src="${asset(ld.vid)}" alt="" loading="lazy" />
+            <span class="lt-date">${ld.date}</span>
+            <span class="lt-metric">${ld.metric}</span>
           </div>
-          ${mObj.items.map(renderChronicleItem).join('')}
-          ${pHtml}
+          <div class="lead-body">
+            <div class="lead-top-row">
+              <span class="tag-pill ${tagCls}">${ld.tag}</span>
+              <a class="yt-link" href="https://www.youtube.com/watch?v=${ld.vid}" target="_blank" rel="noopener">YouTubeで再生 ↗</a>
+            </div>
+            <h4 class="lead-ttl">${ld.title}</h4>
+            <p class="lead-desc">${ld.desc}</p>
+          </div>
+        </article>
+      `;
+
+      const subsHtml = mo.subs && mo.subs.length ? `
+        <div class="sub-ep-list">
+          ${mo.subs.map(s => `
+            <a class="sub-ep" href="https://www.youtube.com/watch?v=${s.vid}" target="_blank" rel="noopener">
+              <img class="se-thumb" src="${asset(s.vid)}" alt="" loading="lazy" />
+              <div class="se-body">
+                <div class="se-meta"><span>${s.date}</span><span class="se-badge">${s.badge}</span></div>
+                <div class="se-ttl">${s.title}</div>
+              </div>
+            </a>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const talkHtml = mo.talk ? `
+        <div class="talk-box">
+          <div class="tb-head">
+            <span class="tb-tag">TALK</span>
+            <span class="tb-label">ここでひとこと</span>
+          </div>
+          <p class="tb-q">${mo.talk.q}</p>
+          <p class="tb-note">${mo.talk.note}</p>
+          ${mo.talk.proofImg ? `
+            <button class="proof-toggle-btn" id="proofBtn-${mo.m}" onclick="toggleProof(${mo.m})">
+              <span>証拠写真を表示する ＋</span>
+            </button>
+            <div class="proof-reveal" id="proofBox-${mo.m}">
+              <img src="${asset(mo.talk.proofImg)}" alt="" style="width:100%;" />
+              <div class="proof-reveal-cap">${mo.talk.proofCap}</div>
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
+      return `
+        <div class="m-article" id="month-${mo.m}">
+          <div class="m-head">
+            <span class="m-big-num">${mo.num}</span>
+            <div class="m-head-txt">
+              <div class="m-head-meta">
+                <span class="m-en">${mo.en} 2026</span>
+                <span class="m-stat-chip">${mo.stat}</span>
+              </div>
+              <h3 class="m-ttl">${mo.ttl}</h3>
+            </div>
+          </div>
+          ${quoteHtml}
+          ${xFirst}
+          ${leadHtml}
+          ${subsHtml}
+          ${xAfter}
+          ${talkHtml}
         </div>
       `;
     }
 
     function drawChronicle() {
-      const shortEn = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-      document.getElementById('monthDial').innerHTML = CHRONICLE.map((m, i) => `
-        <button class="dial-item ${i === curMonthIdx ? 'active' : ''}" onclick="selectMonthIdx(${i})">
-          <span class="d-num">${m.num}</span>
-          <span class="d-en">${shortEn[i]}</span>
-        </button>
+      document.getElementById('chronicleRoot').innerHTML = QUARTERS.map(q => `
+        <div id="${q.qid}" data-chapter="${q.qid}">
+          <div class="quarter-band">
+            <span>${q.code}</span>
+            <strong>${q.label.split('｜')[1]}</strong>
+          </div>
+          ${q.months.map(renderMonth).join('')}
+        </div>
       `).join('');
-
-      const root = document.getElementById('chronicleStage');
-      if (chronicleMode === 'all') {
-        root.innerHTML = CHRONICLE.map(renderMonthBlock).join('') + `
-          <button class="enter-btn" onclick="switchStage('awards')">
-            <span>谷本家アワード 二〇二六へ進む</span>
-            <i class="enter-arrow"></i>
-          </button>
-        `;
-      } else {
-        const cur = CHRONICLE[curMonthIdx];
-        const prevBtn = curMonthIdx > 0
-          ? `<button class="mp-btn" onclick="selectMonthIdx(${curMonthIdx - 1}); window.scrollTo({top:90,behavior:'smooth'});">← ${CHRONICLE[curMonthIdx - 1].num}月へ</button>`
-          : `<button class="mp-btn" style="opacity:0.35;" disabled>一月（先頭）</button>`;
-        const nextBtn = curMonthIdx < 11
-          ? `<button class="mp-btn primary" onclick="selectMonthIdx(${curMonthIdx + 1}); window.scrollTo({top:90,behavior:'smooth'});">次の月（${CHRONICLE[curMonthIdx + 1].num}月）へ →</button>`
-          : `<button class="mp-btn primary" onclick="switchStage('awards')">アワード選考へ進む →</button>`;
-        root.innerHTML = renderMonthBlock(cur) + `<div class="month-pager">${prevBtn}${nextBtn}</div>`;
-      }
     }
 
-    /* Touch Swipe on Chronicle Reel */
-    let touchX0 = null;
-    document.getElementById('stage-chronicle').addEventListener('touchstart', e => {
-      if (chronicleMode === 'reel' && e.touches.length === 1) touchX0 = e.touches[0].clientX;
-    }, { passive: true });
-    document.getElementById('stage-chronicle').addEventListener('touchend', e => {
-      if (chronicleMode !== 'reel' || touchX0 === null) return;
-      const dx = e.changedTouches[0].clientX - touchX0;
-      touchX0 = null;
-      if (Math.abs(dx) > 64) {
-        if (dx < 0 && curMonthIdx < 11) selectMonthIdx(curMonthIdx + 1);
-        else if (dx > 0 && curMonthIdx > 0) selectMonthIdx(curMonthIdx - 1);
-      }
-    }, { passive: true });
-
-    function toggleSealed(id) {
-      const el = document.getElementById(id);
-      const on = el.classList.toggle('opened');
-      const tag = el.querySelector('.st-open-tag');
-      if (tag) tag.textContent = on ? 'とじる' : 'ひらく';
-      if (on) shootGoldSparks(22);
+    function toggleProof(m) {
+      const box = document.getElementById('proofBox-' + m);
+      const btn = document.getElementById('proofBtn-' + m);
+      const on = box.classList.toggle('open');
+      btn.innerHTML = `<span>${on ? '証拠写真をとじる −' : '証拠写真を表示する ＋'}</span>`;
+      if (on) burstConfetti(28);
     }
 
-    /* Stage 03: Bespoke Laurel Wreath Crest Ceremony Awards */
-    let curAwardIdx = 0;
+    /* Chapter 03: 2x2 Visual Grid Awards */
     let winners = {};
-    try { winners = JSON.parse(localStorage.getItem('tk26_v3_awards') || '{}'); } catch(e) {}
+    try { winners = JSON.parse(localStorage.getItem('tk26_v4_awards') || '{}'); } catch(e) {}
 
-    const LAUREL_SVG = `
-      <svg class="laurel-svg" viewBox="0 0 240 58" fill="none">
-        <defs>
-          <linearGradient id="lgGold" x1="0" y1="0" x2="240" y2="58" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#fff3c4"/>
-            <stop offset="50%" stop-color="#d8b35e"/>
-            <stop offset="100%" stop-color="#9e7624"/>
-          </linearGradient>
-        </defs>
-        <!-- Left Laurel Branch & Leaves -->
-        <path d="M98 44 C70 42, 48 28, 44 8" stroke="url(#lgGold)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-        <path d="M88 43 C82 37, 81 33, 86 31 C89 35, 89 39, 88 43 Z" fill="url(#lgGold)" opacity="0.9"/>
-        <path d="M75 39 C68 34, 67 29, 72 26 C75 31, 76 35, 75 39 Z" fill="url(#lgGold)" opacity="0.9"/>
-        <path d="M63 32 C56 28, 55 22, 60 19 C63 24, 64 28, 63 32 Z" fill="url(#lgGold)" opacity="0.9"/>
-        <path d="M53 23 C46 19, 46 13, 51 11 C53 15, 54 19, 53 23 Z" fill="url(#lgGold)" opacity="0.9"/>
-        <path d="M46 13 C41 9, 42 4, 47 3 C48 7, 48 10, 46 13 Z" fill="url(#lgGold)" opacity="0.9"/>
-        <path d="M79 40 C74 44, 68 44, 65 40 C70 38, 75 38, 79 40 Z" fill="url(#lgGold)" opacity="0.7"/>
-        <path d="M66 34 C60 37, 54 36, 52 32 C57 30, 62 31, 66 34 Z" fill="url(#lgGold)" opacity="0.7"/>
-        <path d="M55 25 C49 27, 43 25, 42 21 C47 20, 51 22, 55 25 Z" fill="url(#lgGold)" opacity="0.7"/>
-        <!-- Right Laurel Branch & Leaves (Mirrored around x=120) -->
-        <g transform="translate(240,0) scale(-1,1)">
-          <path d="M98 44 C70 42, 48 28, 44 8" stroke="url(#lgGold)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <path d="M88 43 C82 37, 81 33, 86 31 C89 35, 89 39, 88 43 Z" fill="url(#lgGold)" opacity="0.9"/>
-          <path d="M75 39 C68 34, 67 29, 72 26 C75 31, 76 35, 75 39 Z" fill="url(#lgGold)" opacity="0.9"/>
-          <path d="M63 32 C56 28, 55 22, 60 19 C63 24, 64 28, 63 32 Z" fill="url(#lgGold)" opacity="0.9"/>
-          <path d="M53 23 C46 19, 46 13, 51 11 C53 15, 54 19, 53 23 Z" fill="url(#lgGold)" opacity="0.9"/>
-          <path d="M46 13 C41 9, 42 4, 47 3 C48 7, 48 10, 46 13 Z" fill="url(#lgGold)" opacity="0.9"/>
-          <path d="M79 40 C74 44, 68 44, 65 40 C70 38, 75 38, 79 40 Z" fill="url(#lgGold)" opacity="0.7"/>
-          <path d="M66 34 C60 37, 54 36, 52 32 C57 30, 62 31, 66 34 Z" fill="url(#lgGold)" opacity="0.7"/>
-          <path d="M55 25 C49 27, 43 25, 42 21 C47 20, 51 22, 55 25 Z" fill="url(#lgGold)" opacity="0.7"/>
-        </g>
-        <!-- Center Star Crest -->
-        <path d="M120 10 L122.6 17.4 L130 20 L122.6 22.6 L120 30 L117.4 22.6 L110 20 L117.4 17.4 Z" fill="url(#lgGold)"/>
-        <text x="120" y="47" text-anchor="middle" fill="#d8b35e" font-family="Cinzel, serif" font-size="8.5" font-weight="700" letter-spacing="3">TANIMOTO-KE AWARD</text>
-      </svg>
-    `;
-
-    function selectAwardDept(idx) {
-      curAwardIdx = idx;
-      drawAwards();
-    }
-
-    function chooseNominee(catIdx, nomId) {
+    function pickAward(catIdx, nomId) {
       winners[catIdx] = nomId;
-      try { localStorage.setItem('tk26_v3_awards', JSON.stringify(winners)); } catch(e) {}
-      shootGoldSparks(42);
+      try { localStorage.setItem('tk26_v4_awards', JSON.stringify(winners)); } catch(e) {}
+      burstConfetti(36);
       drawAwards();
-      syncCertificate();
+      syncPoster();
     }
 
     function drawAwards() {
-      document.getElementById('awardTabs').innerHTML = AWARDS.map(a => `
-        <button class="cs-tab ${a.idx === curAwardIdx ? 'active' : ''} ${winners[a.idx] ? 'done' : ''}" onclick="selectAwardDept(${a.idx})">
-          <span class="cs-roman">${a.roman}</span>
-          <span class="cs-name">${a.short}</span>
-        </button>
-      `).join('');
+      const count = Object.keys(winners).length;
+      document.getElementById('awProgressPill').textContent = `${count} / 4 部門 決定`;
 
-      const pickedCount = Object.keys(winners).length;
-      const cat = AWARDS[curAwardIdx];
-      const winId = winners[cat.idx];
-      const nextAction = curAwardIdx < 3
-        ? `<button class="enter-btn" onclick="selectAwardDept(${curAwardIdx + 1})"><span>次の部門（${AWARDS[curAwardIdx + 1].short}）へ</span><i class="enter-arrow"></i></button>`
-        : `<button class="enter-btn" onclick="switchStage('finale')"><span>最終採点と認定証へ進む</span><i class="enter-arrow"></i></button>`;
-
-      document.getElementById('ceremonyRoot').innerHTML = `
-        <div class="ceremony-stage">
-          <div class="laurel-header">
-            ${LAUREL_SVG}
-            <h3 class="aw-cat-title gold-foil">${cat.title}</h3>
-            <p class="aw-cat-hint">${winId ? '大賞選出済み（タップで変更できます）' : 'ノミネート4作品から大賞をタップしてください'}</p>
+      document.getElementById('awardsRoot').innerHTML = AWARDS.map(cat => {
+        const winId = winners[cat.idx];
+        return `
+          <div class="aw-cat-block">
+            <div class="aw-cat-head">
+              <span class="aw-cat-no">${cat.no}</span>
+              <h3 class="aw-cat-ttl">${cat.title}</h3>
+            </div>
+            <div class="aw-grid-2x2">
+              ${cat.noms.map(n => `
+                <button class="nom-tile ${winId === n.id ? 'selected' : ''}" onclick="pickAward(${cat.idx}, '${n.id}')">
+                  <div class="nt-media">
+                    <span class="nt-win-badge">大賞決定</span>
+                    ${n.thumb
+                      ? `<img src="${asset(n.thumb)}" alt="" loading="lazy" />`
+                      : `<div class="nt-typo-poster"><span class="nt-typo-main">${n.posterMain}</span><span class="nt-typo-sub">${n.posterSub}</span></div>`
+                    }
+                  </div>
+                  <div class="nt-body">
+                    <div class="nt-ttl">${n.title}</div>
+                    <div class="nt-sub">${n.sub}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
           </div>
-          <div class="nom-list">
-            ${cat.noms.map(n => `
-              <button class="nom-card ${winId === n.id ? 'selected' : ''}" onclick="chooseNominee(${cat.idx}, '${n.id}')">
-                ${n.thumb
-                  ? `<img class="nom-pic" src="${asset(n.thumb)}" alt="" />`
-                  : `<div class="nom-monogram">${n.mono}</div>`
-                }
-                <div class="nom-meta">
-                  <div class="winner-ribbon">★ GRAND PRIZE 2026</div>
-                  <div class="nom-ttl">${n.title}</div>
-                  <div class="nom-sub">${n.sub}</div>
-                </div>
-              </button>
-            `).join('')}
-          </div>
-        </div>
-        <div class="aw-progress">SELECTED ${pickedCount} / 4 CATEGORIES</div>
-        ${nextAction}
-      `;
+        `;
+      }).join('');
     }
 
-    /* Stage 04: Finale Score & Official Certificate */
+    /* Chapter 04: Final Score & Rewind Poster */
     let finalScore = null;
     try {
-      const s = localStorage.getItem('tk26_v3_score');
+      const s = localStorage.getItem('tk26_v4_score');
       if (s !== null) finalScore = parseInt(s, 10);
     } catch(e) {}
 
@@ -2631,74 +2413,113 @@
       document.getElementById('scoreVal').textContent = v;
     }
 
-    function nudgeScore(delta) {
+    function nudgeScore(d) {
       const r = document.getElementById('scoreRange');
-      const next = Math.max(0, Math.min(100, parseInt(r.value, 10) + delta));
+      const next = Math.max(0, Math.min(100, parseInt(r.value, 10) + d));
       r.value = next;
       previewScore(next);
     }
 
-    function scoreComment(s) {
-      if (s >= 85) return `【${s}点 ／ 殿堂入り】元日の抱負「離婚だけはしたくない」を見事達成。二〇二七年もそのままの姿勢でお願いします。`;
-      if (s >= 65) return `【${s}点 ／ 合格圏内】次男が「パパと寝る」ようになったのは確かな前進。来年は自宅ソファとの一体化ゼロへ。`;
-      if (s >= 40) return `【${s}点 ／ 伸びしろ十分】危機は乗り越えたものの、カレンダーの塾送迎予定チェックは来年の最重要課題。`;
-      return `【${s}点 ／ 緊急家族会議】それでも24年目まで本音でぶつかり合えるのが谷本家。二〇二七年の大挽回に期待。`;
+    function scoreRank(s) {
+      if (s >= 85) return { rank: "殿堂入り（目標達成！）", msg: `【${s}点｜殿堂入り】元日の抱負「離婚だけはしたくない」を見事クリア！2027年もそのままの姿勢でお願いします。` };
+      if (s >= 65) return { rank: "合格圏内（着実に前進！）", msg: `【${s}点｜合格圏内】次男が「パパと寝る」ようになったのは大きな前進。来年は自宅ソファとの一体化ゼロへ！` };
+      if (s >= 40) return { rank: "追試（伸びしろ十分）", msg: `【${s}点｜伸びしろ十分】夏の危機は乗り越えたものの、カレンダーの塾送迎予定チェックは来年の最優先課題！` };
+      return { rank: "緊急家族会議！", msg: `【${s}点｜緊急家族会議】それでも24年目まで本音でぶつかり合えるのが谷本家。2027年の大挽回に期待！` };
     }
 
     function confirmScore() {
-      const v = parseInt(document.getElementById('scoreRange').value, 10);
-      finalScore = v;
-      try { localStorage.setItem('tk26_v3_score', String(v)); } catch(e) {}
-      shootGoldSparks(55);
-      syncCertificate();
+      finalScore = parseInt(document.getElementById('scoreRange').value, 10);
+      try { localStorage.setItem('tk26_v4_score', String(finalScore)); } catch(e) {}
+      burstConfetti(52);
+      syncPoster();
     }
 
-    function syncCertificate() {
+    function syncPoster() {
       AWARDS.forEach(cat => {
         const w = winners[cat.idx];
         const found = cat.noms.find(n => n.id === w);
-        document.getElementById('cert-' + cat.idx).textContent = found ? found.title : `未選出（アワード ${cat.roman} で選択）`;
+        document.getElementById('rp-' + cat.idx).textContent = found ? found.title : `未選出（${cat.no}からタップ）`;
+        if (cat.idx === 0) {
+          const th = document.getElementById('rp-thumb-0');
+          if (found && found.thumb) { th.src = asset(found.thumb); th.style.display = 'block'; }
+          else { th.style.display = 'none'; }
+        }
       });
       if (finalScore !== null) {
         document.getElementById('scoreRange').value = finalScore;
         document.getElementById('scoreVal').textContent = finalScore;
+        const info = scoreRank(finalScore);
         const vb = document.getElementById('verdictBox');
-        vb.textContent = scoreComment(finalScore);
-        vb.classList.add('visible');
-        document.getElementById('cert-score').textContent = `${finalScore} 点 ／ 100点満点`;
+        vb.textContent = info.msg;
+        vb.classList.add('show');
+        document.getElementById('rpScoreNum').innerHTML = `${finalScore}<small>/100</small>`;
+        document.getElementById('rpRankLabel').textContent = info.rank;
       }
     }
 
-    /* Archive 55 Drawer */
-    function toggleArchiveDrawer(open) {
-      document.getElementById('archiveDrawer').classList.toggle('open', open);
-      if (open) drawArchiveList();
+    /* All 55 Videos Bottom Sheet */
+    function toggleSheet(open) {
+      document.getElementById('videoSheet').classList.toggle('open', open);
+      if (open) drawSheetList();
     }
-    function drawArchiveList() {
-      const q = (document.getElementById('arcQuery').value || '').trim().toLowerCase();
-      const s = document.getElementById('arcSort').value;
+    function drawSheetList() {
+      const q = (document.getElementById('shQuery').value || '').trim().toLowerCase();
+      const s = document.getElementById('shSort').value;
       let list = ALL_VIDEOS.filter(x => !q || x.t.toLowerCase().includes(q) || x.d.includes(q));
       if (s === 'desc') list.sort((a, b) => b.d.localeCompare(a.d));
       else if (s === 'views') list.sort((a, b) => b.v - a.v);
       else list.sort((a, b) => a.d.localeCompare(b.d));
 
-      document.getElementById('arcList').innerHTML = list.map((x, i) => `
-        <a class="arc-row" href="https://www.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener">
-          <span class="arc-idx">${String(i + 1).padStart(2, '0')}</span>
+      document.getElementById('shList').innerHTML = list.map((x, i) => `
+        <a class="sh-row" href="https://www.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener">
+          <span class="sh-no">${String(i + 1).padStart(2, '0')}</span>
           <div style="min-width:0; flex:1;">
-            <div style="font-family:var(--mono); font-size:10.5px; color:var(--ash);">${x.d} — ${x.v > 0 ? x.v.toLocaleString() + ' VIEWS' : 'LIVE'}</div>
-            <div class="mincho" style="font-size:0.86em; font-weight:700; line-height:1.42; margin-top:2px;">${x.t}</div>
+            <div style="font-family:var(--mono); font-size:10.5px; color:var(--ink-muted);">${x.d} ｜ ${x.v > 0 ? x.v.toLocaleString() + '回再生' : 'ライブ配信'}</div>
+            <div style="font-family:var(--head); font-weight:700; font-size:0.87em; line-height:1.4; margin-top:2px;">${x.t}</div>
           </div>
         </a>
-      `).join('') || '<div style="padding:20px 0; color:var(--ash); font-size:13px;">該当する動画がありません</div>';
+      `).join('') || '<div style="padding:20px 0; color:var(--ink-muted); font-size:13px;">該当する動画がありません</div>';
     }
 
-    initStaticImages();
-    drawWave();
-    drawTop4Mini();
+    /* Scroll Progress Bar & Sticky Chapter Scroll-Spy */
+    function initScrollSpy() {
+      const fill = document.getElementById('scrollFill');
+      const pills = Array.from(document.querySelectorAll('.nav-pill[data-spy]'));
+      const chapters = Array.from(document.querySelectorAll('[data-chapter]'));
+
+      function onScroll() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        fill.style.width = pct.toFixed(1) + '%';
+
+        const triggerY = window.scrollY + 120;
+        let currentId = chapters[0] ? chapters[0].getAttribute('data-chapter') : 'sec-data';
+        for (const ch of chapters) {
+          if (ch.offsetTop <= triggerY) {
+            currentId = ch.getAttribute('data-chapter');
+          }
+        }
+        pills.forEach(p => {
+          const active = p.dataset.spy === currentId;
+          if (p.classList.contains('active') !== active) {
+            p.classList.toggle('active', active);
+            if (active) {
+              p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+          }
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    hydrateStatic();
+    drawChart();
+    drawTop4();
     drawChronicle();
     drawAwards();
-    syncCertificate();
+    syncPoster();
+    initScrollSpy();
   </script>
 </body>
 </html>
